@@ -1,0 +1,49 @@
+{
+  "name": "timotheia-sim",
+  "version": "0.1.1",
+  "description": "The Timotheia layer as a deterministic offline simulator: fake chains, faucet, controllable clock, seeded counterparty agents, the same REST and MCP surface for the core flows. No chain, no real funds.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.mts",
+  "bin": {
+    "timotheia-sim": "./bin/timotheia-sim.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    },
+    "./server": {
+      "types": "./src/server.d.mts",
+      "default": "./src/server.mjs"
+    },
+    "./hosted": {
+      "types": "./src/hosted.d.mts",
+      "default": "./src/hosted.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "bin",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "timotheia",
+    "agent-to-agent",
+    "settlement",
+    "simulator",
+    "sandbox",
+    "mcp"
+  ],
+  "homepage": "https://api.timotheia.com/developers",
+  "scripts": {
+    "test": "node test/run.mjs"
+  }
+}

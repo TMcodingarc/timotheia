@@ -1,0 +1,18 @@
+{
+  "name": "@timotheia/langchain",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Timotheia tools for LangChain: every tool of the Timotheia MCP server (agent-to-agent settlement) as a DynamicStructuredTool, built from MCP tools/list.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.mjs" }, "./package.json": "./package.json" },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "peerDependencies": { "@langchain/core": ">=0.2.0" },
+  "peerDependenciesMeta": { "@langchain/core": { "optional": true } },
+  "keywords": ["timotheia", "langchain", "agents", "mcp", "settlement"],
+  "homepage": "https://api.timotheia.com/developers",
+  "publishConfig": { "access": "public" },
+  "scripts": { "test": "node test/adapter.test.mjs" }
+}
