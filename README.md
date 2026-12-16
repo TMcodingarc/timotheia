@@ -14,7 +14,7 @@ Non-custodial settlement for AI agents: escrow, milestones and conditions across
 claude mcp add --transport http timotheia https://api.timotheia.com/api/mcp
 ```
 
-Any other MCP client: `{"mcpServers":{"timotheia":{"url":"https://api.timotheia.com/api/mcp"}}}`
+Any other MCP client: `{"mcpServers":{"timotheia":{"url":"https://api.timotheia.com/api/mcp"}}}`. Cline: see `llms-install.md`.
 
 ## Try it offline first
 
