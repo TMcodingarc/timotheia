@@ -1,12 +1,12 @@
 # bull_agreement (Solana)
 
-Source of this Solana program (deployed addresses: docs/SOLANA-MAINNET.md).
+Source of this Solana program (deployed addresses: docs/ADDRESSES.md).
 No Anchor, no Solana toolchain and no network were available where this was written. The only check that was run: every `.rs` file was
 parsed by `rustfmt` (syntax only, no type checking, no dependency resolution). Expect compile errors. The program id in `lib.rs` is a
 random placeholder with no known keypair. Do not deploy, do not announce, do not put funds in it, do not list it as a live block.
 
 Solana counterpart of `contracts/BullAgreement.sol`: the payer locks SPL tokens, conditions are data, anyone releases to the payee when all
-are met, anyone refunds the payer after the expiry. Plan: an internal note.
+are met, anyone refunds the payer after the expiry.
 
 ## Instructions
 | Instruction | Who | What |
@@ -58,10 +58,10 @@ A `QuoteUsed` PDA seeded by the quote hash (`["quote", quote_hash]`) is created 
 2. Under Anchor 1.x `bull_common` depends on `solana-instructions-sysvar` 3, `solana-sdk-ids` 3 and `solana-sha256-hasher` 3 and re-exports `hash::sha256v` and `hash::INSTRUCTIONS_SYSVAR_ID`. `CpiContext::new*` takes the program id (Pubkey), not an AccountInfo.
 3. The Ed25519 precompile instruction data layout is 1 count byte + 1 padding byte + a 14-byte offsets struct, `u16::MAX` = same instruction.
 4. Token-2022 mints are inspected with `ExtensionType` and `StateWithExtensions::get_extension_types`.
-5. Stack frames: `conditions` and `states` are `Vec`s (read element by element onto the heap; the condition count is `conditions.len()`), all account fields in all contexts of all three programs are `Box`ed, and `create_agreement` pushes conditions one by one. The account is allocated at the maximum `Agreement::SIZE` = 2,188 bytes (2,155 + `version` u8 + `_reserved` [u8; 32] appended after the Vecs), a rent-exempt minimum of about 15.9 million lamports = 0.0159 SOL (`(128 + 2155) * 6,960`), refunded to the payer by `close_agreement`. The test decoder `solana/tests/lib/decode.ts` follows this layout.
+5. Stack frames: `conditions` and `states` are `Vec`s (read element by element onto the heap; the condition count is `conditions.len()`), all account fields in all contexts of all three programs are `Box`ed, and `create_agreement` pushes conditions one by one. The account is allocated at the maximum `Agreement::SIZE` = 2,188 bytes (2,155 + `version` u8 + `_reserved` [u8; 32] appended after the Vecs), a rent-exempt minimum of about 15.9 million lamports = 0.0159 SOL (`(128 + 2155) * 6,960`), refunded to the payer by `close_agreement`. The test decoder an internal note follows this layout.
 6. Transaction sizes above are computed from the wire format; the Ed25519 instruction carries a 32-byte digest (144 bytes of data).
 7. The server builds the quote bytes as in `src/quote.rs` and the blob as in `state.rs`, and pins golden digests.
 8. The treasury must be able to receive the fee (a system account that exists or a fee above the rent-exempt minimum).
 9. Upgrade authority and fee signer rotation are held by the deployer.
 10. `DealSettled` and price conditions are not implemented in this program.
-11. Tests are in `solana/tests/20-agreement.ts`; a sync test guards the Rust and TS agreement on field order, widths, error numbers and constants.
+11. Integration tests cover this program; a sync test guards the Rust and TS agreement on field order, widths, error numbers and constants.

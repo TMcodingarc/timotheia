@@ -14,7 +14,7 @@ State: built, **off** (`USAGE_ATTEST` unset) and **unlisted** .
 | Refund | the existing `refund` after expiry (anyone can send it) |
 | Chains | the request is rewritten to `arbiter_escrow` and goes through the same code as on every chain (EVM routes, the server source) |
 
-Code: the server source (pure: spec, hashing, terms, evidence checks), glue in the server source (one wrapper around the POST handler). Tests: `tests/usage-attest.cjs`, hooked into `tests/drift.cjs`.
+Code: the server source (pure: spec, hashing, terms, evidence checks), glue in the server source (one wrapper around the POST handler). Tests: the test suite, hooked into the test suite.
 
 ## Gate
 

@@ -1,6 +1,6 @@
 # x402 scheme `timotheia-agreement`: what a foreign client or facilitator must do
 
-Test: `tests/x402-spec-conformance.cjs` (field-by-field check against the x402 v2 core spec: PaymentRequired, PaymentRequirements, PaymentPayload, `/supported`, `/verify`, `/settle`; offline). Code: the server source, `app/api/x402/*`, seller example `public/examples/x402-seller.mjs`, buyer example `x402-buyer.mjs`.
+Test: the test suite (field-by-field check against the x402 v2 core spec: PaymentRequired, PaymentRequirements, PaymentPayload, `/supported`, `/verify`, `/settle`; offline). Code: the server source, `app/api/x402/*`, seller example `public/examples/x402-seller.mjs`, buyer example `x402-buyer.mjs`.
 
 ## Shape (matches the core spec)
 - 402: `x402Version: 2`, `resource.url` (absolute URL), `accepts[]`; also base64 in the `PAYMENT-REQUIRED` header.

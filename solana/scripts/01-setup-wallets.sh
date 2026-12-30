@@ -73,8 +73,8 @@ fi
 if [ "$CLUSTER" = localnet ]; then
   cat <<TXT
 
-== LOCAL REHEARSAL: nothing to do with Vercel ==
-  These keys live in $CFG_DIR (separate from ~/.config/timotheia-solana) and are throw-away. Do NOT put this fee signer into Vercel, do NOT use them on devnet or mainnet.
+== LOCAL REHEARSAL: nothing to do with any hosted environment ==
+  These keys live in $CFG_DIR (separate from ~/.config/timotheia-solana) and are throw-away. Do NOT use this fee signer in any hosted environment, do NOT use them on devnet or mainnet.
 TXT
   exit 0
 fi
@@ -92,11 +92,10 @@ fi
 
 cat <<TXT
 
-== Vercel env var for the fee signer (do this yourself; NEVER paste the value into the chat) ==
+== Fee signer key (handle it yourself; NEVER share or paste the value anywhere) ==
   1. In Terminal:   pbcopy < "$FEE_SIGNER_KP"
-  2. Vercel dashboard -> project -> Settings -> Environment Variables -> Add
-        Name:  SOL_FEE_SIGNER_SECRET     Value: paste with Cmd+V     Environments: Preview ONLY (devnet key, never Production)     tick "Sensitive"
-  3. Policy: the future MAINNET fee-signer key is a different key, Production only, never Preview; Preview needs its own KV/database (see docs/SOLANA-QUOTE-ROUTE.md).
+  2. Store it as the fee signer secret of your own devnet deployment (a devnet only secret in your hosting environment's secret store).
+  3. Policy: a mainnet fee signer key is always a different key from this devnet key.
   4. Back in Terminal clear the clipboard:   pbcopy < /dev/null
   The file holds a JSON array of 64 numbers, exactly the format the Timotheia server reads. Nothing goes live because of this: Solana stays off until the deployment config enables it.
 

@@ -5,7 +5,7 @@
 //   * write the PUBLIC summary to ~/.config/timotheia-solana/devnet-summary.json
 // Idempotent: an existing config that equals the expected values is accepted; a different one stops the script (the config is immutable).
 // Env: MAX_FEE_LAMPORTS (default 2000000000 = 2 SOL; IMMUTABLE after init), TREASURY_MIN_LAMPORTS (default 10000000 = 0.01 SOL), RPC_URL.
-// Instruction layout mirrors solana/tests/lib/config.ts initConfigIx (accounts: authority sw, config w, program r, program_data r, system r; args: Pubkey, Pubkey, u64, u32).
+// Instruction layout of initialize_config (accounts: authority sw, config w, program r, program_data r, system r; args: Pubkey, Pubkey, u64, u32).
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -94,13 +94,9 @@ if (IS_LOCAL) {
   if (mintL.decimals !== 6) die(`local test mint has ${mintL.decimals} decimals, expected 6`);
   ok(`local test mint ${USDC}: classic Token program, 6 decimals (devnet USDC check skipped in local mode)`);
 } else {
-const usdcSrc = fs.readFileSync(path.join(REPO_ROOT, "lib/solcfg.ts"), "utf8");
-const m = usdcSrc.match(/devnet:\s*\{\s*mint:\s*"([1-9A-HJ-NP-Za-km-z]{32,44})"/);
-if (!m) die("could not read the devnet USDC mint from lib/solcfg.ts");
-USDC = m[1];
-if (USDC !== "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU") die(`lib/solcfg.ts devnet USDC mint changed: ${USDC}`, "re-verify the mint with Claude before continuing");
+USDC = "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"; // the devnet USDC mint (checked on chain below: exists, classic Token program, 6 decimals)
 const mintInfo = await conn.getAccountInfo(new PublicKey(USDC), "confirmed");
-if (!mintInfo) die("devnet USDC mint account not found on devnet", "the mint may have changed: ask Claude");
+if (!mintInfo) die("devnet USDC mint account not found on devnet", "the mint may have changed: open an issue");
 if (!mintInfo.owner.equals(spl.TOKEN_PROGRAM_ID)) die(`USDC mint is owned by ${mintInfo.owner.toBase58()}, not the classic Token program`);
 const mint = await spl.getMint(conn, new PublicKey(USDC), "confirmed", spl.TOKEN_PROGRAM_ID);
 if (mint.decimals !== 6) die(`USDC mint has ${mint.decimals} decimals, expected 6`);
@@ -141,7 +137,7 @@ for (const p of ["bull_agreement", "bull_stream"]) {
     if (!existing.owner.equals(programId)) die(`${p}: config PDA is owned by someone else`);
     const c = decodeConfig(existing.data);
     const same = c.treasury.equals(treasury) && c.feeSigner.equals(feeSigner) && c.clusterTag === CLUSTER_DEVNET;
-    if (!same) die(`${p}: a config already exists with DIFFERENT values (treasury ${c.treasury.toBase58()}, signer ${c.feeSigner.toBase58()}, cluster ${c.clusterTag}). It is immutable.`, "devnet only: deploy to a fresh program keypair (delete ~/.config/timotheia-solana/program-keypairs and rerun 03), or ask Claude");
+    if (!same) die(`${p}: a config already exists with DIFFERENT values (treasury ${c.treasury.toBase58()}, signer ${c.feeSigner.toBase58()}, cluster ${c.clusterTag}). It is immutable.`, "devnet only: deploy to a fresh program keypair (delete ~/.config/timotheia-solana/program-keypairs and rerun 03)");
     if (c.maxFeeLamports !== MAX_FEE) warn(`${p}: existing max_fee_lamports is ${c.maxFeeLamports}, not ${MAX_FEE} (kept: immutable)`);
     ok(`${p}: config already initialised with the expected treasury / signer / cluster`);
     configs[p] = { pda: config.toBase58(), maxFeeLamports: c.maxFeeLamports.toString(), clusterTag: c.clusterTag, txSig: null };
@@ -181,7 +177,7 @@ const summary = {
   ...(IS_LOCAL ? { usdcTestMint: USDC } : { usdcDevnetMint: USDC }), treasuryUsdcAta: treasuryAta.toBase58(), maxFeeLamports: MAX_FEE.toString(), clusterTag: CLUSTER_DEVNET,
   configs, soSha256: soHashes, transactions: txs,
   links: Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, explorerAddr(v)])),
-  status: IS_LOCAL ? "LOCAL REHEARSAL only: throw-away keys and ids, never use on devnet or mainnet, NOT live on the website" : "devnet only, NOT live on the website",
+  status: IS_LOCAL ? "LOCAL REHEARSAL only: throw-away keys and ids, never use on devnet or mainnet" : "devnet only",
 };
 const out = path.join(CFG_DIR, `${CLUSTER}-summary.json`);
 fs.writeFileSync(out, JSON.stringify(summary, null, 2) + "\n", { mode: 0o600 });
@@ -189,4 +185,4 @@ console.log(JSON.stringify(summary, null, 2));
 ok(`saved ${out}`);
 
 say("7/7 Next");
-console.log("   node scripts/06-smoke.mjs     (end-to-end test with test tokens)");
+console.log("   node scripts/06-smoke.mjs     (end-to-end test with test tokens, when present)");

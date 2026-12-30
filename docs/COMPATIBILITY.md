@@ -23,7 +23,7 @@ Current names: host `https://api.timotheia.com` (human pages on `https://timothe
 | Key prefix `bullfamily` | Keys of the hosted API's key value store (for example `bullfamily:challenge:*`, `bullfamily:solidx:*`) | Stored records and cursors are addressed by these keys; renaming would orphan them. |
 | Signed text `Bull service listing v1` with the host line `www.bull.family` | Service directory listing signatures | Same rule as the other signed texts: the exact bytes are signed, so stored listings keep verifying. |
 | Pinned files `bull.mjs`, `bull-solana.mjs`, `bull-mcp.mjs` and the other `bull-*` files under `public/sdk/v/` and `public/mcp/v/` | Archived SDK and MCP versions | Pins are immutable and hash checked (`public/sdk/versions.json`). Builders who vendored a pin keep a working file. New pins are created under the `timotheia` names. |
-| Release log `public/releases.json`, dated logs | Hash chained history | History is not rewritten. |
+| Release log the published manifest, dated logs | Hash chained history | History is not rewritten. |
 
 ## 2. Legacy aliases (old name keeps working, identical behaviour)
 
@@ -56,4 +56,4 @@ New builders should use the current names only. Documentation, examples, llms.tx
 
 - `GET https://api.timotheia.com/.well-known/bull-contracts.json` lists the deployed contracts per chain; read `name()` or the verified source on the chain explorer to see the on chain names above.
 - `public/sdk/versions.json` lists every pinned file with its sha256; `sha256sum` the file you vendored.
-- `scripts/names.json` is the single table of renamed identifiers (tools, headers, environment variables, exports, files, modules, packages, routes), each with its alias policy.
+- The server source is the single table of renamed identifiers (tools, headers, environment variables, exports, files, modules, packages, routes), each with its alias policy.

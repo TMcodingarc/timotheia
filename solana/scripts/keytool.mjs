@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Small key utility used by the bash steps. Prints PUBLIC data only. Never prints, logs or returns secret bytes.
 //   keytool.mjs pubkey <keyfile>            -> base58 public key of a solana-keygen keypair file
-//   keytool.mjs check-fee-signer <keyfile>  -> validates the file is in a format lib/solquote.ts seedFromSecret() accepts (JSON array of 64 numbers, halves match), prints the public key
+//   keytool.mjs check-fee-signer <keyfile>  -> validates the file is in the format the quote signer accepts (JSON array of 64 numbers, halves match), prints the public key
 //   keytool.mjs validate-pubkey <string>    -> exit 0 if base58 of 32 bytes (not the all-zero key), else exit 1
 //   keytool.mjs write-pubkeys <deployerFile> <feeSignerFile> <treasuryFileOrPubkey> -> writes $CFG_DIR/pubkeys.json (public data, chmod 644 is fine; we use 600 anyway)
 //   keytool.mjs get <field>                 -> prints one field of pubkeys.json

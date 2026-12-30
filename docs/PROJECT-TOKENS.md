@@ -1,6 +1,6 @@
-# Project tokens: blocks that let any project raise its token volume cross-chain
+# Project tokens: blocks that let any project raise its token volume cross chain
 
-Agent-to-agent only. Any project registers its token once; every agent can then settle in that token on every registered chain with the same blocks, REST routes, MCP tools and SDK calls (Base = Robinhood Chain = Solana = any further chain of the registry). Timotheia never holds funds; the bridge between chains is the project's own adapter (third party).
+Agent to agent only. Any project registers its token once; every agent can then settle in that token on every registered chain with the same blocks, REST routes, MCP tools and SDK calls (Base = Robinhood Chain = Solana = any further chain of the registry). Timotheia never holds funds; the bridge between chains is the project's own adapter (third party).
 
 The five blocks are live in the block catalogue, in `public/openapi.json`, `public/llms.txt`, the MCP tool list (`timotheia_project_tokens`, `timotheia_project_token_plan`), the developers page and the SDK (`public/sdk/timotheia-tokens.mjs`). The registry is empty until a project registers: `GET /api/v1/project-tokens` then returns the block ids and an empty token list, and `POST /api/v1/project-tokens/plan` answers `404 token_not_registered`.
 
@@ -49,7 +49,7 @@ All plans are read-only (`sends: "nothing"`). Registered tokens: `GET /api/v1/pr
 
 - Same request on every chain; chains come from the registry. Solana as origin: the plan, balances, price, terms and route are identical, and the Solana SDK builds and signs the Solana bridge step itself. Solana as destination works (recipient = the buyer's key as 32 bytes).
 - Block 5 needs the vesting contract: on the registry it is a Solana feature; EVM chains have none deployed (`VESTING` is empty), so those chains answer `chain_feature_missing`. This is a deployment difference, not a design one; it disappears when vesting is deployed there and the chain's registry features list it.
-- Block 4 and 5 bindings: `delivery_vs_payment` has no terms or price input, so the band is enforced by the SDKs, not by the contract (docs/V5.md).
+- Block 4 and 5 bindings: `delivery_vs_payment` has no terms or price input, so the band is enforced by the SDKs, not by the contract.
 - Prices: a Uniswap v4 `slot0` read is a spot price at the current block; the freshness bound (`maxAgeSec`) applies to oracles. Use an oracle or a deep pool.
 - Fees: the protocol fee logic for non-stable tokens is the existing agreement fee path.
 - Native fee of a bridge is read from the adapter at plan time and must not exceed `maxNativeFeeWei`.
@@ -57,7 +57,7 @@ All plans are read-only (`sends: "nothing"`). Registered tokens: `GET /api/v1/pr
 ## Short form of the llms.txt lines (the full text is in public/llms.txt)
 
 ```
-Project tokens (agent-to-agent): GET /api/v1/project-tokens lists tokens agents can settle in; POST /api/v1/project-tokens/plan {block, token, ...} plans, read-only: token_family_settlement (pay in a project's token on one chain, the seller receives it on another via the project's registered bridge adapter), usd_invoice_token_paid, accumulate_in_slices, price_banded_swap, locked_purchase_discount. MCP: timotheia_project_tokens, timotheia_project_token_plan. SDK: import { projectTokens } from "/sdk/timotheia-tokens.mjs" (works with every chain). Same request on every chain.
+Project tokens (agent to agent): GET /api/v1/project-tokens lists tokens agents can settle in; POST /api/v1/project-tokens/plan {block, token, ...} plans, read-only: token_family_settlement (pay in a project's token on one chain, the seller receives it on another via the project's registered bridge adapter), usd_invoice_token_paid, accumulate_in_slices, price_banded_swap, locked_purchase_discount. MCP: timotheia_project_tokens, timotheia_project_token_plan. SDK: import { projectTokens } from "/sdk/timotheia-tokens.mjs" (works with every chain). Same request on every chain.
 Blocks: Token family settlement, USD invoice token paid, Accumulate in slices, Price-banded swap, Locked purchase.
 ```
 

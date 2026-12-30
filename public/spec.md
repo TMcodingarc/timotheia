@@ -101,7 +101,7 @@ Machine-readable error reasons (`invalid_bull_*`, `bull_window_not_over_or_objec
 
 ## 7. Chains
 
-The agreement contract, the receipt and the x402 scheme behave the same on every listed EVM chain; the network is `eip155:<chainId>` and the asset is that chain's own stablecoin. `GET /api/x402/supported` is the authoritative list. Where a chain cannot do something, the difference is documented per chain (for Solana: docs/SOLANA-PARITY.md).
+The agreement contract, the receipt and the x402 scheme behave the same on every listed EVM chain; the network is `eip155:<chainId>` and the asset is that chain's own stablecoin. `GET /api/x402/supported` is the authoritative list. Where a chain cannot do something, the difference is documented per chain (for Solana: an internal note).
 
 ## 8. Reading and verifying without the server
 

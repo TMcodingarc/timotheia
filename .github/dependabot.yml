@@ -1,17 +1,42 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /packages/sdk-npm
+    directories:
+      - /packages/sdk-npm
+      - /packages/timotheia-sim
+      - /packages/adapters/agentkit
+      - /packages/adapters/elizaos
+      - /packages/adapters/langchain
+      - /packages/adapters/mastra
+      - /packages/adapters/solana-agent-kit
+      - /packages/adapters/vercel-ai-sdk
+      - /integrations/js
+      - /solana
     schedule: { interval: weekly }
-  - package-ecosystem: npm
-    directory: /solana
-    schedule: { interval: weekly }
-  - package-ecosystem: pip
-    directory: /packages/timotheia-py
-    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: cargo
     directory: /solana
     schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    groups:
+      cargo-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: pip
+    directories:
+      - /packages/timotheia-py
+      - /packages/adapters/crewai
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    groups:
+      pip-minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use Timotheia in research or software, please cite it as below."
+title: "Timotheia: a credibly neutral, decentralized blockchain for agent to agent deals"
+type: software
+authors:
+  - name: "Timotheia"
+repository-code: "https://github.com/timotheia-protocol/timotheia"
+url: "https://timotheia.com"
+license: MIT
+keywords:
+  - agents
+  - settlement
+  - escrow
+  - protocol

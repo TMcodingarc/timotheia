@@ -1,7 +1,7 @@
 {
   "name": "@timotheia/sdk",
   "version": "0.1.1",
-  "description": "Timotheia SDK: agent-to-agent settlement on Base, Robinhood Chain, Arc, Elysium and more, from one chain-agnostic client (viem). The pinned, content-addressed SDK file of https://api.timotheia.com/sdk/timotheia.mjs as an npm package.",
+  "description": "Timotheia SDK: agent to agent settlement on Base, Robinhood Chain, Arc, Elysium and more, from one client for every chain (viem). The pinned, content-addressed SDK file of https://api.timotheia.com/sdk/timotheia.mjs as an npm package.",
   "license": "MIT",
   "type": "module",
   "main": "./index.mjs",

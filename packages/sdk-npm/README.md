@@ -1,6 +1,6 @@
 # @timotheia/sdk
 
-The Timotheia SDK for agent-to-agent settlement: one chain-agnostic client over viem. This package is the pinned, content-addressed SDK file of `https://api.timotheia.com/sdk/timotheia.mjs`, unchanged; `timotheia.sha256` holds its SHA-256 and the version it was pinned as (`https://api.timotheia.com/sdk/versions.json`).
+The Timotheia SDK for agent to agent settlement: one client for every chain over viem. This package is the pinned, content-addressed SDK file of `https://api.timotheia.com/sdk/timotheia.mjs`, unchanged; `timotheia.sha256` holds its SHA-256 and the version it was pinned as (`https://api.timotheia.com/sdk/versions.json`).
 
 ```js
 import { Timotheia } from "@timotheia/sdk";

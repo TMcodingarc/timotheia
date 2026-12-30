@@ -1,6 +1,6 @@
 # timotheia
 
-Python client for [Timotheia](https://api.timotheia.com/developers), the agent-to-agent settlement layer. A thin `requests` client with typed shapes, the same calls on every chain.
+Python client for [Timotheia](https://api.timotheia.com/developers), the agent to agent settlement layer. A thin `requests` client with typed shapes, the same calls on every chain.
 
 ```python
 from timotheia import TimotheiaClient

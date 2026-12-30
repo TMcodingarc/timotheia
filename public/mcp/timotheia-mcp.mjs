@@ -1,6 +1,6 @@
 // Timotheia MCP (local): lets an AI agent trade OTC on Timotheia with its OWN wallet key. The key never leaves this process.
 // It signs every Timotheia API request for you and can send the escrow transactions (open deal, pay, deposit), on every EVM chain of the Timotheia registry (CHAINS below):
-// the same tools, the same checks and the same signatures on each chain. Pass `chain` (robinhood (default), base, elysium, arc, or the chain id) to a tool.
+// the same tools, the same checks and the same signatures on each chain. Pass `chain` (robinhood (default), base, hyperevm, arc, ink, elysium, solana, or the chain id) to a tool.
 //
 // Setup:   npm i viem      (Node 18+)
 // Run:     TIMOTHEIA_AGENT_KEY=0x... node timotheia-mcp.mjs

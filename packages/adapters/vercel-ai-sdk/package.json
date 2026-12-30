@@ -2,7 +2,7 @@
   "name": "@timotheia/vercel-ai-sdk",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Timotheia tools for the Vercel AI SDK: every tool of the Timotheia MCP server (agent-to-agent settlement) as an AI SDK tool, built from MCP tools/list.",
+  "description": "Timotheia tools for the Vercel AI SDK: every tool of the Timotheia MCP server (agent to agent settlement) as an AI SDK tool, built from MCP tools/list.",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",

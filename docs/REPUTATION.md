@@ -51,12 +51,12 @@ The reputation reads the newest agreements of each chain up to a cap (`scan` sho
 3. Group by counterparty over all chains; order by creation time (or chain, id); keep the first 3 per counterparty.
 4. Add the amounts of kept deals whose asset equals the chain stablecoin.
 
-The code is the server source (pure, with the offline tests in `tests/repscore.cjs`, including wash-trade cases: self pairs, one pair repeating 100 times, one-token dominance).
+The code is the server source (pure, with the offline tests in the test suite, including wash-trade cases: self pairs, one pair repeating 100 times, one-token dominance).
 
 <!-- unreleased:start -->
 ## Cluster dedupe (built, off until `CLUSTER_DEDUPE=1`)
 
-Code: the server source (logic), the server source (one adapter per chain of the registry), the server source (glue). Tests: `tests/cluster.cjs`.
+Code: the server source (logic), the server source (one adapter per chain of the registry), the server source (glue). Tests: the test suite.
 
 While the switch is off, `cluster` is exactly the "not computed" object above. With `CLUSTER_DEDUPE=1`:
 
@@ -65,7 +65,7 @@ While the switch is off, `cluster` is exactly the "not computed" object above. W
 - Flagged counterparties are **excluded from `countedDeals`** (and from volume, `counterparties.countedDistinct` and the repeat-pair cap). The raw numbers stay visible: `settled.deals`, `settled.distinctCounterparties`, `volume.pricedUsdBeforeCap`. `counted + cappedOut + cluster.flaggedOut = settled.deals`.
 - Reported: `cluster = { computed: true, method: "funding-ancestor-v1", hops: 2, flaggedPairs[{chain, wallet, counterparty, relation, via}], flaggedCounterparties, flaggedOut, checked, unresolved, note }`. `unresolved` = wallets whose funder could not be found (not flagged).
 - **Honest failure:** if any read fails, times out or exceeds the rate or time budget, or a chain has no adapter, the answer is `cluster: { computed: false, reason }` and nothing is flagged. The score itself is never blocked: reads have a 6 s budget, results are cached in KV (found: 1 year, none: 1 day), reads are rate limited (240 per minute, all callers), at most 60 wallets per request. Reads that finished are cached, so a retry gets further.
-- Hubs are never ancestors: contracts (EVM `getCode`), Timotheia's own treasury and contracts, and the operator's list `CLUSTER_IGNORE_FUNDERS`. A shared exchange hot wallet that is an ordinary address flags the pair (conservative: flagging only lowers a score).
+- Hubs are never ancestors: contracts (EVM `getCode`), Timotheia's own treasury and contracts, and the operator configured list of ignored funders. A shared exchange hot wallet that is an ordinary address flags the pair (conservative: flagging only lowers a score).
 
 ### Chain support (adapters)
 | Chain family | Funder | Gas payer | Limit |

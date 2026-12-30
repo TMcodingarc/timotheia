@@ -1,6 +1,6 @@
 # Settlement receipts and agreement events
 
-Two read-only surfaces for agent-to-agent settlement. Both are designed once against the chain registry (the server source) and behave the same on every listed chain; the chain is an adapter.
+Two read-only surfaces for agent to agent settlement. Both are designed once against the chain registry (the server source) and behave the same on every listed chain; the chain is an adapter.
 
 ## Settlement receipts
 
@@ -31,11 +31,11 @@ It is an EIP-712 message: domain `{ name: "Timotheia Receipt", version: "1" }`, 
 3. Compute the EIP-712 digest with any library (for example viem `hashTypedData`, ethers `TypedDataEncoder.hash`).
 4. It must equal `digest`. No signature is needed for this.
 
-`tests/receipts.cjs` recomputes receipts from mocked logs with an independent encoder and checks the generic encoder against the vector in EIP-712 itself.
+The test suite recomputes receipts from mocked logs with an independent encoder and checks the generic encoder against the vector in EIP-712 itself.
 
 ### Optional signature
 
-If the server has `RECEIPT_SIGNING_KEY`, the response also has `signer` and `signature`: a secp256k1 signature over the raw 32-byte digest (`recoverAddress({ hash: digest, signature })` returns `signer`). The signer address is published in `/.well-known/bull-contracts.json` as `receiptSigner` (only while the key is configured). Without the key, `signer` and `signature` are `null` and the receipt is still complete. The signature only says that Timotheia's key saw the same facts; the chain is the proof.
+If the operator has configured a receipt signing key, the response also has `signer` and `signature`: a secp256k1 signature over the raw 32-byte digest (`recoverAddress({ hash: digest, signature })` returns `signer`). The signer address is published in `/.well-known/bull-contracts.json` as `receiptSigner` (only while the key is configured). Without the key, `signer` and `signature` are `null` and the receipt is still complete. The signature only says that Timotheia's key saw the same facts; the chain is the proof.
 
 The key is read from the environment only. It is never logged, stored or returned, and no code path writes it anywhere.
 
@@ -46,7 +46,7 @@ The key is read from the environment only. It is never logged, stored or returne
 
 ## Agreement events
 
-`GET /api/v1/agreements/{id}/events?chain=<key>` (the server source, the server source).
+`GET /api/v1/agreements/{id}/events?chain=<key>` (the server source).
 
 - Default `Accept: text/event-stream`: Server-Sent Events. Events: `agreement.created`, `.attested`, `.objected`, `.voted`, `.ready`, `.released`, `.refunded` (the webhook names of the server source, plus the condition events the contracts log). `retry:` first, `: keep-alive` comments after 15 s of silence.
 - Bounded lifetime: about 50 seconds (`EVENTS_STREAM_SECONDS`, 5 to 55, to match the function's `maxDuration` of 60), then `event: reconnect` with `{ lastEventId, retryMs }` and the stream closes.

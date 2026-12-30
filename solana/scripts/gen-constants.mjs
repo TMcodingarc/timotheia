@@ -3,7 +3,7 @@
 //   gen-constants.mjs write  <constants.rs> <treasuryPubkey> <feeSignerPubkey> <devnet|localnet>
 //   gen-constants.mjs verify <constants.rs> <treasuryPubkey> <feeSignerPubkey> <devnet|localnet>   (exit 1 if the file does not hold exactly these values)
 // Types are taken from constants.rs: `pub const TREASURY: Pubkey = Pubkey::new_from_array([u8; 32])`, `FEE_SIGNER` same, `CLUSTER_TAG: u32 = bull_common::cluster::CLUSTER_*`.
-// Only devnet (tag 1) and localnet (tag 3, local rehearsal) are accepted by this kit (mainnet is a separate, manual decision, see solana/DEPLOY.md "Production checklist").
+// Only devnet (tag 1) and localnet (tag 3, local rehearsal) are accepted by this kit (mainnet is a separate, manual decision).
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
@@ -14,7 +14,7 @@ const BEGIN = "// === BULL-DEPLOY-GENERATED-BEGIN ===";
 const END = "// === BULL-DEPLOY-GENERATED-END ===";
 const [mode, file, treasury, feeSigner, cluster] = process.argv.slice(2);
 if (!["write", "verify"].includes(mode) || !file || !treasury || !feeSigner || !cluster) die("usage: gen-constants.mjs write|verify <constants.rs> <treasury> <feeSigner> devnet|localnet");
-if (!["devnet", "localnet"].includes(cluster)) die(`cluster "${cluster}" refused: this kit only builds for devnet (tag 1) or the local rehearsal (localnet, tag 3)`, "mainnet needs the production checklist in solana/DEPLOY.md");
+if (!["devnet", "localnet"].includes(cluster)) die(`cluster "${cluster}" refused: this kit only builds for devnet (tag 1) or the local rehearsal (localnet, tag 3)`, "mainnet needs a separate reviewed deployment");
 const TAG = { devnet: 1, localnet: 3 }[cluster], TAG_CONST = { devnet: "CLUSTER_DEVNET", localnet: "CLUSTER_LOCALNET" }[cluster]; // solana/crates/bull_common/src/cluster.rs
 
 const t = pubkeyBytes(treasury), f = pubkeyBytes(feeSigner);

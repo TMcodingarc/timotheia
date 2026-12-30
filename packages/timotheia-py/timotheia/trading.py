@@ -1805,7 +1805,7 @@ def start_kit(role: str, chain: Optional[str] = None) -> Dict[str, Any]:
     guard = ('// curl -O https://api.timotheia.com/sdk/timotheia-trading.mjs   (once, next to your script)\n'
              'import { createDrawdownGuard } from "./timotheia-trading.mjs";\n'
              '// store: any { get(key), set(key, value) } that survives a restart (file, KV, database); the default is memory only.\n'
-             'const guard = createDrawdownGuard({ maxLossUsd: "' + r["loss"] + '", window: "utc_day", store, capRequestToRemaining: true, authorizeReset: async (token) => token === process.env.OPERATOR_RESET_TOKEN });\n'
+             'const guard = createDrawdownGuard({ maxLossUsd: "' + r["loss"] + '", window: "utc_day", store, capRequestToRemaining: true, authorizeReset: async (token) => token === process.env.GUARD_RESET_TOKEN });\n'
              'await guard.preflight({ usd: dealUsd }); // before every deal, open or swap\n'
              'await guard.record({ kind: "loss", usd: lossUsd }); // after every realised loss; kinds: see LOSS_KINDS and GAIN_KINDS')
     return {

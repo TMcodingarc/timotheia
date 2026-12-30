@@ -1,11 +1,11 @@
 # bull_stream (Solana)
 
-Source of this Solana program (deployed addresses: docs/SOLANA-MAINNET.md).
+Source of this Solana program (deployed addresses: docs/ADDRESSES.md).
 No Anchor, no Solana toolchain and no network were available where this was written. The only check that was run: every `.rs` file was
 parsed by `rustfmt` (syntax only). Expect compile errors. The program id is a random placeholder with no known keypair.
 Do not deploy, do not announce, do not put funds in it, do not list it as a live block.
 
-Solana counterpart of `contracts/BullStream.sol` and `contracts/BullVesting.sol` in one program (`Kind::Stream`, `Kind::Vesting`). Plan: an internal note.
+Solana counterpart of `contracts/BullStream.sol` and `contracts/BullVesting.sol` in one program (`Kind::Stream`, `Kind::Vesting`).
 
 ## Instructions
 | Instruction | Who | What |
@@ -44,4 +44,4 @@ The crate versions, API names, `solana_program` module paths under Solana 3.x, t
 2. The pause/resume and step rounding follow the Solidity stream contract.
 3. After a `cancel` with a vested remainder the stream stays in `Cancelled` until the payee withdraws; until then the vault rent and record stay open. There is no timeout sweep.
 4. `transfer_payee` is allowed in `Open` only; a payee of a Cancelled stream cannot reassign.
-5. Tests are in `solana/tests/30-stream.ts`.
+5. Integration tests cover this program.

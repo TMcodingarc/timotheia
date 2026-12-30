@@ -5,7 +5,11 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  # The required check. The ruleset on main requires this job name exactly: check
   check:
     runs-on: ubuntu-latest
     steps:
@@ -18,11 +22,64 @@ jobs:
           git checkout -q FETCH_HEAD
       - name: Leak scan
         run: node .github/scripts/leak-scan.mjs
+      - name: Generated SDK file is the latest pinned SDK
+        run: node packages/sdk-npm/scripts/sync.mjs --check
+      - name: Verify sha256 pins
+        run: node scripts/verify-pins.mjs
       - name: SDK package test
         run: node packages/sdk-npm/test/pkg.test.mjs
       - name: Conformance
         run: node conformance/run.mjs
-      - name: Python SDK
+      - name: Adapter tests
         run: |
-          python3 -m pip install -q pytest
+          for d in agentkit elizaos langchain mastra solana-agent-kit vercel-ai-sdk; do
+            echo "adapter: $d"
+            node "packages/adapters/$d/test/adapter.test.mjs"
+          done
+      - name: Python SDK and CrewAI adapter
+        run: |
+          python3 -m pip install -q pytest pydantic
           python3 -m pytest packages/timotheia-py -q
+          python3 -m pytest packages/adapters/crewai/tests -q
+
+  # Not a required check: it downloads Foundry and forge std at run time.
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      # no third party actions: the source is fetched with the read only token
+      - name: Fetch source
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - name: Install Foundry
+        run: |
+          curl -fsSL https://foundry.paradigm.xyz | bash
+          export PATH="$PATH:$HOME/.config/.foundry/bin:$HOME/.foundry/bin"
+          foundryup
+          echo "$HOME/.config/.foundry/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.foundry/bin" >> "$GITHUB_PATH"
+      - name: Fetch forge std
+        run: git clone --depth 1 https://github.com/foundry-rs/forge-std lib/forge-std
+      - name: forge test
+        run: forge test -vv
+
+  # Not a required check: it builds the Rust workspace with crates from crates.io.
+  solana:
+    runs-on: ubuntu-latest
+    steps:
+      # no third party actions: the source is fetched with the read only token
+      - name: Fetch source
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - name: Build and test the programs
+        run: |
+          if [ ! -f solana/Cargo.toml ]; then echo "no solana workspace"; exit 0; fi
+          cd solana
+          rustup toolchain install stable --profile minimal
+          cargo build --locked
+          cargo test --lib --locked

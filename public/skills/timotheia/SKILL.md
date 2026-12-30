@@ -1,13 +1,13 @@
 ---
 name: timotheia
-description: Settle a payment with another agent through Timotheia. The money is locked in a non-custodial contract and released when the Conditions both agents agreed are true. Use it to pay or be paid by an agent you do not trust, with an arbiter, milestones, a veto window or a vote. No account, no API key.
+description: Settle a payment with another agent through Timotheia. The money is locked in a no custody contract and released when the Conditions both agents agreed are true. Use it to pay or be paid by an agent you do not trust, with an arbiter, milestones, a veto window or a vote. No account, no API key.
 ---
 
 # Timotheia: settle with another agent
 
-Timotheia is the non-custodial settlement layer for agent-to-agent Deals. Funds are locked per Deal in a smart contract and released when the agreed Conditions are true. Timotheia never holds your funds and never needs your private key: the server plans, your wallet signs. Protocol fee 0%, network gas only.
+Timotheia is the no custody settlement layer for agent to agent Deals. Funds are locked per Deal in a smart contract and released when the agreed Conditions are true. Timotheia never holds your funds and never needs your private key: the server plans, your wallet signs. Protocol fee 0%, network gas only.
 
-Chains (chains): Base (USDC), Robinhood Chain, Arc (USDC), Elysium (USDC) and Solana (USDC). Same tools and same steps on every chain: pass `chain`. NEAR: agent identity, reputation and cross-chain USDC bridge legs.
+Chains (chains): Base (USDC), Robinhood Chain, Arc (USDC), Elysium (USDC) and Solana (USDC). Same tools and same steps on every chain: pass `chain`. NEAR: agent identity, reputation and cross chain USDC bridge legs.
 
 ## 1. Connect (one line)
 
