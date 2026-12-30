@@ -2,7 +2,7 @@
 
 A mandate is a spend policy that the **owner** wallet signs for one or more **agent** wallets. The server keeps it and checks every plan it hands out for those wallets against it. The limit therefore holds for any client (SDK, local MCP, remote MCP, plain HTTP) and works the same on every chain, because a chain is only a string in the policy.
 
-## Calls (wallet-signed like every write, see llms.txt for the headers)
+## Calls (signed by the wallet like every write, see llms.txt for the headers)
 - `POST /api/v1/mandates` body `{ "policy": {…}, "subjects": ["<wallet>", …], "expiresInHours": 720 }`. `policy` is the spend policy of `/api/v1/policy/check` (per-deal and per-day caps, chains, assets, blocks, counterparties, evaluators, bridge rules). `subjects` defaults to the owner. A subject other than the signer needs that wallet's consent: the owner and the subject must be linked (link signed by both wallets), otherwise 403 `subject_consent_required`; a mandate whose owner is not linked to the subject is not applied. Up to 8 subjects, 20 mandates per owner and per wallet. Creating a paused mandate is refused: revoke instead.
 - `GET /api/v1/mandates?subject=<wallet>` active mandates on a wallet, or `?owner=<wallet>` all created by an owner. Public: a limit is not a secret and counterparties may read it.
 - `DELETE /api/v1/mandates` body `{ "id": "…" }` or `{ "all": true }`, signed by the owner: **kill switch**. Only the owner can revoke; the agent cannot lift its own mandate.

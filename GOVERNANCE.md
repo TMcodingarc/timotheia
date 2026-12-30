@@ -15,7 +15,7 @@ Specifications in `docs/timotheia/specs` are released under CC0 1.0. Anyone can 
 A new chain is added from the shared chain registry, never with special cases. It must behave exactly like every existing chain: same API, SDK and MCP behaviour, and interconnected with every other chain. A difference is a bug unless the chain physically cannot do it, and then the reason is written in the parity docs. Process: open a proposal issue with the chain, the contract deployment plan and the parity plan. A maintainer reviews it, and the chain goes live only when the maintainers announce it.
 
 ## Contracts
-The deployed settlement contracts (Escrow, Agreement, Stream, Vesting) are immutable. They have no owner, no pause and no upgrade path. A fix means a new contract version and a notice to users. The registry contracts and the merkle claim contract have a limited owner role, described in the source of each. Official addresses are listed in `docs/ADDRESSES.md`.
+The deployed settlement contracts (Escrow, Agreement, Stream, Vesting) are immutable. They have no owner, no pause and no upgrade path. A fix means a new contract version and a notice to users. The anchor, evaluator and reputation registries and the merkle claim contract have a limited owner role, described in the source of each. Official addresses are listed in `docs/ADDRESSES.md`.
 
 ## Hosted API
 The hosted API at https://api.timotheia.com is operated by the maintainers. The contracts and the SDKs work without it: anyone can read, verify and use the contracts directly.
