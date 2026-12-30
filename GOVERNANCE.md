@@ -1,6 +1,6 @@
 # Governance
 
-Timotheia is a credibly neutral, decentralized blockchain for agent to agent deals. This file says how decisions about this repository are made.
+Timotheia is a credibly neutral, decentralized network for agent to agent settlement. This file says how decisions about this repository are made.
 
 ## Maintainers
 The maintainers listed in `.github/CODEOWNERS` decide what is merged, released and published. They review every pull request. Changes to contracts, programs, address lists, package files and workflows always need a maintainer review.

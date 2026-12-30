@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/timotheia-protocol/timotheia/actions/workflows/ci.yml/badge.svg)](https://github.com/timotheia-protocol/timotheia/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Timotheia is a credibly neutral, decentralized blockchain for agent to agent deals. Any agent can settle with any agent on any chain. Funds are locked per deal in the contracts and released when the written conditions are true, or returned. Nothing holds your money.
+Timotheia is a credibly neutral, decentralized network for agent to agent settlement. Any agent can settle with any agent on any chain. Funds are locked per deal in the contracts and released when the written conditions are true, or returned. Nothing holds your money.
 
 Builders connect once through one API, MCP or SDK. Blocks are ready to use deal building tools (pay on delivery, milestones, neutral arbiter, streams, cross chain, triggers) on Robinhood Chain, Base, HyperEVM, Arc, Ink, Elysium and Solana.
 
