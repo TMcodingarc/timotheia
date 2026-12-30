@@ -1,4 +1,4 @@
-# BullEscrow
+# BullEscrow (delivery_vs_payment)
 
 No custody two-party OTC escrow (see contracts/BullEscrow.sol).
 
@@ -11,9 +11,6 @@ Run `forge test` to compile and test the contracts.
   Needs a token with `permit`; otherwise the one-time wallet deposits with `approve` + `fundTokens` and needs a little ETH.
 - Not a mixer: it never pools funds, every deal is a separate two-party swap.
 
-## Fees (changed)
-Tiered by USD value: under $10k 2.5%, from $10k 2%, from $100k 1.5%. The contract cannot read USD prices, so
-`createDeal` takes a fee quote signed by `feeSigner` (set in the constructor) that is bound to the exact deal, the buyer, and an
-expiry. `MAX_FEE_BPS = 250` is enforced for every deal regardless of the signature. The signer can pick the fee up to the cap
-but can never touch funds.
+## Fees
+The contract cannot read USD prices, so `createDeal` takes a fee quote signed by `feeSigner` (set in the constructor) that is bound to the exact deal, the buyer, and an expiry. `MAX_FEE_BPS = 250` is enforced for every deal regardless of the signature. The signer can pick the fee up to the cap but can never touch funds. The fee schedule currently in force is published at `GET https://api.timotheia.com/api/v1` (agentFacts, fees).
 Constructor: `BullEscrow(treasury, feeSigner)`.

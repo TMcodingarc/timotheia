@@ -18,6 +18,8 @@ signer = ["eth-account>=0.13"]
 
 [project.urls]
 Homepage = "https://api.timotheia.com/developers"
+Repository = "https://github.com/timotheia-protocol/timotheia"
+Issues = "https://github.com/timotheia-protocol/timotheia/issues"
 
 [tool.setuptools]
 packages = ["timotheia"]

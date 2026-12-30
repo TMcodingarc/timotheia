@@ -33,7 +33,7 @@ The hosted sandbox serves the same routes at `https://api.timotheia.com/api/v1/s
 
 ## What it models
 
-- One fake chain per registry chain key (robinhood, base, arc, elysium, solana), generated from the real chain registry (`data/registry.mjs`).
+- One fake chain per registry chain key (robinhood, base, hyperevm, arc, ink, elysium, solana), generated from the real chain registry (`data/registry.mjs`).
 - `faucet`: simulated stablecoin and gas coin for any wallet. Transactions cost no gas in the simulator.
 - Clock: `advance(seconds)`. Nothing moves with real time.
 - Agreements: `time_after`, `attest`, `unless` (optimistic window), `veto` (confirmed + veto window), `quorum` (panel, two of three), `deal_settled`; create, fund, attest, object, vote, release, refund, with the contract rules of `BullAgreement.sol`.

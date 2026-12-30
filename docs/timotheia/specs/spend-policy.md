@@ -1,11 +1,11 @@
-# Spend policy for agents (testnet scope item 5)
+# Spend policy for agents
 
 Status: the REST route and the settle-plan field answer 503 `not_enabled` unless the layer is enabled on the deployment. The SDK and MCP additions are described below.
 
 ## What it is
 One reusable policy object, evaluated BEFORE any signing or plan execution, by a pure deterministic function (the server source). It only restricts: it can deny a payment, never create or approve one. Timotheia holds no funds and stores no policy or ledger: the signer (SDK, local MCP) keeps the ledger and is the enforcement point; the server answers the same question with the same code. The on chain account module is the mainnet phase (IA1 5.5) and is out of scope.
 
-For every chain: a chain is only a string key resolved through the chain registry (`resolveRegistryChain`, aliases and ids included, extraChains added by the caller's normaliser). Behaviour is identical on every registry chain, Timotheia devnet/testnet included once registered; the test suite runs the same check on every enabled registry chain and compares decisions. NEAR (no deal contracts) does not resolve as a settlement chain, as in every other deal route.
+For every chain: a chain is only a string key resolved through the chain registry (`resolveRegistryChain`, aliases and ids included, extraChains added by the caller's normaliser). Behaviour is identical on every registry chain, the test suite runs the same check on every enabled registry chain and compares decisions. NEAR (no deal contracts) does not resolve as a settlement chain, as in every other deal route.
 
 ## Policy object (version 1, all fields optional, absent = not constrained)
 | field | meaning |
@@ -39,7 +39,7 @@ Unknown fields are refused (`bad_policy`), never dropped. `policyHash` = sha256 
 - Window: default `rolling_24h`: an entry counts while `at > now - 86400` (it leaves exactly 24 h after it was recorded), so there is no burst across midnight. `dayWindow: "utc_day"`: day rollover at 00:00:00 UTC, an entry at 23:59:59 counts for the old day, at 00:00:00 for the new one (2x burst possible across midnight). Entries dated in the future always count (clock skew never frees budget).
 - Replay: a `requestId` already in the ledger (7 day retention) is denied `replay` (a requestId is forgotten after the 7 day retention, so the same id can be used again after 7 days; the signer keeps unique ids); `commitSpend` refuses duplicates and denied decisions; denied requests are never recorded.
 - Stable assets are priced 1 USD; every other asset needs a price in the context (`prices`), from the signer's own price source.
-- Reputation is a read-only INPUT (`reputation` snapshot keyed by wallet). Stub: `repFactsOf()` maps the facts shape of the server source / the server source; until the reputation registry (item 1) exists the snapshot comes from the caller. The score never outputs a money limit (D5): it only gates a counterparty.
+- Reputation is a read-only INPUT (`reputation` snapshot keyed by wallet). Stub: `repFactsOf()` maps the facts shape of the server source / the server source; the snapshot comes from the caller. The score never outputs a money limit: it only gates a counterparty.
 
 ## Server answers are advisory
 The server is stateless and every input that matters is caller-supplied: `ledger` (an empty ledger resets the daily cap), `reputation`, `prices` and, on `/policy/check`, the `request` itself (amount, counterparty). A server `allow: true` therefore only says "this input passes this policy". Both responses carry `enforcement: "advisory_inputs_by_caller"`. In settle-plan chain, asset, USD, seller, payee and bridge are derived from the resolved plan; ledger and reputation stay the caller's. The enforcement point is the signer, which keeps its own ledger and price source and must serialise evaluate+commit (two parallel checks against the same ledger both allow).
@@ -54,7 +54,7 @@ The server is stateless and every input that matters is caller-supplied: `ledger
 - The policy is optional; public surfaces list it once the layer is enabled.
 
 ## Limits
-- Prices for non-stable assets are the caller's input. The server cannot enforce a day cap by itself (stateless): the ledger is the signer's. A signer that skips the check is not stopped; the on chain module (mainnet phase) closes that.
+- Prices for non-stable assets are the caller's input. The server cannot enforce a day cap by itself (stateless): the ledger is the signer's. A signer that skips the check is not stopped; a planned on chain module closes that.
 
 ### Second review fixes
 - Addresses are family aware: EVM `0x` + 40 hex (any case, lower-cased), Solana base58 32 to 44 characters, NEAR account id rules; anything else (including a `0x` value that is not a valid EVM address) is unevaluable and denied or refused in a policy.

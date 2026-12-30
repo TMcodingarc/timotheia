@@ -13,7 +13,7 @@ Releases are cut by maintainers. Nothing is published from a laptop and no token
 ## One time setup (maintainers)
 - npm: for every package, add a trusted publisher in the package settings on npmjs.com (repository `timotheia-protocol/timotheia`, workflow `release.yml`). A new package must be published once by hand first so the package page exists, or the scope must allow it. No `NPM_TOKEN` secret is used.
 - GitHub: the `v*` tags should be protected so only maintainers can create them (Settings, Rules).
-- PyPI: the Python package is not published yet. When it is, set up a PyPI trusted publisher for `packages/timotheia-py` and enable the commented job in `release.yml`.
+- PyPI: `timotheia` and `timotheia-crewai` are published. To publish new versions from CI, set up a PyPI trusted publisher for each project (owner `timotheia-protocol`, repository `timotheia`, workflow `release.yml`) and enable the commented job in `release.yml`.
 
 ## Versions of generated files
 The SDK file is pinned by content. After the SDK changes at the source it is pinned, synced into `packages/sdk-npm` and the package version is bumped. Never edit `packages/sdk-npm/timotheia.mjs` by hand.
