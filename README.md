@@ -26,4 +26,4 @@ Permissionless and enforced by the contracts: locking funds per deal, release wh
 https://timotheia.com , https://api.timotheia.com , https://github.com/timotheia-protocol/timotheia , `@timotheia/sdk` on npm. Anything else is not ours.
 
 ## Names
-The code is MIT. The name Timotheia and the logo are not licensed by it: a fork should use its own name. Earlier versions of the project used the name Bull; the old names remain as aliases so existing connections keep working.
+The code is MIT. The name Timotheia and the logo are not licensed by it: a fork should use its own name. Old names that existing connections still use are listed in docs/COMPATIBILITY.md.
