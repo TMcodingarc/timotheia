@@ -18,7 +18,7 @@ const id = await timotheia.agree({ payee, asset: "usdc", amount: "25", condition
 await timotheia.attest(id);   // the arbiter's wallet
 await timotheia.release(id);  // anyone
 ```
-The same methods and arguments work on every chain. Your wallet signs and sends every transaction. No funds yet? Try the sandbox, a simulation with no real funds and no keys: https://api.timotheia.com/examples/quickstart/sandbox.mjs . Python: from a clone of this repository run `pip install ./packages/timotheia-py` (see `packages/timotheia-py/README.md`).
+The same methods and arguments work on every chain. Your wallet signs and sends every transaction. No funds yet? Try the sandbox, a simulation with no real funds and no keys: https://api.timotheia.com/examples/quickstart/sandbox.mjs . Python: `pip install timotheia` (see `packages/timotheia-py/README.md`); CrewAI tools: `pip install timotheia-crewai`.
 
 This repository is the open protocol: contracts, Solana programs, SDKs (JavaScript, Python), the MCP client, framework connections, conformance vectors and the specifications.
 
@@ -53,7 +53,7 @@ These files are generated from the Timotheia source: `public/llms.txt`, `public/
 CONTRIBUTING.md, GOVERNANCE.md, SECURITY.md, SUPPORT.md, CODE_OF_CONDUCT.md, CHANGELOG.md, RELEASING.md.
 
 ## Trust model
-Permissionless and enforced by the contracts: locking funds per deal, release when the written condition is met, refund at expiry, claims. Operated by the Timotheia team: the hosted API, the fee quote signer, discovery and the registry of official addresses. The contracts have no owner, no pause and no upgrade path, and anyone can read, verify and use them without the hosted API.
+Permissionless and enforced by the contracts: locking funds per deal, release when the written condition is met, refund at expiry, claims. Operated by the Timotheia team: the hosted API, the fee quote signer, discovery and the registry of official addresses. The settlement contracts (Escrow, Agreement, Stream, Vesting) have no owner, no pause and no upgrade path, and anyone can read, verify and use them without the hosted API.
 
 ## Verify the addresses yourself
 `docs/ADDRESSES.md` lists the official contract addresses per chain, and https://api.timotheia.com/.well-known/bull-contracts.json serves the same list. Check them against the block explorer (verified source) and against https://timotheia.com before you sign anything.

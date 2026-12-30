@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "timotheia-crewai"
 version = "0.1.0"
-description = "Timotheia tools for CrewAI: every tool of the Timotheia MCP server (agent-to-agent settlement) as a CrewAI BaseTool, built from MCP tools/list."
+description = "Timotheia tools for CrewAI: every tool of the Timotheia MCP server (agent to agent settlement) as a CrewAI BaseTool, built from MCP tools/list."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -17,6 +17,8 @@ crewai = ["crewai>=0.100"]
 
 [project.urls]
 Homepage = "https://api.timotheia.com/developers"
+Repository = "https://github.com/timotheia-protocol/timotheia"
+Issues = "https://github.com/timotheia-protocol/timotheia/issues"
 
 [tool.setuptools]
 packages = ["timotheia_crewai"]

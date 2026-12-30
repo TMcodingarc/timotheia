@@ -1,5 +1,9 @@
 # timotheia-crewai
 
+```
+pip install timotheia-crewai
+```
+
 The Timotheia tools as CrewAI tools. The list comes from the MCP `tools/list` of the Timotheia server at run time, so it is always the live set of tools and arguments.
 
 ```python
