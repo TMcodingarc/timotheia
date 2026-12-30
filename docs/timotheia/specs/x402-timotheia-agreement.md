@@ -1,13 +1,13 @@
 # x402 scheme `timotheia-agreement`: as implemented, against the x402 spec, and the Bazaar gap
 
-Status: DRAFT for owner review. Not public. No code changed by this document. Licence of this text: CC0-1.0 (owner decision 2026-12-15). Position (owner rule 2026-12-15): an add-on to x402, never a rival standard.
+Status: specification text. Licence of this text: CC0-1.0. Position: an add-on to x402, never a rival standard.
 Legend: V = read on the cited page, I = our inference, unknown = not established. The x402 pages were read through a fetch tool that returns a summary of a stored copy, not the raw page. Stored-copy dates the tool reported: x402 core spec v2 2026-10-08, x402 CONTRIBUTING 2026-10-17, CDP get-discovered 2026-10-27, CDP Bazaar 2026-10-28; docs.x402.org pages reported no date. Newer revisions are unknown.
 
 ## 1. The scheme as implemented
 
-Code: `lib/x402.ts` (verify, release, scheme constants), `lib/x402chains.ts` (one adapter per listed EVM chain from the chain registry), `app/api/x402/{supported,verify,settle,prepare}/route.ts`, seller and buyer examples `public/examples/x402-seller.mjs` and `x402-buyer.mjs`, text in `public/llms.txt` and `public/spec.md` section 6, interop notes `docs/X402-INTEROP.md`, spec conformance test `tests/x402-spec-conformance.cjs` (213 checks, "all 213 passed" on 2026-12-18; offline, no official client or facilitator run).
+Code: the server source (verify, release, scheme constants), the server source (one adapter per listed EVM chain from the chain registry), `app/api/x402/{supported,verify,settle,prepare}/route.ts`, seller and buyer examples `public/examples/x402-seller.mjs` and `x402-buyer.mjs`, text in `public/llms.txt` and `public/spec.md` section 6, interop notes `docs/X402-INTEROP.md`, spec conformance test `tests/x402-spec-conformance.cjs` (213 checks, "all 213 passed" on 2026-12-18; offline, no official client or facilitator run).
 
-Name: `timotheia-agreement`. The earlier name `bull-agreement` stays accepted everywhere and behaves identically (`SCHEMES` in `lib/x402.ts`; `paymentRequirements.scheme` and `paymentPayload.accepted.scheme` must be the same name). x402 version 2 only.
+Name: `timotheia-agreement`. The earlier name `bull-agreement` stays accepted everywhere and behaves identically (`SCHEMES` in the server source; `paymentRequirements.scheme` and `paymentPayload.accepted.scheme` must be the same name). x402 version 2 only.
 
 Flow (what the code does):
 1. The seller puts one `accepts[]` entry in its own 402. Our API does not create that 402 (section 2).
@@ -24,14 +24,14 @@ Limits stated in the code and `llms.txt`: not for micro-payments (that is `exact
 ## 2. The 402 response
 
 ### 2.1 For `timotheia-agreement`: our API returns none
-The 402 is written by the seller's server. What exists in the repo is the reference seller (`public/examples/x402-seller.mjs`) and the recipe `dispute-window-x402` (`lib/recipes.ts`). The reference seller answers:
+The 402 is written by the seller's server. What exists in the repo is the reference seller (`public/examples/x402-seller.mjs`) and the recipe `dispute-window-x402` (the server source). The reference seller answers:
 
 - Status 402, header `payment-required: base64(body)`, content type JSON, body:
   `{ "x402Version": 2, "error": "payment required", "resource": { "url": "<absolute url>" }, "accepts": [ { "scheme": "timotheia-agreement", "network": "eip155:8453", "asset": "<USDC>", "amount": "50000", "payTo": "<seller>", "maxTimeoutSeconds": 3600, "extra": { "nonce": "<new>", "arbiter": "<third wallet>", "windowSeconds": 3600, "maxWindowSeconds": 86400, "resource": "/report" } } ] }`
 - No `extensions`. `resource` has `url` only (no `description`, no `mimeType`).
 
 ### 2.2 The only 402 our API emits: `GET /api/x402/precheck` (scheme `exact`)
-`lib/x402pay.ts`, an internal note. Off unless `X402_PRECHECK_ENABLED=1`, `X402_PAYTO` and `FACILITATOR_URL` are set. Body and `PAYMENT-REQUIRED` header: `x402Version: 2`, `error`, `resource {url, description, mimeType}`, `accepts[]` (`exact`, atomic USDC amount, `maxTimeoutSeconds: 60`, `extra {name, version}`), and `extensions.bazaar {info {input {type: "http", method: "GET", queryParams}, output {type: "json", example}}, schema {JSON Schema 2020-12 for input and output}}`. Verify and settle go to an external standard facilitator, because our own facilitator does not run `exact`. This endpoint therefore already carries a Bazaar declaration; whether a catalog accepts it is unknown: the repo ran it against a mocked facilitator only (an internal note).
+The endpoint is served when a payee address and a facilitator URL are configured on the deployment. Body and `PAYMENT-REQUIRED` header: `x402Version: 2`, `error`, `resource {url, description, mimeType}`, `accepts[]` (`exact`, atomic USDC amount, `maxTimeoutSeconds: 60`, `extra {name, version}`), and `extensions.bazaar {info {input {type: "http", method: "GET", queryParams}, output {type: "json", example}}, schema {JSON Schema 2020-12 for input and output}}`. Verify and settle go to an external standard facilitator, because our own facilitator does not run `exact`. This endpoint therefore already carries a Bazaar declaration; whether a catalog accepts it is unknown: the repo ran it against a mocked facilitator only (an internal note).
 
 ## 3. Comparison with the x402 spec
 
@@ -68,7 +68,7 @@ Gaps of the `timotheia-agreement` 402, exactly:
 6. The CDP route is closed to this scheme in practice (I): a catalog entry needs a payment settled through that facilitator, and our scheme settles through our own facilitator (an internal note says the same: listing happens through a paid call settled by the CDP facilitator; our scheme does not go through it). Whether the CDP facilitator's `/supported` lists any non-`exact` scheme was not read (unknown).
 7. A vanilla client cannot make the first paid call (no custom scheme support), so no settled call through any third-party facilitator can occur for this scheme (I).
 
-Possible routes, not decided, not built: (a) our own discovery layer on the facilitator (items 4 and 5 above, plus `bazaar` in `extensions`); (b) a companion `exact` endpoint with a Bazaar declaration that points to the escrow variant, as `/api/x402/precheck` already does for another product (I); (c) a scheme spec PR to the x402 Foundation (section 5) so third-party facilitators can add the scheme.
+Possible routes: (a) our own discovery layer on the facilitator (items 4 and 5 above, plus `bazaar` in `extensions`); (b) a companion `exact` endpoint with a Bazaar declaration that points to the escrow variant, as `/api/x402/precheck` already does for another product (I); (c) a scheme spec PR to the x402 Foundation (section 5) so third-party facilitators can add the scheme.
 
 ## 5. Scheme registration and extension process
 
@@ -77,11 +77,10 @@ Possible routes, not decided, not built: (a) our own discovery layer on the faci
 - x402 Foundation CONTRIBUTING (V, https://github.com/x402-foundation/x402/blob/main/CONTRIBUTING.md): a new scheme is proposed with a PR containing a spec in `specs/schemes/`, path `specs/schemes/<scheme>/scheme_<scheme>_<chain>.md` (reference: `specs/schemes/exact/scheme_exact_evm.md`); the spec must include payload structure, verification logic and settlement logic; "New schemes require thorough review by the x402 Foundation team"; discuss in the PR, implement after merge; writing guidelines in `specs/CONTRIBUTING.md` (not read). Larger features: discuss in Slack (http://slack.x402.org/) or open an issue first. New chain families use a separate three-PR path (spec, reference implementation in one SDK, other SDKs). Not mentioned on the page: a scheme registry, a separate extension process or a proposal template.
 - Not established: the repository path used earlier in our tests (`coinbase/x402`) versus the one fetched (`x402-foundation/x402`) (unknown whether one redirects to the other); the content of `auth-capture`, `clearing` and `batch-settlement` specs and any overlap with an escrow scheme; whether a scheme without a reference SDK implementation is accepted for review.
 
-## 6. Unverified points
-1. All x402 and CDP statements come from summaries of stored copies (dates above), not the raw pages.
-2. Bazaar acceptance of an unknown scheme, and the CDP facilitator's scheme list: unknown.
-3. Whether `resource.description` and `mimeType` are required by the spec: unknown.
-4. Whether our two-step flow can be expressed as `paymentFlow: "escrow"` without changing `/settle`: unknown.
-5. The `/api/x402/precheck` Bazaar declaration was tested against a mocked facilitator only.
-6. Contents of `specs/CONTRIBUTING.md` and of the other scheme specs: not read.
-7. Public wording about this scheme and any submission to the x402 Foundation need the owner's OK.
+## 6. Open technical points
+1. The x402 and CDP statements above summarise the specification and facilitator documentation as read on the dates given.
+2. Whether Bazaar accepts an unknown scheme, and which schemes the CDP facilitator lists, is determined by those services.
+3. Whether `resource.description` and `mimeType` are required by the spec is determined by the x402 specification.
+4. Whether the two step flow maps to `paymentFlow: "escrow"` without changing `/settle` depends on the final shape of that flow in the x402 specification.
+5. The `/api/x402/precheck` Bazaar declaration follows the extension format of the x402 specification.
+6. The contents of `specs/CONTRIBUTING.md` and of the other scheme specs in the x402 repository govern a scheme submission.

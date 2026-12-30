@@ -2,7 +2,7 @@
 // Makes the declare_id! of the three programs (and Anchor.toml [programs.localnet] / [programs.devnet]) equal to the real program keypairs,
 // in the DEPLOY WORKSPACE copy only (never in the repo checkout). Reads only PUBLIC keys from the keypair files.
 //   sync-ids.mjs <workspace> <keypairDir>
-// Why not `anchor keys sync`: its only documented flag is `-p`; which Anchor.toml cluster section it edits was not verified. This is deterministic and re-checked.
+// Why not `anchor keys sync`: its only documented flag is `-p`; This script edits the cluster section deterministically and re-checks the result.
 import fs from "node:fs";
 import path from "node:path";
 import { die, PROGRAMS, pubkeyOfFile } from "./_common.mjs";

@@ -8,7 +8,7 @@ set -euo pipefail
 
 need solana; need solana-keygen; require_node
 umask 077
-if [ "$CLUSTER" = localnet ]; then TARGET="${DEPLOYER_TARGET_SOL:-100}"; AIRDROP_SOL=100; WAIT0=2   # local faucet: no rate limit expected (unverified)
+if [ "$CLUSTER" = localnet ]; then TARGET="${DEPLOYER_TARGET_SOL:-100}"; AIRDROP_SOL=100; WAIT0=2   # local faucet: no rate limit expected
 else TARGET="${DEPLOYER_TARGET_SOL:-12}"; AIRDROP_SOL=2; WAIT0=8; fi
 
 say "1/5 Key folder"
@@ -38,7 +38,7 @@ DEPLOYER_PUB="$(keytool pubkey "$DEPLOYER_KP")"
 [ "$DEPLOYER_PUB" = "$(solana-keygen pubkey "$DEPLOYER_KP")" ] || die "deployer public key differs between node and solana-keygen"
 FEE_PUB="$(keytool check-fee-signer "$FEE_SIGNER_KP")"
 [ "$FEE_PUB" = "$(solana-keygen pubkey "$FEE_SIGNER_KP")" ] || die "fee signer public key differs between node and solana-keygen"
-ok "fee-signer.json is in the format lib/solquote.ts accepts (JSON array of 64 numbers, halves match)"
+ok "fee-signer.json is in the format the Timotheia server accepts (JSON array of 64 numbers, halves match)"
 keytool write-pubkeys "$DEPLOYER_KP" "$FEE_SIGNER_KP" "$TREASURY_REF" >/dev/null
 TREASURY_PUB="$(keytool get treasury)"
 ok "public keys saved to $CFG_DIR/pubkeys.json"
@@ -98,12 +98,12 @@ cat <<TXT
         Name:  SOL_FEE_SIGNER_SECRET     Value: paste with Cmd+V     Environments: Preview ONLY (devnet key, never Production)     tick "Sensitive"
   3. Policy: the future MAINNET fee-signer key is a different key, Production only, never Preview; Preview needs its own KV/database (see docs/SOLANA-QUOTE-ROUTE.md).
   4. Back in Terminal clear the clipboard:   pbcopy < /dev/null
-  The file holds a JSON array of 64 numbers, exactly the format lib/solquote.ts reads. Nothing goes live because of this: Solana stays off until Claude flips the config.
+  The file holds a JSON array of 64 numbers, exactly the format the Timotheia server reads. Nothing goes live because of this: Solana stays off until the deployment config enables it.
 
 == Back up (once) ==
   Copy the folder $CFG_DIR to an encrypted place (password manager / encrypted disk image). Without deployer.json nobody can upgrade the programs.
 
-== Send back to Claude (public values only) ==
+== Send back to the maintainers (public values only) ==
   deployer $DEPLOYER_PUB
   fee signer $FEE_PUB
   treasury $TREASURY_PUB

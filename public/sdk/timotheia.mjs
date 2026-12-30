@@ -31,7 +31,7 @@
 //   // 2. Your own conditions:  timotheia.agree({ payee, asset: "usdc", amount: "5", conditions: [{ type: "attest", by }, { type: "veto", by, afterHours: 24, attestIndex: 0 }] })
 //
 //   // 3. Atomic token swap (delivery vs payment). Robinhood Chain: pay in ETH or USDG. Base (chain: "base"): pay in USDC. Agreements and streams are live there.
-//   //    seller:  const c = await bullSeller.consent({ buyer, sellToken, sellAmount: "1000", payAsset: "usdc", payAmount: "250" });   // EIP-712, bound to this chain's escrow
+//   //    seller:  const c = await timotheiaSeller.consent({ buyer, sellToken, sellAmount: "1000", payAsset: "usdc", payAmount: "250" });   // EIP-712, bound to this chain's escrow
 //   //    buyer:   const dealId = await timotheia.open({ seller, sellToken, sellAmount: "1000", payAsset: "usdc", payAmount: "250", ...c });  await timotheia.fund(dealId);   // Robinhood: payAsset "eth" or "usdg"
 //   //    await timotheia.fund(dealId); await timotheia.waitSettled(dealId);
 //
@@ -452,7 +452,7 @@ function checkBridge(q, req) {
   return q;
 }
 /** Relay /quote/v2 response -> Timotheia's transaction-step shape (same as POST /api/v1/bridge/quote). */
-function relayToBull(req, j, price = null) {
+function relayToTimotheia(req, j, price = null) {
   const d = j?.details || {};
   if (!d.recipient || low(d.recipient) !== low(req.user)) bad("Relay's recipient is missing or is not your address.");
   const eth = req.inKind === "eth", outEth = req.outKind === "eth";
@@ -1781,7 +1781,7 @@ export class Timotheia {
           if (req.to.svm || req.to.near) bad(`${req.to.name} as destination goes through the Timotheia server (it checks the link and the ${req.to.name} recipient): do not set relayApiKey for this route.`);
           if (req.inKind === "eth" && !req.allowedTo.length) bad("native ETH routes with your own Relay key need a router you verified: set BRIDGE_ETH_ALLOWED_TO (comma separated). Timotheia cannot verify Relay's router addresses for you.");
           const j = await relay("/quote/v2", { user: req.user, originChainId: req.from.id, destinationChainId: req.to.id, originCurrency: req.inCur, destinationCurrency: req.outCur, amount: req.raw.toString(), tradeType: "EXACT_INPUT", recipient: req.user, ...(req.gasTopupUsd ? { topupGas: true, topupGasAmount: String(Math.round(req.gasTopupUsd * 1e6)) } : {}) });
-          const rq = checkBridge(relayToBull(req, j, price), req); await codeCheck(rq, req.from); return rq;
+          const rq = checkBridge(relayToTimotheia(req, j, price), req); await codeCheck(rq, req.from); return rq;
         }
         const r = await fetch(this.base + "/api/v1/bridge/quote", { redirect: "error", signal: AbortSignal.timeout(30000), method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ fromChain: req.from.key, toChain: req.to.key, amount: req.amount, user: req.user, ...(req.to.svm || req.to.near ? { recipient: req.recipient } : {}), ...(req.gasTopupUsd ? { gasTopupUsd: req.gasTopupUsd } : {}), ...(req.mixed ? { fromAsset: req.inKind, toAsset: req.outKind } : req.asset === "eth" ? { asset: "eth" } : {}) }) });
         const j = await readJson(r);
@@ -2332,9 +2332,9 @@ export class Timotheia {
     return { id: out.agreement?.id ?? null, settlementChain: out.chain, bridged: !!(out.bridge?.needed && out.bridge?.quoteId), state: out };
   }
 }
-export { Timotheia as Bull };
-export { TimotheiaSettleError as BullSettleError };
-export { pinnedTimotheiaContracts as pinnedBullContracts };
-export { precheckTimotheia as precheckBull };
-export { resolveTimotheia as resolveBull };
-export { verifyTimotheiaContract as verifyBullContract };
+export { Timotheia as Bull }; // compatibility alias for the previous name
+export { TimotheiaSettleError as BullSettleError }; // compatibility alias for the previous name
+export { pinnedTimotheiaContracts as pinnedBullContracts }; // compatibility alias for the previous name
+export { precheckTimotheia as precheckBull }; // compatibility alias for the previous name
+export { resolveTimotheia as resolveBull }; // compatibility alias for the previous name
+export { verifyTimotheiaContract as verifyBullContract }; // compatibility alias for the previous name

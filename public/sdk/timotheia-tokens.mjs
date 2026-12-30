@@ -1,6 +1,6 @@
 // Timotheia project-token blocks for the SDK. ONE module for every chain: it wraps a Timotheia instance from /sdk/timotheia.mjs (EVM chains) or /sdk/timotheia-solana.mjs (Solana), which expose the same methods.
 //   import { Timotheia } from "./timotheia.mjs";  import { projectTokens } from "./timotheia-tokens.mjs";
-//   const pt = projectTokens({ bulls: { base: bullBase, robinhood: bullRh }, clients: { base: { walletClient, publicClient } }, entries: [PINNED_ENTRY] });
+//   const pt = projectTokens({ bulls: { base: timBase, robinhood: timRh }, clients: { base: { walletClient, publicClient } }, entries: [PINNED_ENTRY] });
 // PINNED ENTRIES: `entries` are the token registry entries YOU verified (GET /api/v1/project-tokens shows them). The SDK never takes an adapter address, token address, destination id or price source from a server answer:
 // every bridge transaction in a plan is decoded and compared with your pinned adapter, and anything else is refused (TimotheiaTokenError). Timotheia holds no funds; the bridge itself is the project's adapter (third party).
 // No imports: pure ES module (BigInt). Same checks as lib/projecttokens*.ts (tests/project-tokens.cjs runs both against each other).
@@ -121,7 +121,7 @@ export const fmtRaw = (v, d) => { const x = BigInt(v).toString().padStart(d + 1,
 export const tokenForUsd = (usdMicro, d, priceE18) => (usdMicro * 10n ** BigInt(d) * 10n ** 12n + priceE18 - 1n) / priceE18;
 const p18 = (s) => { const [i, f = ""] = String(s).split("."); return BigInt(i) * E18 + BigInt(f.padEnd(18, "0").slice(0, 18)); };
 export function quoteTerms(q) {
-  return ["bull-project-token/1", `token: ${q.token} on ${q.chain}`, `invoice: ${q.usd} USD`, `reference price: ${q.priceUsd} USD per token (${q.source}, observed ${q.observedAt})`,
+  return ["tim-project-token/1", `token: ${q.token} on ${q.chain}`, `invoice: ${q.usd} USD`, `reference price: ${q.priceUsd} USD per token (${q.source}, observed ${q.observedAt})`,
     ...(q.discountBps ? [`discount: ${q.discountBps} bps below the reference price`] : []), `token amount: ${q.amount}`, `accepted range at pay time: ${q.minAmount} to ${q.maxAmount} (max slippage ${q.maxSlippageBps} bps)`,
     ...(q.lock ? [`delivery: locked in the vesting contract, cliff ${q.lock.cliffDays} d, duration ${q.lock.durationDays} d, step ${q.lock.stepDays} d`] : [])].join("\n");
 }
@@ -206,15 +206,15 @@ export class ProjectTokens {
       const have = async () => BigInt(await sc.readContract({ address: t.addresses[body.settlementChain], abi: [{ type: "function", name: "balanceOf", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "uint256" }] }], functionName: "balanceOf", args: [p.buyer] }));
       while ((await have()) < BigInt(p.amountRaw)) { if (this.now() > end) bad("arrival_timeout", "the token has not arrived yet. The bridge is not lost: it pays only to your own address. Call settleToken again once it has arrived.", { plan: p }); await new Promise((r) => setTimeout(r, everyMs)); }
     }
-    const bull = this.bulls[body.settlementChain]; if (!bull) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
-    const { template, chain, ...params } = p.then.body; return bull.deal(template, params);
+    const tim = this.bulls[body.settlementChain]; if (!tim) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
+    const { template, chain, ...params } = p.then.body; return tim.deal(template, params);
   }
   /** Block 2: quote, verify, re-read the price, open. */
   async payUsdInvoice(body, { dryRun = false } = {}) {
     const t = this.entry(body.token), p = await this.plan({ ...body, block: "usd_invoice_token_paid" });
     checkQuoteAtPayTime(t, p.quote, await this.#price(t), { now: this.now() });
-    if (dryRun) return p; const bull = this.bulls[body.settlementChain]; if (!bull) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
-    const { template, chain, ...params } = p.then.body; return bull.deal(template, params);
+    if (dryRun) return p; const tim = this.bulls[body.settlementChain]; if (!tim) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
+    const { template, chain, ...params } = p.then.body; return tim.deal(template, params);
   }
   /** Block 4: refuses outside the band right before opening. Both sides call assertInBand before they fund. */
   async assertInBand(token, band) { const t = this.entry(token); checkBand(t, band, await this.#price(t), this.now()); return true; }
@@ -222,8 +222,8 @@ export class ProjectTokens {
     const t = this.entry(body.token), p = await this.plan({ ...body, block: "price_banded_swap" });
     if (low(p.then.body.sellToken) !== low(t.addresses[body.settlementChain])) bad("wrong_token", "the swap sells another token than your pinned one.");
     checkBand(t, p.band, await this.#price(t), this.now()); if (dryRun) return p;
-    const bull = this.bulls[body.settlementChain]; if (!bull) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
-    const { template, chain, ...params } = p.then.body; return bull.deal(template, params);
+    const tim = this.bulls[body.settlementChain]; if (!tim) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
+    const { template, chain, ...params } = p.then.body; return tim.deal(template, params);
   }
   /** Block 3: the slice schedule. Run runSlice(slice) at each notBefore. */
   async accumulate(body) { const p = await this.plan({ ...body, block: "accumulate_in_slices" }); return { ...p, runSlice: (s, o) => this.bandedSwap(s.swap.body, o) }; }
@@ -231,4 +231,4 @@ export class ProjectTokens {
   async lockedPurchase(body) { return this.plan({ ...body, block: "locked_purchase_discount" }); }
 }
 export const projectTokens = (opts) => new ProjectTokens(opts);
-export { TimotheiaTokenError as BullTokenError };
+export { TimotheiaTokenError as BullTokenError }; // compatibility alias for the previous name

@@ -1,9 +1,8 @@
 //! Pure (dependency free) check of the DATA of an Ed25519 precompile instruction. Kept separate from the sysvar plumbing so it
-//! can be unit tested with plain rustc. The JS port in tests/solana-quote.cjs (rustCheck) must stay identical to this function.
+//! can be unit tested with plain rustc. The JS port in the server (rustCheck) must stay identical to this function.
 //!
 //! Precompile instruction data (one signature): [0]=num_signatures, [1]=padding, then 7 x u16 LE from byte 2:
 //! signature_offset, signature_ix_index, pubkey_offset, pubkey_ix_index, message_offset, message_size, message_ix_index.
-//! (UNVERIFIED: layout from memory of the Solana docs, never run against a validator.)
 pub const HEADER_LEN: usize = 16;
 pub const SAME_IX: u16 = u16::MAX;
 

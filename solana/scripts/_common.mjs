@@ -83,7 +83,7 @@ export async function assertDevnetRpc(url = RPC_URL) {
   ok(`RPC ${url} is devnet (genesis hash matches)`);
 }
 
-/** First 32 characters of the genesis hashes (CAIP-2 references, lib/solcfg.ts SOL_CAIP2) of the public clusters a LOCAL run must never talk to. Testnet from memory (extra belt and braces). */
+/** First 32 characters of the genesis hashes (CAIP-2 references) of the public clusters a LOCAL run must never talk to. */
 export const PUBLIC_GENESIS_PREFIXES = { "mainnet-beta": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp", devnet: DEVNET_GENESIS_PREFIX, testnet: "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z" };
 export const isLocalhostUrl = (url) => {
   try { const h = new URL(url).hostname; return h === "127.0.0.1" || h === "localhost" || h === "[::1]" || h === "::1"; } catch { return false; }

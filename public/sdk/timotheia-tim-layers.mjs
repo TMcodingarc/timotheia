@@ -124,4 +124,4 @@ export function timLayers({ baseUrl = "https://api.timotheia.com", chain, fetch:
   };
 }
 export default timLayers;
-export { TimotheiaTimLayersError as BullTimLayersError };
+export { TimotheiaTimLayersError as BullTimLayersError }; // compatibility alias for the previous name

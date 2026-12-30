@@ -17,4 +17,4 @@ export async function createTimotheiaToolSet({ tool, jsonSchema, ...o } = {}) {
   }
   return out;
 }
-export { createTimotheiaToolSet as createBullToolSet };
+export { createTimotheiaToolSet as createBullToolSet }; // compatibility alias for the previous name

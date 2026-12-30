@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 07 - Prints the PUBLIC values Claude needs for lib/solcfg.ts (program ids, treasury, fee signer) after re-checking them on devnet.
-// Nothing here edits the repo and nothing enables Solana: Claude pastes the block, and the site keeps Solana OFF until the owner agrees.
+// Nothing here edits the repo and nothing enables Solana: the printed block is handed to the maintainers.
 // Uses node core + fetch only (no npm packages needed).
 import fs from "node:fs";
 import path from "node:path";

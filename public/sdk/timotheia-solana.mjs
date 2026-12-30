@@ -1273,10 +1273,10 @@ exports.verifySolPrefs = verifySolPrefs;
 exports.solPrefsFresh = solPrefsFresh;
 const node_crypto_1 = require("node:crypto");
 const solcfg_1 = require("./solcfg");
-const SOL_PREF_ALL = ["solana", "base", "robinhood", "elysium", "arc", "ink"];
-exports.SOL_PREF_CHAINS = SOL_PREF_ALL.filter((k) => k !== "elysium" && k !== "arc" && k !== "ink");
-const prefChains = (elysium, arc = false, ink = false) => SOL_PREF_ALL.filter((k) => (k !== "elysium" || elysium) && (k !== "arc" || arc) && (k !== "ink" || ink));
-const ASSETS_FOR = { solana: ["stable"], base: ["eth", "stable"], robinhood: ["eth", "stable"], elysium: ["stable"], arc: ["stable"], ink: ["eth", "stable"] };
+const SOL_PREF_ALL = ["solana", "base", "robinhood", "elysium", "arc", "ink", "hyperevm"];
+exports.SOL_PREF_CHAINS = SOL_PREF_ALL.filter((k) => k !== "elysium" && k !== "arc" && k !== "ink" && k !== "hyperevm");
+const prefChains = (elysium, arc = false, ink = false, hyperevm = false) => SOL_PREF_ALL.filter((k) => (k !== "elysium" || elysium) && (k !== "arc" || arc) && (k !== "ink" || ink) && (k !== "hyperevm" || hyperevm));
+const ASSETS_FOR = { solana: ["stable"], base: ["eth", "stable"], robinhood: ["eth", "stable"], elysium: ["stable"], arc: ["stable"], ink: ["eth", "stable"], hyperevm: ["stable"] };
 exports.SOL_PREFS_HOST = "www.bull.family";
 exports.SOL_PREFS_MAX_BODY = 2048;
 exports.SOL_PREFS_MAX_AGE_MS = 10 * 60000;
@@ -1292,8 +1292,8 @@ function solPayoutPrefsMessage(pubkey, chains, nonce, issuedAt, host = exports.S
     return ["Bull payout preferences v2", "This signs no transaction and moves no funds.", `host: ${host.toLowerCase()}`, "family: solana", `pubkey: ${pubkey}`, `chains: ${list}`, `nonce: ${nonce}`, `issuedAt: ${issuedAt}`].join("\n");
 }
 const ALLOWED_KEYS = new Set(["pubkey", "chains", "nonce", "issuedAt", "sig"]);
-function parseSolPrefsBody(b, elysium = false, arc = false, ink = false) {
-    const CH = prefChains(elysium, arc, ink);
+function parseSolPrefsBody(b, elysium = false, arc = false, ink = false, hyperevm = false) {
+    const CH = prefChains(elysium, arc, ink, hyperevm);
     if (!b || typeof b !== "object" || Array.isArray(b))
         throw bad("bad_request", "Body must be a JSON object.", "Send {pubkey, chains:[{chain,assets,priority,address}], nonce, issuedAt, sig}.");
     for (const k of Object.keys(b))
@@ -1370,7 +1370,7 @@ function ed25519VerifyBase58(pubkey, message, sigB58) {
         return false;
     }
 }
-function verifySolPrefs(rawBody, now = Date.now(), host = exports.SOL_PREFS_HOST, elysium = false, arc = false, ink = false) {
+function verifySolPrefs(rawBody, now = Date.now(), host = exports.SOL_PREFS_HOST, elysium = false, arc = false, ink = false, hyperevm = false) {
     if (Buffer.byteLength(rawBody, "utf8") > exports.SOL_PREFS_MAX_BODY)
         throw bad("too_large", `Body is larger than ${exports.SOL_PREFS_MAX_BODY} bytes.`, "Send only pubkey, chains, nonce, issuedAt, sig.", 413);
     let body;
@@ -1380,7 +1380,7 @@ function verifySolPrefs(rawBody, now = Date.now(), host = exports.SOL_PREFS_HOST
     catch {
         throw bad("bad_json", "Body must be valid JSON.", "Send a JSON object.");
     }
-    const p = parseSolPrefsBody(body, elysium, arc, ink);
+    const p = parseSolPrefsBody(body, elysium, arc, ink, hyperevm);
     const age = now - p.issuedAt;
     if (Math.abs(age) > exports.SOL_PREFS_MAX_AGE_MS)
         throw bad("stale_request", `issuedAt is ${Math.round(Math.abs(age) / 1000)} s ${age > 0 ? "old" : "in the future"}; the limit is ${exports.SOL_PREFS_MAX_AGE_MS / 1000} s.`, "Check your clock, set issuedAt to Date.now() and sign again.");

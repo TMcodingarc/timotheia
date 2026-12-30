@@ -179,7 +179,7 @@ def guard(tx: Dict[str, Any], cfg: Optional[Dict[str, Any]], max_wei: int = 0, t
     """The MCP's guard, rule for rule: a call to a Timotheia contract OF THIS CHAIN with an allowed function (and the id of this step), or an approval of the step's token
     to a Timotheia contract of this chain for at most max_approve. Never more native coin than max_wei. Returns the decoded call (None for an approval)."""
     to, data, value = _low(tx.get("to")), str(tx.get("data") or "0x"), int(str(tx.get("value") or "0"))
-    bull = contracts_of(cfg)
+    own = contracts_of(cfg)
     cap = max_wei if max_wei_cap is None else min(max_wei, max_wei_cap)
     if value > cap:
         raise TimotheiaSignError(f"Refusing to send {value} wei: more than the {max_wei} this step needs.")
@@ -193,12 +193,12 @@ def guard(tx: Dict[str, Any], cfg: Optional[Dict[str, Any]], max_wei: int = 0, t
             raise TimotheiaSignError("Refusing to approve: the zero address is not a token.")
         if not token or to != _low(token):
             raise TimotheiaSignError(f"Refusing to approve {to}: not the token of this deal.")
-        if spender not in bull:
+        if spender not in own:
             raise TimotheiaSignError(f"Refusing to approve {spender}: not a Timotheia contract on {cfg['name'] if cfg else 'this chain'}.")
         if max_approve is None or amt > max_approve:
             raise TimotheiaSignError(f"Refusing to approve {amt}: more than the {max_approve or 0} this deal needs.")
         return None
-    if to in bull:
+    if to in own:
         f = decode_call(data)
         if not fn or f["functionName"] not in fn:
             raise TimotheiaSignError(f"Refusing to send {f['functionName']}: this step may only call {' or '.join(fn or []) or 'nothing on a Timotheia contract'}.")
@@ -539,7 +539,7 @@ class TimotheiaWallet:
         self.timeout = timeout
         self.host = host
         self._tag = {**({"x-timotheia-source": str(source)} if source else {}), **({"x-timotheia-client": str(client)} if client else {})}  # optional channel tag, see TimotheiaClient
-        env_rpc = os.environ.get("BULL_RPC_" + c["key"].upper().replace("-", "_")) or (os.environ.get("TIMOTHEIA_RPC", os.environ.get("BULL_RPC")) if c["key"] == "robinhood" else None)
+        env_rpc = os.environ.get("TIMOTHEIA_RPC_" + c["key"].upper().replace("-", "_")) or os.environ.get("BULL_RPC_" + c["key"].upper().replace("-", "_")) or (os.environ.get("TIMOTHEIA_RPC", os.environ.get("BULL_RPC")) if c["key"] == "robinhood" else None)
         self.rpc = rpc or env_rpc or c["rpc"]
         if not self.rpc:
             raise TimotheiaSignError(f"No RPC for {c['name']}: pass rpc= or set TIMOTHEIA_RPC_{c['key'].upper()}.")

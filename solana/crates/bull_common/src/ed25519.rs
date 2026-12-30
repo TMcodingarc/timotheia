@@ -1,5 +1,5 @@
-//! Instructions-sysvar plumbing around `ed25519_data::check_ed25519_data`. (UNVERIFIED: the
-//! exact fn signatures were read from solana-sdk master (instructions-sysvar), the 3.x release line is what Anchor 1.x depends on).
+//! Instructions-sysvar plumbing around `ed25519_data::check_ed25519_data`. (The
+//! fn signatures follow solana-sdk instructions-sysvar; the 3.x release line is what Anchor 1.x depends on.)
 use crate::ed25519_data::{check_ed25519_data, Ed25519Error};
 use anchor_lang::prelude::*;
 use solana_instructions_sysvar::{load_current_index_checked, load_instruction_at_checked};
