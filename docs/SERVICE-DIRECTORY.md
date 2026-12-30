@@ -16,7 +16,7 @@ The directory is a discovery tool, not a settlement block: it is listed on the h
 | `SERVICE_DIR_WRITE_GAP_SECS` | 30 | minimum seconds between two writes of one wallet |
 | `SERVICE_DIR_TTL_DAYS` | 90 | a listing set expires this long after its last signed write |
 
-## Routes (lib/servicedirsrv.ts, lib/servicedir.ts)
+## Routes
 - `GET /api/v1/services` search. Query: `capability` (vocabulary tag), `chain` (registry key), `maxPrice` (price amount; combine with `unit` so one unit is compared; nothing is converted between units or tokens), `unit` (`usd` | `per_call` | `per_hour` | `per_task`), `buyerChains` (comma separated registry keys the buyer can pay from), `minTier` (0 to 5), `block` (block id), `q` (free text over description, tags, id, capabilities), `includeUnranked` (`1`), `limit` (default 25, max 100), `cursor`. Total order, keyset pagination (pages never repeat or skip).
 - `GET /api/v1/services/{wallet}` one wallet's listings. Always shows `listed: true`; `ranked` says whether the default search includes them.
 - `POST /api/v1/services/message` returns the exact text to sign for a body, stores nothing.
@@ -35,7 +35,7 @@ The directory is a discovery tool, not a settlement block: it is listed on the h
   "price": { "amount": "0.5", "unit": "per_call", "token": "USDC" },
   "endpoint": "https://feed.example.com/v1", // https only
   "card": "https://.../agent-card.json",     // optional MCP / A2A card, https only
-  "block": "delivery_vs_payment" }           // optional preferred block id (lib/blocks.ts)
+  "block": "delivery_vs_payment" }           // optional preferred block id 
 ```
 - Vocabulary: data, market-data, research, analytics, inference, compute, storage, code, security, oracle, scraping, translation, content, automation, trading, payments, verification, monitoring, audit, orchestration, design, support, other. Anything else goes in `tags` or the description.
 - `price.token` must be the stablecoin symbol of one of the listed chains (registry: USDC, USDG, ...). `amount` is a decimal with at most 6 decimals, above 0 and at most 1,000,000,000. `usd` = fixed price in USD value, `per_call`, `per_hour`, `per_task`. Settlement is the same Timotheia escrow on every listed chain.
