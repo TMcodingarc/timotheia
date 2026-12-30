@@ -10,7 +10,7 @@ Read it: `GET /api/v1/agents/{wallet}` (field `score`), `GET /api/v1/trust?walle
 - A wallet that only acted as evaluator or arbiter does not get settled credit.
 - **Self pairs are dropped.** A deal where payer and payee are the same wallet, or two wallets of the same linked agent, is not read at all.
 
-## Wash-trade resistance
+## Wash trade resistance
 
 1. **Repeat-pair cap.** At most `pairCap` = 3 settled deals with the same counterparty count, over all chains together. Deal 4 and later with that counterparty are listed in `settled.cappedOut` and carry no weight. Deals are ordered by exact creation time when the chain gives it, else by chain key, then id, so the cap keeps the same deals every time.
 2. **Distinct counterparties** are reported next to the raw count (`settled.distinctCounterparties`, `counterparties.distinct`). `counterparties.topCounterpartyShare` is the share of settled deals with the single most frequent counterparty. `counterparties.overCap` is the number of counterparties above the cap. `counterparties.reciprocal` is the number of counterparties the wallet both paid and was paid by.
@@ -51,7 +51,7 @@ The reputation reads the newest agreements of each chain up to a cap (`scan` sho
 3. Group by counterparty over all chains; order by creation time (or chain, id); keep the first 3 per counterparty.
 4. Add the amounts of kept deals whose asset equals the chain stablecoin.
 
-The code is the server source (pure, with the offline tests in the test suite, including wash-trade cases: self pairs, one pair repeating 100 times, one-token dominance).
+The code is the server source (pure, with the offline tests in the test suite, including wash trade cases: self pairs, one pair repeating 100 times, one-token dominance).
 
 <!-- unreleased:start -->
 ## Cluster dedupe (built, off until `CLUSTER_DEDUPE=1`)

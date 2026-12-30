@@ -44,7 +44,7 @@ Notes: `vesting` is listed for every chain that has a BullVesting address config
 | performance_bond | yes | yes | yes | yes | yes | yes | yes | missing (no contracts) |
 | token_price_trigger | yes | yes | **missing** (no verified price source) | **missing** (no verified price source) | yes | **missing** (no verified price source) | **missing** (program change: an internal note) | missing (no contracts) |
 | held conditions (kinds 7 PriceGteHeld / 8 PriceLteHeld) | yes | yes | **missing** (no verified Uniswap v4 StateView) | **missing** (no verified Uniswap v4 StateView) | yes | **missing** (no verified Uniswap v4 StateView) | **missing** (kinds reserved, program rejects them: an internal note) | missing (no contracts) |
-| condition deal_settled (kind 6) | yes | yes | yes | yes | yes | yes | **missing** (program rejects it: no cross-program deal read yet) | missing (no contracts) |
+| condition deal_settled (kind 6) | yes | yes | yes | yes | yes | yes | **missing** (program rejects it: no across programs deal read yet) | missing (no contracts) |
 
 ## 3. Settlement, streams, receipts, identity
 
@@ -59,7 +59,7 @@ Notes: `vesting` is listed for every chain that has a BullVesting address config
 | wallet links (server) | yes | yes | yes | yes | yes | yes | yes | yes (key bound to the account, fail closed) |
 | signed payout preferences | yes (EIP-191) | yes (EIP-191) | yes (EIP-191) | yes (EIP-191) | yes (EIP-191) | yes (EIP-191) | yes (ed25519) | **missing** (no NEAR signed text) |
 | RFQ marketplace | yes | **missing** (market contract only on Robinhood) | **missing** (market contract only on Robinhood) | **missing** (market contract only on Robinhood) | **missing** (market contract only on Robinhood) | **missing** (market contract only on Robinhood) | yes | **missing** |
-| cluster dedupe of the reputation score (funding ancestors, 2 hops; when enabled on the deployment) | yes (evm adapter: stable-transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable-transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable-transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable-transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable-transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable-transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (solana adapter: oldest transaction, funder and fee payer) | n/a (no deal contracts, nothing to cluster; adapter registered with that reason, cluster.computed false) |
+| cluster dedupe of the reputation score (funding ancestors, 2 hops; when enabled on the deployment) | yes (evm adapter: stable transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (evm adapter: stable transfer logs + historical balance bisection; gas payer not derivable from plain RPC) | yes (solana adapter: oldest transaction, funder and fee payer) | n/a (no deal contracts, nothing to cluster; adapter registered with that reason, cluster.computed false) |
 | reputation fee tiers in the signed fee quote (when enabled on the deployment) | yes (agreements, streams, vesting routes) | yes (agreements, streams, vesting routes) | yes (agreements, streams, vesting routes) | yes (agreements, streams, vesting routes) | yes (agreements, streams, vesting routes) | yes (agreements, streams, vesting routes) | yes | missing (NEAR contracts not built: an internal note) |
 | partner attribution feed + signed receipt (when enabled on the deployment) | yes (agreements and streams responses) | yes (agreements and streams responses) | yes (agreements and streams responses) | yes (agreements and streams responses) | yes (agreements and streams responses) | yes (agreements and streams responses) | yes (receipt on the raw /api/v1/solana/quote body; the feed lists every Solana record) | missing (NEAR contracts not built: an internal note) |
 | jobs / agent directory entries | yes | yes | yes | yes | yes | yes | yes | **missing** (directory accepts NEAR accounts once NEAR is on, no deals to count) |
@@ -134,11 +134,11 @@ Methods only on Solana: buildEscrowCreate, buildAgreementCreate, buildStreamCrea
 | server.json | **missing** | **missing** | **missing** | **missing** | **missing** | n/a (no deal contracts) |
 | MCP server card | listed | listed | listed | listed | listed | listed |
 | agent card | listed | listed | listed | listed | listed | listed |
-| developers page | registry-driven | registry-driven | registry-driven | registry-driven | registry-driven | registry-driven |
+| developers page | driven by the registry | driven by the registry | driven by the registry | driven by the registry | driven by the registry | driven by the registry |
 | connections (JS core) | listed | listed | listed | listed | listed | n/a (no deal contracts) |
 | connections (Python core) | listed | listed | listed | listed | listed | n/a (no deal contracts) |
-| quickstart builder | registry-driven | registry-driven | registry-driven | registry-driven | registry-driven | registry-driven |
-| MCP tools | registry-driven | registry-driven | registry-driven | registry-driven | registry-driven | registry-driven |
+| quickstart builder | driven by the registry | driven by the registry | driven by the registry | driven by the registry | driven by the registry | driven by the registry |
+| MCP tools | driven by the registry | driven by the registry | driven by the registry | driven by the registry | driven by the registry | driven by the registry |
 
 public/skills/*: autonomy.md, near-agent-market.md (one skill per connection, chain independent). integrations/* carry a per-chain table that is kept equal to the registry; NEAR is not in those tables because they carry the chain argument of the deal tools; its bridge and identity surface is the registry listing, the bridge routes and public/sdk/timotheia-near.mjs.
 
