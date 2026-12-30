@@ -1,5 +1,5 @@
 {
-  "note": "Immutable pinned copies. Vendor the file or import the versioned URL and compare sha256 (sha256sum file). The unversioned /sdk/bull.mjs and /mcp/bull-mcp.mjs change without notice.",
+  "note": "Immutable pinned copies. Vendor the file or import the versioned URL and compare sha256 (sha256sum file). The unversioned /sdk/timotheia.mjs and /mcp/timotheia-mcp.mjs change without notice.",
   "sdk": [
     {
       "id": "2026-12-30-d86e007f",
@@ -417,6 +417,13 @@
   ],
   "mcp": [
     {
+      "id": "2026-12-30-275f3632",
+      "sha256": "275f3632a95cb1c1a75b0be67097a0092d69770568bd628410a0b10359d766d2",
+      "bytes": 70216,
+      "url": "/mcp/v/2026-12-30-275f3632/timotheia-mcp.mjs",
+      "date": "2026-12-30"
+    },
+    {
       "id": "2026-12-29-cd40f18a",
       "sha256": "cd40f18ae8f7ea44ca14812f926e20f5d8b911feaaf190ee30023013bd812ba1",
       "bytes": 70193,
@@ -552,7 +559,7 @@
   ],
   "latest": {
     "sdk": "2026-12-30-d86e007f",
-    "mcp": "2026-12-29-cd40f18a",
+    "mcp": "2026-12-30-275f3632",
     "solana": "2026-12-30-d3b0ae7c",
     "near": "2026-12-30-3f6ae8cd",
     "tim-layers": "2026-12-30-868db12e"

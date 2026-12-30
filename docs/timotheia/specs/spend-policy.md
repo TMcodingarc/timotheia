@@ -3,9 +3,9 @@
 Status: the REST route and the settle-plan field answer 503 `not_enabled` unless the layer is enabled on the deployment. The SDK and MCP additions are described below.
 
 ## What it is
-One reusable policy object, evaluated BEFORE any signing or plan execution, by a pure deterministic function (the server source). It only restricts: it can deny a payment, never create or approve one. Timotheia holds no funds and stores no policy or ledger: the signer (SDK, local MCP) keeps the ledger and is the enforcement point; the server answers the same question with the same code. The on-chain account module is the mainnet phase (IA1 5.5) and is out of scope.
+One reusable policy object, evaluated BEFORE any signing or plan execution, by a pure deterministic function (the server source). It only restricts: it can deny a payment, never create or approve one. Timotheia holds no funds and stores no policy or ledger: the signer (SDK, local MCP) keeps the ledger and is the enforcement point; the server answers the same question with the same code. The on chain account module is the mainnet phase (IA1 5.5) and is out of scope.
 
-Chain-agnostic: a chain is only a string key resolved through the chain registry (`resolveRegistryChain`, aliases and ids included, extraChains added by the caller's normaliser). Behaviour is identical on every registry chain, Timotheia devnet/testnet included once registered; `tests/spendpolicy-srv.cjs` runs the same check on every enabled registry chain and compares decisions. NEAR (no deal contracts) does not resolve as a settlement chain, as in every other deal route.
+For every chain: a chain is only a string key resolved through the chain registry (`resolveRegistryChain`, aliases and ids included, extraChains added by the caller's normaliser). Behaviour is identical on every registry chain, Timotheia devnet/testnet included once registered; the test suite runs the same check on every enabled registry chain and compares decisions. NEAR (no deal contracts) does not resolve as a settlement chain, as in every other deal route.
 
 ## Policy object (version 1, all fields optional, absent = not constrained)
 | field | meaning |
@@ -49,12 +49,12 @@ The server is stateless and every input that matters is caller-supplied: `ledger
 - `POST /api/v1/settle-plan` with `spendPolicy` (+ optional `spendContext: { ledger, reputation, requestId, dryRunDone }`): evaluated after planning on every path (same-family, cross-family, Solana). Denied: 403 `spend_policy_denied` with `details.denials`. Allowed: the plan gains `spendPolicy: <decision>`. Gate off: `spendPolicy` / `spendContext` are treated like any unknown field (the plain plan is returned, nothing reveals the layer); `/api/v1/policy/check` and `/api/v1/tim-layers/*` answer the framework 404 of an unknown route (`timGate`). The old flat fields (`maxUsd`, `allowedChains`, ...) stay refused with 400, and the legacy `policy` object is unchanged.
 
 ## SDK and MCP (designed, not shipped)
-- JS SDK: `new Timotheia({ ..., spendPolicy, spendLedger })`; every signing path (`settle`, `plan.execute`, bridge legs, template creation) calls `evaluateAndCommit` first and throws a `PolicyDenied` error carrying the denials; `timotheia.policy.check(request)` dry-evaluates; ledger persistence is a caller-supplied store (default memory). Works with `extraChains` because the chain normaliser is built from the registered chains. Python SDK: same module ported from this file with the same test vectors (`tests/spendpolicy.cjs` cases are the vector source).
+- JS SDK: `new Timotheia({ ..., spendPolicy, spendLedger })`; every signing path (`settle`, `plan.execute`, bridge legs, template creation) calls `evaluateAndCommit` first and throws a `PolicyDenied` error carrying the denials; `timotheia.policy.check(request)` dry-evaluates; ledger persistence is a caller-supplied store (default memory). Works with `extraChains` because the chain normaliser is built from the registered chains. Python SDK: same module ported from this file with the same test vectors (the test suite cases are the vector source).
 - Local MCP signer: the policy is loaded from a local file/env, checked before every signing tool, ledger in a local file; tool `timotheia_policy_check`. Remote MCP: the same read-only tool calling the route (it cannot sign, so it only advises).
 - The policy is optional; public surfaces list it once the layer is enabled.
 
 ## Limits
-- Prices for non-stable assets are the caller's input. The server cannot enforce a day cap by itself (stateless): the ledger is the signer's. A signer that skips the check is not stopped; the on-chain module (mainnet phase) closes that.
+- Prices for non-stable assets are the caller's input. The server cannot enforce a day cap by itself (stateless): the ledger is the signer's. A signer that skips the check is not stopped; the on chain module (mainnet phase) closes that.
 
 ### Second review fixes
 - Addresses are family aware: EVM `0x` + 40 hex (any case, lower-cased), Solana base58 32 to 44 characters, NEAR account id rules; anything else (including a `0x` value that is not a valid EVM address) is unevaluable and denied or refused in a policy.

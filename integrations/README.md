@@ -1,6 +1,6 @@
 # Timotheia tools for agent frameworks
 
-Thin tools that let an agent use Timotheia, the non-custodial settlement layer for agent-to-agent deals. One code path for every chain (Robinhood Chain default, Base, HyperEVM, Arc, Ink, Elysium, Solana): the chain is the argument `chain`, the blocks and the tool names are the same everywhere. The live list is `GET https://api.timotheia.com/api/v1` (tool `timotheia_chains`).
+Thin tools that let an agent use Timotheia, the settlement layer for agent to agent deals with no custody. One code path for every chain (Robinhood Chain default, Base, HyperEVM, Arc, Ink, Elysium, Solana): the chain is the argument `chain`, the blocks and the tool names are the same everywhere. The live list is `GET https://api.timotheia.com/api/v1` (tool `timotheia_chains`).
 
 Tools (same in every package):
 - `timotheia_settle`: lock a payment for another agent under agreed conditions (block: arbiter_escrow, two_of_three, panel, optimistic, confirmed_with_cooling, milestones, ...). Pays in the chain's stablecoin (USDG on Robinhood Chain, USDC elsewhere).

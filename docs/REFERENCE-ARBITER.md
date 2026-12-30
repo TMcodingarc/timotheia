@@ -40,4 +40,4 @@ Chain list and families come from the chain registry; one adapter per family. EV
 5. Liability: the arbiter can wrongly object (refund the buyer, seller loses a sale) or wrongly stay silent. Published rules and the log limit the room for discretion, but R3 trusts a named signer and R2 trusts the arbiter's clock and Redis. 
 
 ## Tests
-`node tests/arbiter.cjs` covers the rules with a mocked agreement read and an injected signature recovery.
+the test suite covers the rules with a mocked agreement read and an injected signature recovery.

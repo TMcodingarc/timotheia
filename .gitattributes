@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.sol linguist-language=Solidity
+public/sdk/v/** linguist-generated
+package-lock.json linguist-generated
+Cargo.lock linguist-generated
+*.lock linguist-generated

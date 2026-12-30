@@ -8,13 +8,13 @@ pub const BPS_DENOM: u128 = 10_000;
 /// Like the EVM immutables, they are compile-time constants: no admin, no setter. Consequence: rotating the fee signer or
 /// the treasury needs a program upgrade (see README, same weakness as EVM report #708).
 ///
-/// `testing` feature (integration tests only, `anchor test ... -- --features testing`, see solana/tests/README.md): the three constants below are replaced by
+/// `testing` feature (integration tests only, `anchor test ... -- --features testing`): the three constants below are replaced by
 /// the PUBLIC test keys in `testkeys.rs` and CLUSTER_TAG becomes localnet (3), so a quote signed for a test can never be valid for devnet (1) or mainnet-beta (2).
 /// Every `cfg(feature = "testing")` item has a `cfg(not(...))` twin, so a build WITHOUT the feature compiles exactly the old constants and cannot reach test keys.
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 // DEPLOY BLOCK. The repository keeps the zero placeholders (fail closed) and the localnet-safe defaults. For a real devnet deploy,
 // solana/scripts/02-configure.sh rewrites ONLY the text between the two marker lines below, in a throw-away COPY of solana/ (~/bull-solana-build),
-// never in this checkout. Do not edit the markers; tests/00-keys-and-layout.ts and scripts/gen-constants.mjs parse them.
+// never in this checkout. Do not edit the markers; the integration tests and scripts/gen-constants.mjs parse them.
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 // === BULL-DEPLOY-GENERATED-BEGIN ===
 // (repository default: placeholders, nothing generated)

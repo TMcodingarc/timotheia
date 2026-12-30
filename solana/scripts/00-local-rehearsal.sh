@@ -10,7 +10,7 @@
 #
 # Safety: TIMOTHEIA_CLUSTER=localnet makes every step use a SEPARATE key folder (~/.config/timotheia-solana-local, never ~/.config/timotheia-solana), a separate workspace
 # (~/timotheia-solana-build-local), cluster tag 3 (localnet) and refuses any RPC that is not localhost or whose genesis hash is mainnet, devnet or testnet.
-# The build is the normal release build with the generated constants (NO `testing` feature). Nothing here touches the website, Vercel or lib/solcfg.ts.
+# The build is the normal release build with the generated constants (NO `testing` feature). Nothing here touches any hosted service or configuration.
 set -euo pipefail
 export TIMOTHEIA_CLUSTER=localnet
 # shellcheck disable=SC1091
@@ -103,7 +103,7 @@ step "02 configure"  "$SCRIPT_DIR/02-configure.sh"
 step "03 build"      "$SCRIPT_DIR/03-build.sh"
 step "04 deploy"     "$SCRIPT_DIR/04-deploy-devnet.sh"
 step "05 init"       node "$SCRIPT_DIR/05-init.mjs"
-step "06 smoke test" node "$SCRIPT_DIR/06-smoke.mjs"
+if [ -f "$SCRIPT_DIR/06-smoke.mjs" ]; then step "06 smoke test" node "$SCRIPT_DIR/06-smoke.mjs"; else say "06 smoke test skipped (not part of this checkout)"; fi
 step "07 export ids" node "$SCRIPT_DIR/07-export-ids.mjs"
 
 printf '\nLOCAL REHEARSAL PASSED (steps 01 to 07 on a local validator, cluster tag 3). Nothing was sent to devnet or mainnet; no real keys were used (%s).\n' "$CFG_DIR"

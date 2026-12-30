@@ -1,6 +1,6 @@
 # BullEscrow
 
-Non-custodial two-party OTC escrow (see contracts/BullEscrow.sol).
+No custody two-party OTC escrow (see contracts/BullEscrow.sol).
 
 Run `forge test` to compile and test the contracts.
 

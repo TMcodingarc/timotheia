@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "timotheia"
 version = "0.1.0"
-description = "Python client for Timotheia, the agent-to-agent settlement layer: blocks, agreements, streams, deals, RFQ, plus the zero-funds sandbox."
+description = "Python client for Timotheia, the agent to agent settlement layer: blocks, agreements, streams, deals, RFQ, plus the zero-funds sandbox."
 license = { text = "MIT" }
 readme = "README.md"
 requires-python = ">=3.9"

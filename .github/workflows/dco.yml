@@ -5,6 +5,7 @@ permissions:
   contents: read
   pull-requests: read
 jobs:
+  # The required check. The ruleset on main requires this job name exactly: signoff
   signoff:
     runs-on: ubuntu-latest
     steps:
@@ -13,7 +14,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bad=0
-          for sha in $(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/commits" --jq '.[].sha'); do
+          # commits by dependabot[bot] are skipped, they cannot sign off
+          for row in $(gh api --paginate "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/commits" --jq '.[] | [.sha, (.author.login // "")] | @tsv' | tr '\t' ','); do
+            sha="${row%%,*}"; author="${row#*,}"
+            if [ "$author" = "dependabot[bot]" ]; then echo "skip dependabot commit $sha"; continue; fi
             msg=$(gh api "repos/${{ github.repository }}/commits/$sha" --jq '.commit.message')
             echo "$msg" | grep -qE '^Signed-off-by: .+ <.+>' || { echo "missing sign off: $sha"; bad=1; }
           done

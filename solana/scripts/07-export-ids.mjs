@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 07 - Prints the PUBLIC values Claude needs for lib/solcfg.ts (program ids, treasury, fee signer) after re-checking them on devnet.
+// 07 - Prints the PUBLIC values of a deployment (program ids, treasury, fee signer) after re-checking them on devnet.
 // Nothing here edits the repo and nothing enables Solana: the printed block is handed to the maintainers.
 // Uses node core + fetch only (no npm packages needed).
 import fs from "node:fs";
@@ -28,7 +28,7 @@ for (const [name, pda] of Object.entries(s.configs)) {
 if (IS_LOCAL) {
   console.log(`
 =========================== LOCAL REHEARSAL RESULT (throw-away values, public only) ===========================
-cluster: localnet (tag 3). These ids and keys exist ONLY on your local validator. Do NOT put them into lib/solcfg.ts, do NOT use them on devnet or mainnet.
+cluster: localnet (tag 3). These ids and keys exist ONLY on your local validator. Do NOT put them into any configuration, do NOT use them on devnet or mainnet.
   escrow    ${ids.bull_escrow}
   agreement ${ids.bull_agreement}
   stream    ${ids.bull_stream}
@@ -42,14 +42,14 @@ Rehearsal complete: the kit ran end to end on this machine. Next: the real devne
 }
 
 console.log(`
-=========================== COPY EVERYTHING BELOW AND SEND IT TO CLAUDE (public values only) ===========================
-cluster: devnet   (NOT live on the website)
+=========================== PUBLIC VALUES OF THIS DEPLOYMENT (copy for your records) ===========================
+cluster: devnet
 
-lib/solcfg.ts values:
+deployment values:
   programIds: { escrow: "${ids.bull_escrow}", agreement: "${ids.bull_agreement}", stream: "${ids.bull_stream}" },
   treasury: "${pub.treasury}",
   feeSigner: "${pub.feeSigner}",
-  usdc devnet mint (already in solcfg): ${s.usdcDevnetMint}
+  usdc devnet mint : ${s.usdcDevnetMint}
   treasury USDC token account: ${s.treasuryUsdcAta}
   upgrade authority: ${pub.deployer}
   max_fee_lamports (immutable): ${s.maxFeeLamports}

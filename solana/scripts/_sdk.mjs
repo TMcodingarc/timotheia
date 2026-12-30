@@ -16,7 +16,7 @@ export const { Connection, Keypair, PublicKey, SystemProgram, Transaction, Trans
 export const BPF_LOADER_UPGRADEABLE = new PublicKey("BPFLoaderUpgradeab1e11111111111111111111111");
 export const connect = (commitment = "confirmed") => new Connection(RPC_URL, commitment);
 export const keypairFromBytes = (bytes) => Keypair.fromSecretKey(Uint8Array.from(bytes));
-/** Anchor instruction discriminator: sha256("global:<name>")[0..8] (same as lib/solclient.ts anchorDiscriminator). */
+/** Anchor instruction discriminator: sha256("global:<name>")[0..8]. */
 export const disc = (name) => createHash("sha256").update(`global:${name}`).digest().subarray(0, 8);
 
 /**

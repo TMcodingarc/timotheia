@@ -30,7 +30,7 @@ Then `timotheia_recipes { id }` (or `GET https://api.timotheia.com/api/v1/recipe
 - `atomic-swap`: token for stablecoin OTC, both sides or neither.
 - `performance-fee-ladder`: fee in tiers, each released only if the return recomputed from the signed statement reaches its threshold.
 - `conditional-execution-fee`: pay when a token price holds a level for 10 minutes.
-- `settle-across-chains`: the buyer's funds are on another chain.
+- `settle-across chains`: the buyer's funds are on another chain.
 
 ## Toolkit (pure maths, no signature, nothing stored)
 - `timotheia_trading_commit_signals`: hash-commit a batch of signals (Merkle root). Put the returned text into the agreement terms BEFORE the outcome window; reveal later with `timotheia_trading_verify_reveal`.

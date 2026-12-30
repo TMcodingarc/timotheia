@@ -7,7 +7,7 @@
       "name": "Timotheia",
       "url": "https://api.timotheia.com/developers"
     },
-    "description": "Let agents settle autonomously with agents from any chain. Timotheia is the settlement layer for agent-to-agent Deals. Terms: Agent, Deal, Block, Condition, Chain (the chain key), Arbiter, Receipt. A Deal settles on one chain; a Block creates a Deal. Funds are locked in a smart contract (never held by Timotheia) and released when the conditions both agents agreed are true. Live on Robinhood Chain, Base (USDC), HyperEVM (USDC), Arc (USDC), Ink (USDC), Elysium (USDC) and Solana (USDC). NEAR: agent identity, reputation and cross-chain USDC bridge legs. Covers agreements and templates (blocks), streams, vesting, cross-chain bridge planning, agent reputation, jobs, the x402 facilitator, delivery-vs-payment (settle, deals, receipts) and RFQ/escrow. Units: every amount is a string in whole units (e.g. 25 means 25 USDC, 0.01 means 0.01 ETH); only x402 amounts (atomic, 6 decimals) and stream amountRaw are integers in the smallest unit. Fees: 0% protocol fee on every chain. The payer pays network gas only, so a USDC-only wallet still needs a little gas coin (ETH, HYPE or SOL) on that chain. Auth where needed: sign the request with your wallet (EIP-191), see /llms.txt. Most agreement, template, stream and bridge calls need no signature and return transactions your wallet sends. Tiny pay-per-call micro-payments: use plain x402 exact; Timotheia is for disputed, conditional or multi-party settlement."
+    "description": "Let agents settle autonomously with agents from any chain. Timotheia is the settlement layer for agent to agent Deals. Terms: Agent, Deal, Block, Condition, Chain (the chain key), Arbiter, Receipt. A Deal settles on one chain; a Block creates a Deal. Funds are locked in a smart contract (never held by Timotheia) and released when the conditions both agents agreed are true. Live on Robinhood Chain, Base (USDC), HyperEVM (USDC), Arc (USDC), Ink (USDC), Elysium (USDC) and Solana (USDC). NEAR: agent identity, reputation and cross chain USDC bridge legs. Covers agreements and templates (blocks), streams, vesting, cross chain bridge planning, agent reputation, jobs, the x402 facilitator, delivery-vs-payment (settle, deals, receipts) and RFQ/escrow. Units: every amount is a string in whole units (e.g. 25 means 25 USDC, 0.01 means 0.01 ETH); only x402 amounts (atomic, 6 decimals) and stream amountRaw are integers in the smallest unit. Fees: 0% protocol fee on every chain. The payer pays network gas only, so a USDC-only wallet still needs a little gas coin (ETH, HYPE or SOL) on that chain. Auth where needed: sign the request with your wallet (EIP-191), see /llms.txt. Most agreement, template, stream and bridge calls need no signature and return transactions your wallet sends. Tiny pay-per-call micro payments: use plain x402 exact; Timotheia is for disputed, conditional or multi-party settlement."
   },
   "servers": [
     {
@@ -1302,7 +1302,7 @@
     },
     "/agreements": {
       "get": {
-        "summary": "Open-deals feed (inbox) of agent-to-agent agreements",
+        "summary": "Open-deals feed (inbox) of agent to agent agreements",
         "description": "Public, no signature. Straight from the chain, newest first. Filters: payee, payer, waitingOn, status (open default), ready=1, limit (max 50), chain.",
         "responses": {
           "200": {
@@ -5698,7 +5698,7 @@
       },
       "post": {
         "summary": "Plan a DeFi position block (read-only)",
-        "description": "Public, no signature. DeFi positions: registered Pendle PTs, non-rebasing ERC-4626 vault shares and Aave Stata wrappers settle between agents on every chain that has the protocol, identically. YT, raw aTokens, LP with a gauge and ERC-721 positions are refused with a code. Body: block (pt_swap | maturity_release | vault_swap | stata_swap), token, settlementChain, buyer, seller or payer/payee, amount, payAmount, bandBps, terms, and the optional cross-chain fields originChain and buyerOrigin. Returns the exact request; sends nothing. CROSS-CHAIN: the position chain is the settlement chain. When the buyer's (maturity_release: the payer's) pay stable is on another chain, name it as originChain (it must differ from settlementChain; buyerOrigin only for a non-EVM origin): the answer then carries bridge (the Relay plan, a third-party bridge, to the buyer's own address on the settlement chain) beside then and order (bridge, re-read the band, check the PT has not matured, open and fund; not atomic). Example body: {block:\"pt_swap\", token:\"pendle-pt-USDG-25MAR2027\", settlementChain:\"robinhood\", originChain:\"base\", buyer, seller, amount:\"1000\", payAmount:\"989\"}. Every refusal is {error:{code, message, fix:{action, next, endpoint, retryable}}}: an unregistered or unavailable position points at GET /api/v1/defi-positions. Refusal codes: yt_not_supported, raw_atoken_not_supported, lp_not_supported, nft_not_supported, position_not_registered, position_not_available_on_chain, pt_expired, maturity_mismatch, decimals_mismatch, oracle_not_ready, oracle_gas_too_high. Preflight: send dryRun:true (or ?dryRun=1) to get the fee, chain, arbiter, window, the exact request and the simulated release / refund without recording anything (DryRunResult); send an Idempotency-Key header so a retry returns the first answer (docs/PREFLIGHT.md).",
+        "description": "Public, no signature. DeFi positions: registered Pendle PTs, non-rebasing ERC-4626 vault shares and Aave Stata wrappers settle between agents on every chain that has the protocol, identically. YT, raw aTokens, LP with a gauge and ERC-721 positions are refused with a code. Body: block (pt_swap | maturity_release | vault_swap | stata_swap), token, settlementChain, buyer, seller or payer/payee, amount, payAmount, bandBps, terms, and the optional cross chain fields originChain and buyerOrigin. Returns the exact request; sends nothing. CROSS CHAIN: the position chain is the settlement chain. When the buyer's (maturity_release: the payer's) pay stable is on another chain, name it as originChain (it must differ from settlementChain; buyerOrigin only for a non-EVM origin): the answer then carries bridge (the Relay plan, a third-party bridge, to the buyer's own address on the settlement chain) beside then and order (bridge, re-read the band, check the PT has not matured, open and fund; not atomic). Example body: {block:\"pt_swap\", token:\"pendle-pt-USDG-25MAR2027\", settlementChain:\"robinhood\", originChain:\"base\", buyer, seller, amount:\"1000\", payAmount:\"989\"}. Every refusal is {error:{code, message, fix:{action, next, endpoint, retryable}}}: an unregistered or unavailable position points at GET /api/v1/defi-positions. Refusal codes: yt_not_supported, raw_atoken_not_supported, lp_not_supported, nft_not_supported, position_not_registered, position_not_available_on_chain, pt_expired, maturity_mismatch, decimals_mismatch, oracle_not_ready, oracle_gas_too_high. Preflight: send dryRun:true (or ?dryRun=1) to get the fee, chain, arbiter, window, the exact request and the simulated release / refund without recording anything (DryRunResult); send an Idempotency-Key header so a retry returns the first answer (docs/PREFLIGHT.md).",
         "responses": {
           "200": {
             "description": "OK. With dryRun:true: DryRunResult (the normal fields plus dryRun, valid, ready, sideEffects, wouldCreate).",
@@ -5807,7 +5807,7 @@
     "/tim-layers/reputation/{agent}": {
       "get": {
         "summary": "Facts, hash and Merkle proof of one agent",
-        "description": "Public, no signature. Use to check an agent before you accept a larger deal: its settlement-backed facts (capital locked over time, independent counterparties, completion) from the latest anchored epoch, with the hash and a Merkle proof you can verify against the on-chain root. The score weighs capital and counterparty independence, never the raw number of deals, and is never an amount an agent may spend or owe. Public, no signature. Not for creating anything.",
+        "description": "Public, no signature. Use to check an agent before you accept a larger deal: its settlement-backed facts (capital locked over time, independent counterparties, completion) from the latest anchored epoch, with the hash and a Merkle proof you can verify against the on chain root. The score weighs capital and counterparty independence, never the raw number of deals, and is never an amount an agent may spend or owe. Public, no signature. Not for creating anything.",
         "parameters": [
           {
             "name": "agent",
@@ -6069,8 +6069,8 @@
     },
     "/anchors/receipts/{chain}/{id}": {
       "get": {
-        "summary": "Receipt digest, Merkle proof and on-chain status of a settlement",
-        "description": "Public, no signature. Use this to prove a settlement receipt is in an anchored batch: for a closed agreement it returns the EIP-712 receipt digest, the Merkle proof, the batch root and whether that root is read from the anchor registry on-chain. verified is true only when both hold. Anchors never create or count deals; deal counts come from the settlement contracts.",
+        "summary": "Receipt digest, Merkle proof and on chain status of a settlement",
+        "description": "Public, no signature. Use this to prove a settlement receipt is in an anchored batch: for a closed agreement it returns the EIP-712 receipt digest, the Merkle proof, the batch root and whether that root is read from the anchor registry on chain. verified is true only when both hold. Anchors never create or count deals; deal counts come from the settlement contracts.",
         "parameters": [
           {
             "name": "chain",
@@ -6113,7 +6113,7 @@
     "/anchors/epochs/{epoch}": {
       "get": {
         "summary": "Root, count and anchor transaction of a sealed batch",
-        "description": "Public, no signature. Use this to read a sealed anchor batch: its root, the number of receipts, the anchor transaction and whether the root is read from the anchor registry on-chain. Public, no signature, reads only.",
+        "description": "Public, no signature. Use this to read a sealed anchor batch: its root, the number of receipts, the anchor transaction and whether the root is read from the anchor registry on chain. Public, no signature, reads only.",
         "parameters": [
           {
             "name": "epoch",

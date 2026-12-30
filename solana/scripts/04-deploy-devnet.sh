@@ -65,7 +65,7 @@ for p in "${PROGRAMS[@]}"; do
     if [ -n "$cur" ] && [ "$size" -gt "$cur" ]; then
       need=$((size - cur)); ext=$need; [ "$ext" -ge 10240 ] || ext=10240
       info "program data is $cur bytes, the new build needs $size: extending by $ext bytes (rent for about $(awk -v b="$ext" 'BEGIN{printf "%.4f", b*6960/1e9}') SOL)"
-      solana program extend "$id" "$ext" --keypair "$DEPLOYER_KP" --url "$RPC_URL" || die "extending $p failed" "send this output to Claude"
+      solana program extend "$id" "$ext" --keypair "$DEPLOYER_KP" --url "$RPC_URL" || die "extending $p failed" "keep this output and open an issue"
     fi
   fi
   bufkp="$CFG_DIR/buffers/$p-buffer.json"
@@ -79,7 +79,7 @@ for p in "${PROGRAMS[@]}"; do
     warn "deploy attempt $attempt failed; the buffer keypair is kept so the next attempt RESUMES the upload"
     sleep $((attempt * 10))
   done
-  [ "$done_ok" = 1 ] || die "deploy of $p failed 3 times" "see solana/DEPLOY.md failure table; the partial upload stays in a buffer ($bufkp). Re-running this script resumes it."
+  [ "$done_ok" = 1 ] || die "deploy of $p failed 3 times" "the partial upload stays in a buffer ($bufkp). Re-running this script resumes it."
   rm -f "$bufkp"
 done
 
@@ -90,7 +90,7 @@ for p in "${PROGRAMS[@]}"; do
   show="$(solana program show "$id" --url "$RPC_URL" 2>&1)" || die "$p not found on $CLUSTER after deploy"
   printf '%s\n' "$show" | sed 's/^/     /'
   printf '%s\n' "$show" | grep -q "$DEPLOYER_PUB" || die "$p: authority is not the deployer"
-  [ "$(dump_hash "$id" "$size")" = "$local_hash" ] || die "$p: on-chain bytes differ from the local .so" "do not continue; tell Claude"
+  [ "$(dump_hash "$id" "$size")" = "$local_hash" ] || die "$p: on-chain bytes differ from the local .so" "do not continue; open an issue"
   ok "$p: on chain, authority = deployer, bytes identical to the local build"
 done
 
@@ -99,7 +99,7 @@ bufs="$(solana program show --buffers --keypair "$DEPLOYER_KP" --url "$RPC_URL" 
 printf '%s\n' "$bufs" | sed 's/^/     /'
 info "if a buffer is listed it holds SOL; reclaim with: solana program close --buffers --keypair \"$DEPLOYER_KP\" --url $RPC_URL"
 
-say "6/6 Done (public values, send to Claude)"
+say "6/6 Done (public values, keep for your records)"
 for p in "${PROGRAMS[@]}"; do
   id="$(solana-keygen pubkey "$KEYS_DIR/$p-keypair.json")"
   if [ "$CLUSTER" = localnet ]; then printf '   %-16s %s\n' "$p" "$id"; else printf '   %-16s %s\n   %-16s https://explorer.solana.com/address/%s?cluster=devnet\n' "$p" "$id" "" "$id"; fi

@@ -51,4 +51,4 @@ The reputation reads the newest agreements of each chain up to a cap (`scan` sho
 3. Group by counterparty over all chains; order by creation time (or chain, id); keep the first 3 per counterparty.
 4. Add the amounts of kept deals whose asset equals the chain stablecoin.
 
-The code is the server source (pure, with the offline tests in `tests/repscore.cjs`, including wash-trade cases: self pairs, one pair repeating 100 times, one-token dominance).
+The code is the server source (pure, with the offline tests in the test suite, including wash-trade cases: self pairs, one pair repeating 100 times, one-token dominance).
