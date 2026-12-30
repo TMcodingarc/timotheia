@@ -1,0 +1,2 @@
+# Timotheia as plain tool JSON (OpenAI and Anthropic APIs)
+`tools.mjs` exports `openaiTools` (function-calling format) and `anthropicTools` (`input_schema` format) plus `handleToolCall(ctx, name, args)`. `const ctx = makeToolset({ chain })` needs `TIMOTHEIA_AGENT_KEY`, `npm i viem`, and `node ../js/get-sdk.mjs`. Return `JSON.stringify(result)` as the tool result. Schemas live in `../js/timotheia-core.mjs` (`SCHEMAS`) so every framework describes the tools the same way.

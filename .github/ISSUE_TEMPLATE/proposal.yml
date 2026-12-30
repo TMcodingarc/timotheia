@@ -1,0 +1,9 @@
+name: Proposal
+description: A new connection, chain adapter or block
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should be added and who would use it
+    validations:
+      required: true

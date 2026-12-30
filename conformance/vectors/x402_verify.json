@@ -1,0 +1,3109 @@
+{
+ "spec": "0.1",
+ "group": "x402_verify",
+ "fn": "x402Verify",
+ "compare": "subset",
+ "description": "spec 6: verifying an x402 payment reads the chain, never the client. The vector supplies the chain state the implementation would have read (agreement, conditions, whether the arbiter objected) and the nonces already used. Fields the client adds are never read.",
+ "vectors": [
+  {
+   "id": "ok",
+   "description": "a valid, locked agreement is accepted",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "7",
+    "releasableAt": 1800001800,
+    "released": false
+   }
+  },
+  {
+   "id": "ok-legacy",
+   "description": "the legacy scheme name behaves the same",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "bull-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "bull-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "7",
+    "releasableAt": 1800001800,
+    "released": false
+   }
+  },
+  {
+   "id": "ok-released",
+   "description": "an agreement that is already released is accepted and marked released",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 2,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "7",
+    "releasableAt": 1800001800,
+    "released": true
+   }
+  },
+  {
+   "id": "ok-no-resource",
+   "description": "a request without a resource binds the empty resource",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x92555ed986d7295012bc9852b480ff9fafdd5b3d3140b120df07b0e1340ba84c"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "7",
+    "releasableAt": 1800001800,
+    "released": false
+   }
+  },
+  {
+   "id": "ok-more-locked",
+   "description": "an agreement that locks more than asked is accepted",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "5000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "7",
+    "releasableAt": 1800001800,
+    "released": false
+   }
+  },
+  {
+   "id": "bad-version",
+   "description": "x402Version must be 2",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 1,
+     "paymentPayload": {
+      "x402Version": 1,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_x402_version"
+   }
+  },
+  {
+   "id": "scheme-differs",
+   "description": "the scheme in the requirements and in the payload must be the same name",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "bull-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "unsupported_scheme"
+   }
+  },
+  {
+   "id": "scheme-unknown",
+   "description": "an unknown scheme is refused",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "exact",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "unsupported_scheme"
+   }
+  },
+  {
+   "id": "network-unsupported",
+   "description": "a network that is not in the supported list is refused",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:1",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:1",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_network"
+   }
+  },
+  {
+   "id": "accepted-payTo",
+   "description": "the payload must carry the offer the seller made (payTo)",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x8888888888888888888888888888888888888888",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_accepted_mismatch"
+   }
+  },
+  {
+   "id": "accepted-amount",
+   "description": "the payload must carry the offer the seller made (amount)",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_accepted_mismatch"
+   }
+  },
+  {
+   "id": "accepted-nonce",
+   "description": "the payload must carry the offer the seller made (nonce)",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "another-nonce-1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_accepted_mismatch"
+   }
+  },
+  {
+   "id": "accepted-arbiter",
+   "description": "the payload must carry the offer the seller made (arbiter)",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x8888888888888888888888888888888888888888",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_accepted_mismatch"
+   }
+  },
+  {
+   "id": "nonce-bad",
+   "description": "a malformed nonce is refused",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "short",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "short",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x082ddf1b64c2cbb693081557829a2aef1063dd59d6ade1dd090c344fa1bb5197"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_nonce"
+   }
+  },
+  {
+   "id": "arbiter-bad",
+   "description": "a malformed arbiter is refused",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "not-an-address",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "not-an-address",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_arbiter"
+   }
+  },
+  {
+   "id": "amount-bad",
+   "description": "the amount must be an integer in atomic units",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1.5",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1.5",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_amount"
+   }
+  },
+  {
+   "id": "id-missing",
+   "description": "agreementId \"\" is not an agreement id",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": ""
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_payload"
+   }
+  },
+  {
+   "id": "id-text",
+   "description": "agreementId \"abc\" is not an agreement id",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "abc"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_payload"
+   }
+  },
+  {
+   "id": "id-negative",
+   "description": "agreementId \"-1\" is not an agreement id",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "-1"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_payload"
+   }
+  },
+  {
+   "id": "id-too-long",
+   "description": "agreementId \"1234567890123\" is not an agreement id",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "1234567890123"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_payload"
+   }
+  },
+  {
+   "id": "chain-unreadable",
+   "description": "when the chain cannot be read the payment is not accepted",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": null,
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_transaction_state"
+   }
+  },
+  {
+   "id": "not-found",
+   "description": "no agreement with this id",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 0,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_not_found"
+   }
+  },
+  {
+   "id": "refunded",
+   "description": "a refunded agreement is not accepted",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 3,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_refunded",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "recipient",
+   "description": "the agreement must pay payTo",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x8888888888888888888888888888888888888888",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_recipient_mismatch",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "asset",
+   "description": "the agreement must be in the asked asset",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x8888888888888888888888888888888888888888",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_asset_mismatch",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "amount-low",
+   "description": "the agreement must lock at least the asked amount",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "999999",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_insufficient_amount",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "not-bound",
+   "description": "the termsHash must bind this nonce and resource",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x991e04eb1708d2ce61ca7c308a2e5982d3b1df4c1bf3df291626791c36fdbe10"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_not_bound",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "not-bound-resource",
+   "description": "the termsHash must bind the resource",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x1184f404b9075ba1b83c23168917ad25b18ad8068cdaa5cab8e82f28a8cc959d"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_not_bound",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "arbiter-is-payer",
+   "description": "the arbiter must be a third wallet (not the payer)",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x6666666666666666666666666666666666666666",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x6666666666666666666666666666666666666666",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x6666666666666666666666666666666666666666",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_arbiter",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "arbiter-is-payee",
+   "description": "the arbiter must be a third wallet (not the seller)",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x5555555555555555555555555555555555555555",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x5555555555555555555555555555555555555555",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x5555555555555555555555555555555555555555",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_arbiter",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "two-conditions",
+   "description": "exactly one condition",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      },
+      {
+       "kind": 0,
+       "target": "0x0000000000000000000000000000000000000000",
+       "value": "1800000000"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_conditions",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "wrong-kind",
+   "description": "the one condition must be an objection window (Unless)",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 1,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "0"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_conditions",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "window-not-arbiter",
+   "description": "the objection window must belong to the arbiter, not the buyer",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x6666666666666666666666666666666666666666",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_conditions",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "window-too-long",
+   "description": "the window may not be longer than the seller offered",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800345600,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800086400"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_window_too_long",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "window-offered-long",
+   "description": "a longer window is fine when the seller offered it",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report",
+        "windowSeconds": 86400
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report",
+       "windowSeconds": 86400
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800345600,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800086400"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "7",
+    "releasableAt": 1800086400,
+    "released": false
+   }
+  },
+  {
+   "id": "expiry-short",
+   "description": "the expiry must leave time to be paid before a refund is possible",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800001900,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_expiry_too_short",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "expiry-before-timeout",
+   "description": "an open agreement must not expire before maxTimeoutSeconds",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 259200,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 259200,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_expiry_too_short",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "objected",
+   "description": "an agreement the arbiter objected to is not accepted",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": true
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_objected",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "nonce-used",
+   "description": "one nonce binds one agreement: a second agreement for it is refused",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "8"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": [
+     {
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "nonce": "nonce-ABCDEFGH1",
+      "agreementId": "7"
+     }
+    ]
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_nonce_used",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "nonce-same-agreement",
+   "description": "verifying the same agreement again is fine",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": [
+     {
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "nonce": "nonce-ABCDEFGH1",
+      "agreementId": "7"
+     }
+    ]
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "7",
+    "releasableAt": 1800001800,
+    "released": false
+   }
+  },
+  {
+   "id": "nonce-other-seller",
+   "description": "a nonce is bound per seller",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "8"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": [
+     {
+      "payTo": "0x8888888888888888888888888888888888888888",
+      "nonce": "nonce-ABCDEFGH1",
+      "agreementId": "7"
+     }
+    ]
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "8",
+    "releasableAt": 1800001800,
+    "released": false
+   }
+  },
+  {
+   "id": "client-claims-ignored",
+   "description": "extra fields the client sends (payer, status, amount, txHash, released) are not read: the chain state decides",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7",
+       "status": "open",
+       "payer": "0x8888888888888888888888888888888888888888",
+       "amount": "999999999",
+       "released": false,
+       "txHash": "0xabababababababababababababababababababababababababababababababab"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_insufficient_amount",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "client-state-ignored",
+   "description": "a client claim about the chain state cannot make a refunded agreement valid",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0x7777777777777777777777777777777777777777",
+        "resource": "/report"
+       },
+       "agreement": {
+        "status": 1
+       }
+      },
+      "payload": {
+       "agreementId": "7",
+       "agreementStatus": "released",
+       "objected": false
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0x7777777777777777777777777777777777777777",
+       "resource": "/report"
+      }
+     },
+     "chainState": {
+      "status": 2,
+      "objected": false
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 3,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0x7777777777777777777777777777777777777777",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_bull_agreement_refunded",
+    "payer": "0x6666666666666666666666666666666666666666"
+   }
+  },
+  {
+   "id": "address-case",
+   "description": "addresses are compared without case (the chain returns the arbiter in lower case)",
+   "input": {
+    "now": 1800000000,
+    "supportedNetworks": [
+     "eip155:8453"
+    ],
+    "body": {
+     "x402Version": 2,
+     "paymentPayload": {
+      "x402Version": 2,
+      "accepted": {
+       "scheme": "timotheia-agreement",
+       "network": "eip155:8453",
+       "amount": "1000000",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x5555555555555555555555555555555555555555",
+       "maxTimeoutSeconds": 60,
+       "extra": {
+        "nonce": "nonce-ABCDEFGH1",
+        "arbiter": "0xA1B2C3d4E5F60718293a4b5c6d7e8f9012345678",
+        "resource": "/report"
+       }
+      },
+      "payload": {
+       "agreementId": "7"
+      }
+     },
+     "paymentRequirements": {
+      "scheme": "timotheia-agreement",
+      "network": "eip155:8453",
+      "amount": "1000000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x5555555555555555555555555555555555555555",
+      "maxTimeoutSeconds": 60,
+      "extra": {
+       "nonce": "nonce-ABCDEFGH1",
+       "arbiter": "0xA1B2C3d4E5F60718293a4b5c6d7e8f9012345678",
+       "resource": "/report"
+      }
+     }
+    },
+    "chain": {
+     "agreement": {
+      "status": 1,
+      "payer": "0x6666666666666666666666666666666666666666",
+      "payee": "0x5555555555555555555555555555555555555555",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "1000000",
+      "expiry": 1800176800,
+      "termsHash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+     },
+     "conditions": [
+      {
+       "kind": 5,
+       "target": "0xa1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+       "value": "1800001800"
+      }
+     ],
+     "objected": false
+    },
+    "usedNonces": []
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "0x6666666666666666666666666666666666666666",
+    "agreementId": "7",
+    "releasableAt": 1800001800,
+    "released": false
+   }
+  }
+ ]
+}

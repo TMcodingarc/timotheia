@@ -1,0 +1,1212 @@
+{
+ "spec": "0.1",
+ "group": "lifecycle",
+ "fn": "runLifecycle",
+ "compare": "exact",
+ "description": "spec 2 to 4: the states Open, Released and Refunded. Times are seconds after creation (creation = 0); 'by' names a wallet (payer, payee, arbiter, v1, v2, v3 or stranger, every one a different address). A step that reverts leaves the state as it was. Covers time_after, attest, unless, veto and quorum; call conditions and deal_settled need other contracts and are not covered.",
+ "vectors": [
+  {
+   "id": "time-after",
+   "description": "time_after: not before its time, then released once; a second release and a refund both fail",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "time_after",
+      "at": 3600
+     }
+    ],
+    "steps": [
+     {
+      "t": 3599,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 3600,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 3601,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 86401,
+      "op": "refund",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    },
+    {
+     "ok": false,
+     "status": "released",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "released",
+     "paid": null
+    }
+   ]
+  },
+  {
+   "id": "never-met-refund",
+   "description": "an unmet agreement cannot be refunded at its expiry second, but one second later anyone can refund the payer",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     }
+    ],
+    "steps": [
+     {
+      "t": 100,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 86400,
+      "op": "refund",
+      "by": "stranger"
+     },
+     {
+      "t": 86401,
+      "op": "refund",
+      "by": "stranger"
+     },
+     {
+      "t": 86402,
+      "op": "release",
+      "by": "arbiter"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "refunded",
+     "paid": {
+      "to": "payer",
+      "amount": "100"
+     }
+    },
+    {
+     "ok": false,
+     "status": "refunded",
+     "paid": null
+    }
+   ]
+  },
+  {
+   "id": "release-at-expiry",
+   "description": "release is still allowed at the expiry second when every condition is true",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "time_after",
+      "at": 100
+     }
+    ],
+    "steps": [
+     {
+      "t": 86400,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "expired-no-release",
+   "description": "after the expiry second release fails even if every condition is true; the payer is refunded",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "time_after",
+      "at": 100
+     }
+    ],
+    "steps": [
+     {
+      "t": 86401,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 86401,
+      "op": "refund",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "refunded",
+     "paid": {
+      "to": "payer",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "refund-early",
+   "description": "refund fails before the expiry",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     }
+    ],
+    "steps": [
+     {
+      "t": 100,
+      "op": "refund",
+      "by": "payer"
+     },
+     {
+      "t": 86400,
+      "op": "refund",
+      "by": "payer"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    }
+   ]
+  },
+  {
+   "id": "attest",
+   "description": "only the named party can attest; anyone can release afterwards",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     }
+    ],
+    "steps": [
+     {
+      "t": 10,
+      "op": "attest",
+      "by": "stranger",
+      "index": 0
+     },
+     {
+      "t": 11,
+      "op": "attest",
+      "by": "payee",
+      "index": 0
+     },
+     {
+      "t": 12,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 13,
+      "op": "attest",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 14,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "attest-twice",
+   "description": "a repeated attest is harmless",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     }
+    ],
+    "steps": [
+     {
+      "t": 10,
+      "op": "attest",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 20,
+      "op": "attest",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 30,
+      "op": "release",
+      "by": "payer"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "attest-expired",
+   "description": "attest fails after the expiry",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     }
+    ],
+    "steps": [
+     {
+      "t": 86401,
+      "op": "attest",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 86402,
+      "op": "refund",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "refunded",
+     "paid": {
+      "to": "payer",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unless-window",
+   "description": "unless: true when the window has ended and nobody objected",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "unless",
+      "by": "arbiter",
+      "at": 3600
+     }
+    ],
+    "steps": [
+     {
+      "t": 3599,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 3600,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unless-objected",
+   "description": "unless: an objection inside the window blocks the release for good; the payer is refunded after the expiry",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "unless",
+      "by": "arbiter",
+      "at": 3600
+     }
+    ],
+    "steps": [
+     {
+      "t": 100,
+      "op": "object",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 3600,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 86399,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 86401,
+      "op": "refund",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "refunded",
+     "paid": {
+      "to": "payer",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unless-object-late",
+   "description": "unless: the objection right ends when the window ends",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "unless",
+      "by": "arbiter",
+      "at": 3600
+     }
+    ],
+    "steps": [
+     {
+      "t": 3600,
+      "op": "object",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 3600,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unless-object-stranger",
+   "description": "unless: only the named party can object",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "unless",
+      "by": "arbiter",
+      "at": 3600
+     }
+    ],
+    "steps": [
+     {
+      "t": 100,
+      "op": "object",
+      "by": "payer",
+      "index": 0
+     },
+     {
+      "t": 101,
+      "op": "object",
+      "by": "payee",
+      "index": 0
+     },
+     {
+      "t": 3600,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quorum",
+   "description": "quorum 2 of 3: one vote per listed address, others cannot vote",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "quorum",
+      "by": [
+       "v1",
+       "v2",
+       "v3"
+      ],
+      "k": 2
+     }
+    ],
+    "steps": [
+     {
+      "t": 10,
+      "op": "vote",
+      "by": "v1",
+      "index": 0
+     },
+     {
+      "t": 11,
+      "op": "vote",
+      "by": "v1",
+      "index": 0
+     },
+     {
+      "t": 12,
+      "op": "vote",
+      "by": "stranger",
+      "index": 0
+     },
+     {
+      "t": 13,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 14,
+      "op": "vote",
+      "by": "v2",
+      "index": 0
+     },
+     {
+      "t": 15,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quorum-all",
+   "description": "quorum 3 of 3 needs every voter",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "quorum",
+      "by": [
+       "v1",
+       "v2",
+       "v3"
+      ],
+      "k": 3
+     }
+    ],
+    "steps": [
+     {
+      "t": 10,
+      "op": "vote",
+      "by": "v1",
+      "index": 0
+     },
+     {
+      "t": 11,
+      "op": "vote",
+      "by": "v2",
+      "index": 0
+     },
+     {
+      "t": 12,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 13,
+      "op": "vote",
+      "by": "v3",
+      "index": 0
+     },
+     {
+      "t": 14,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "veto-window",
+   "description": "veto: the window runs from the attestation; released only after it, and not before the attestation",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     },
+     {
+      "type": "veto",
+      "by": "payer",
+      "afterSeconds": 3600,
+      "attestIndex": 0
+     }
+    ],
+    "steps": [
+     {
+      "t": 50,
+      "op": "object",
+      "by": "payer",
+      "index": 1
+     },
+     {
+      "t": 60,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 100,
+      "op": "attest",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 3699,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 3700,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "veto-objected",
+   "description": "veto: an objection inside the window blocks the release for good",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     },
+     {
+      "type": "veto",
+      "by": "payer",
+      "afterSeconds": 3600,
+      "attestIndex": 0
+     }
+    ],
+    "steps": [
+     {
+      "t": 100,
+      "op": "attest",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 3699,
+      "op": "object",
+      "by": "payer",
+      "index": 1
+     },
+     {
+      "t": 3700,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 86401,
+      "op": "refund",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "refunded",
+     "paid": {
+      "to": "payer",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "veto-object-late",
+   "description": "veto: the objection right ends when the window ends",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     },
+     {
+      "type": "veto",
+      "by": "payer",
+      "afterSeconds": 3600,
+      "attestIndex": 0
+     }
+    ],
+    "steps": [
+     {
+      "t": 100,
+      "op": "attest",
+      "by": "arbiter",
+      "index": 0
+     },
+     {
+      "t": 3700,
+      "op": "object",
+      "by": "payer",
+      "index": 1
+     },
+     {
+      "t": 3700,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "all-conditions",
+   "description": "every condition must be true at the same time",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "time_after",
+      "at": 3600
+     },
+     {
+      "type": "attest",
+      "by": "arbiter"
+     }
+    ],
+    "steps": [
+     {
+      "t": 10,
+      "op": "attest",
+      "by": "arbiter",
+      "index": 1
+     },
+     {
+      "t": 3599,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 3600,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "one-missing",
+   "description": "a met time condition does not replace a missing attestation",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "time_after",
+      "at": 100
+     },
+     {
+      "type": "attest",
+      "by": "arbiter"
+     }
+    ],
+    "steps": [
+     {
+      "t": 200,
+      "op": "release",
+      "by": "stranger"
+     },
+     {
+      "t": 86401,
+      "op": "refund",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "refunded",
+     "paid": {
+      "to": "payer",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "release-by-anyone",
+   "description": "release by the payer or the payee is not special: it follows the conditions",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "time_after",
+      "at": 100
+     }
+    ],
+    "steps": [
+     {
+      "t": 99,
+      "op": "release",
+      "by": "payee"
+     },
+     {
+      "t": 100,
+      "op": "release",
+      "by": "payer"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": false,
+     "status": "open",
+     "paid": null
+    },
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "small-amount",
+   "description": "the paid amount is the locked amount",
+   "input": {
+    "amount": "1",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "time_after",
+      "at": 10
+     }
+    ],
+    "steps": [
+     {
+      "t": 10,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "released",
+     "paid": {
+      "to": "payee",
+      "amount": "1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "refund-then-nothing",
+   "description": "after a refund neither release nor refund works",
+   "input": {
+    "amount": "100",
+    "expiryAfter": 86400,
+    "conditions": [
+     {
+      "type": "attest",
+      "by": "arbiter"
+     }
+    ],
+    "steps": [
+     {
+      "t": 86401,
+      "op": "refund",
+      "by": "stranger"
+     },
+     {
+      "t": 86402,
+      "op": "refund",
+      "by": "stranger"
+     },
+     {
+      "t": 86403,
+      "op": "release",
+      "by": "stranger"
+     }
+    ]
+   },
+   "expected": [
+    {
+     "ok": true,
+     "status": "refunded",
+     "paid": {
+      "to": "payer",
+      "amount": "100"
+     }
+    },
+    {
+     "ok": false,
+     "status": "refunded",
+     "paid": null
+    },
+    {
+     "ok": false,
+     "status": "refunded",
+     "paid": null
+    }
+   ]
+  }
+ ]
+}

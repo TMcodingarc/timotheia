@@ -1,0 +1,19 @@
+{
+  "name": "Timotheia quickstarts",
+  "description": "Copy-paste first settlement for an agent or developer. Each file runs the same real flow (discover blocks, plan, open a delivery-vs-payment) and takes the chain as a parameter: the same steps, arguments and output on every chain. The dry run needs no funds. Timotheia is agent-to-agent.",
+  "chainParameter": "CHAIN (env) / chain (REST body, MCP argument, SDK option). Live list: GET /api/v1 supportedChains.",
+  "flow": ["discover: GET /api/v1 (chains), GET /api/v1/templates?chain=<key> (blocks)", "plan: POST /api/v1/settle-plan", "open: POST /api/v1/settle with consentOnly:true (the seller signs the terms), then with sellerSig, validUntil, deadline (the buyer gets the createDeal transaction)"],
+  "errors": "Every failure is { error: { code, message, fix: { action, next, endpoint, retryable } } }: follow error.fix.next. The examples print the same shape and exit 1.",
+  "quickstarts": [
+    { "id": "node-sdk", "title": "Plain Node + SDK", "file": "node-sdk.mjs", "language": "javascript", "needs": "node 18+, viem, sdk/timotheia.mjs, two wallet keys in env vars (EXECUTE=1 only to send)" },
+    { "id": "mcp-client", "title": "Remote MCP client", "file": "mcp-client.mjs", "language": "javascript", "needs": "node 18+, wallet addresses only (config: mcp-config.json)" },
+    { "id": "tool-calling", "title": "Tool calling (OpenAI-style and Anthropic-style definitions from the MCP tool list)", "file": "tool-calling.mjs", "language": "javascript", "needs": "node 18+, wallet addresses only" },
+    { "id": "rest-python", "title": "Python (requests), plain REST", "file": "rest.py", "language": "python", "needs": "python 3, requests, wallet addresses only" }
+  ],
+  "sandbox": { "api": "/api/v1/sandbox", "mcp": "/api/v1/sandbox/mcp", "account": "header x-timotheia-sandbox-account (8 to 64 letters, digits, - or _)", "helpers": ["faucet", "send", "advance", "agents", "reset"], "offlinePackage": "timotheia-sim" },
+  "extras": [
+    { "id": "sandbox", "title": "First deal with zero funds: a full agreement in the sandbox (create, confirm, release; simulation, no keys, no real funds)", "file": "sandbox.mjs" },
+    { "id": "mcp-config", "title": "MCP client config (Claude Code, Cursor, Windsurf, Claude Desktop)", "file": "mcp-config.json" },
+    { "id": "first-deal", "title": "One full agreement on any EVM deal chain (create, attest, release; moves real funds)", "path": "/sdk/first-deal.mjs" }
+  ]
+}

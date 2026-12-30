@@ -1,0 +1,405 @@
+{
+ "spec": "0.1",
+ "group": "receipt_digest",
+ "fn": "receiptDigest",
+ "compare": "exact",
+ "description": "spec 5: digest = keccak256(0x1901 || domainSeparator || hashStruct(message)).",
+ "vectors": [
+  {
+   "id": "rd1",
+   "description": "a release on Base",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x4f21cc33465cf45618d37673459511d2f47dd3763d4e99b993b0e0220cec1bea"
+   }
+  },
+  {
+   "id": "rd2",
+   "description": "a refund",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "13",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "refund",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0xd353d28718351ef843278eb3956114120cb246e7435080552f2fdd808fa82408"
+   }
+  },
+  {
+   "id": "rd3",
+   "description": "the native coin (zero address)",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x0000000000000000000000000000000000000000",
+     "amount": "1000000000000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0xa33711c10413b600ed425f68f0a81492e5ceef0d00c67177f2da1af5eafd9242"
+   }
+  },
+  {
+   "id": "rd4",
+   "description": "an amount above 2^53",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "123456789012345678901234567890",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x2e01c0a32a3ee9dd81b7950293b5437512366f189fe18ea40195461ba5c011cc"
+   }
+  },
+  {
+   "id": "rd5",
+   "description": "another chain key",
+   "input": {
+    "facts": {
+     "chain": "robinhood",
+     "kind": "agreement",
+     "contract": "0x1111111111111111111111111111111111111111",
+     "dealId": "1",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0xc10e457404017b0593c4950f0af59343028e484480e0053fc7569be6fcc05e4d"
+   }
+  },
+  {
+   "id": "rd6",
+   "description": "a Solana agreement: base58 values are case sensitive and kept",
+   "input": {
+    "facts": {
+     "chain": "solana",
+     "kind": "agreement",
+     "contract": "AgrProgram1111111111111111111111111111111",
+     "dealId": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+     "payer": "Payer1111111111111111111111111111111111111",
+     "payee": "PayeeAbCdEf1111111111111111111111111111111",
+     "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "amount": "25000000",
+     "txHash": "5VERv8NMvzbJMEkV8xnrLkEaWRtSz9CosKDYjCJjBRnbJLgp8uirBgmQpjKhoR4tjF3ZpRzrFmBV6UjKdiSZkQUW",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x2351691e6de4aff1261efd4be15db5cf9e2e3dcf39f5ec5d0fe574ae45e37a9c"
+   }
+  },
+  {
+   "id": "rd7",
+   "description": "timestamp zero",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 0
+    }
+   },
+   "expected": {
+    "digest": "0xbaf67da110a0fd82153a8653b762e9a8c056fba470319c761415af0955c620d2"
+   }
+  },
+  {
+   "id": "rd-field-chain",
+   "description": "changing only chain changes the digest",
+   "input": {
+    "facts": {
+     "chain": "arc",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x3abe7b26bba98a103b37e760e99f1b0791bcecaa81c6ec1a30459a690d347b77"
+   }
+  },
+  {
+   "id": "rd-field-kind",
+   "description": "changing only kind changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "swap",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0xefab058ad0bdb8560fa95107085fb0cce44af3ceec88ea3d463d33e2ebd77293"
+   }
+  },
+  {
+   "id": "rd-field-contract",
+   "description": "changing only contract changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7bb58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x8597d106fdb9383d653b5a92664d78fffa444daad241b445faa41fbfcb4f19cb"
+   }
+  },
+  {
+   "id": "rd-field-dealId",
+   "description": "changing only dealId changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "99",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x02587d59f919c91112247005d5f3d90372f846e05f487db1ff4c06c101ffd36a"
+   }
+  },
+  {
+   "id": "rd-field-payer",
+   "description": "changing only payer changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x8888888888888888888888888888888888888888",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x8a68fa34c5315ea86a25b11e1208d826d1a0f86fb001e7988844e09e3d7d9b1d"
+   }
+  },
+  {
+   "id": "rd-field-payee",
+   "description": "changing only payee changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x8888888888888888888888888888888888888888",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0xb629a9a9c7debb3db8088fefa694a3f535cc0f5aaf971f8d9451186e5dc06f2d"
+   }
+  },
+  {
+   "id": "rd-field-asset",
+   "description": "changing only asset changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x8888888888888888888888888888888888888888",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0xeeb55eee90f86b490f071c608b0c41237ca2c43b080c2b34b6b9f5f92ee19c8b"
+   }
+  },
+  {
+   "id": "rd-field-amount",
+   "description": "changing only amount changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000001",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x13befa74ac9b9b04c028cd4b217166a9e174c3932022579bf0b1962703d1579e"
+   }
+  },
+  {
+   "id": "rd-field-txHash",
+   "description": "changing only txHash changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0x468266b6d0d18daf646c5b2906eb66cf20cee41c234ffa956992d97ff3bcb15f"
+   }
+  },
+  {
+   "id": "rd-field-releaseType",
+   "description": "changing only releaseType changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "refund",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "digest": "0xf7bf641020228e02b604c60bd79c743aa3eff127f5b0fed6b9f235ce52afa835"
+   }
+  },
+  {
+   "id": "rd-field-timestamp",
+   "description": "changing only timestamp changes the digest",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000001
+    }
+   },
+   "expected": {
+    "digest": "0x2aea0f36357826bd1c344a136b52b786b32b275034fbe157367f8dc779510f32"
+   }
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "spec": "0.1",
+ "group": "receipt_typed_data",
+ "fn": "receiptTypedData",
+ "compare": "exact",
+ "description": "spec 5: the receipt as EIP-712 typed data (domain {name: Timotheia Receipt, version: 1}, primary type TimotheiaReceipt, every member a string except timestamp uint64).",
+ "vectors": [
+  {
+   "id": "td1",
+   "description": "a release on Base",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "domain": {
+     "name": "Timotheia Receipt",
+     "version": "1"
+    },
+    "types": {
+     "TimotheiaReceipt": [
+      {
+       "name": "chain",
+       "type": "string"
+      },
+      {
+       "name": "kind",
+       "type": "string"
+      },
+      {
+       "name": "contract",
+       "type": "string"
+      },
+      {
+       "name": "dealId",
+       "type": "string"
+      },
+      {
+       "name": "payer",
+       "type": "string"
+      },
+      {
+       "name": "payee",
+       "type": "string"
+      },
+      {
+       "name": "asset",
+       "type": "string"
+      },
+      {
+       "name": "amount",
+       "type": "string"
+      },
+      {
+       "name": "txHash",
+       "type": "string"
+      },
+      {
+       "name": "releaseType",
+       "type": "string"
+      },
+      {
+       "name": "timestamp",
+       "type": "uint64"
+      }
+     ]
+    },
+    "primaryType": "TimotheiaReceipt",
+    "message": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": "1800000000"
+    }
+   }
+  },
+  {
+   "id": "td2",
+   "description": "a refund",
+   "input": {
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "13",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "refund",
+     "timestamp": 1800000000
+    }
+   },
+   "expected": {
+    "domain": {
+     "name": "Timotheia Receipt",
+     "version": "1"
+    },
+    "types": {
+     "TimotheiaReceipt": [
+      {
+       "name": "chain",
+       "type": "string"
+      },
+      {
+       "name": "kind",
+       "type": "string"
+      },
+      {
+       "name": "contract",
+       "type": "string"
+      },
+      {
+       "name": "dealId",
+       "type": "string"
+      },
+      {
+       "name": "payer",
+       "type": "string"
+      },
+      {
+       "name": "payee",
+       "type": "string"
+      },
+      {
+       "name": "asset",
+       "type": "string"
+      },
+      {
+       "name": "amount",
+       "type": "string"
+      },
+      {
+       "name": "txHash",
+       "type": "string"
+      },
+      {
+       "name": "releaseType",
+       "type": "string"
+      },
+      {
+       "name": "timestamp",
+       "type": "uint64"
+      }
+     ]
+    },
+    "primaryType": "TimotheiaReceipt",
+    "message": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "13",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "refund",
+     "timestamp": "1800000000"
+    }
+   }
+  }
+ ]
+}

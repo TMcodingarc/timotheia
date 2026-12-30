@@ -1,0 +1,32 @@
+# Program ids: replace with real keypair ids at deploy time (`anchor keys sync`); deployed ids are in docs/SOLANA-MAINNET.md.
+# Integration tests: see tests/README.md. Command: cd solana && npm install && npm run test:anchor   (= anchor test --validator legacy --no-idl -- --features testing)
+[toolchain]
+# anchor_version / solana_version intentionally unset: pin after verifying the installed toolchain.
+
+[features]
+resolution = true
+skip-lint = false
+
+# localnet ids = the declare_id! placeholders in programs/*/src/lib.rs (a test in tests/00-keys-and-layout.ts checks that they stay equal).
+[programs.localnet]
+bull_escrow = "AVifPmh2LWqsMcZHtjEqHExa7NUAcMxFnpWvLCyY3Wg5"
+bull_agreement = "FQxU6jh5zW9t8P4k4ctqSQGX6WDx6h7mdLF82d8BP7oz"
+bull_stream = "6UDrHvaHgCnpNNHmpCANucwWpXSkBEdpeKvnmdcMXgSn"
+
+[programs.devnet]
+bull_escrow = "AVifPmh2LWqsMcZHtjEqHExa7NUAcMxFnpWvLCyY3Wg5"
+bull_agreement = "FQxU6jh5zW9t8P4k4ctqSQGX6WDx6h7mdLF82d8BP7oz"
+bull_stream = "6UDrHvaHgCnpNNHmpCANucwWpXSkBEdpeKvnmdcMXgSn"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[test]
+# Load the programs as UPGRADEABLE programs with the provider wallet as upgrade authority (initialize_config of agreement and stream requires it).
+upgradeable = true
+# Milliseconds to wait for the local validator (three programs are loaded at genesis).
+startup_wait = 30000
+
+[scripts]
+test = "TS_NODE_TRANSPILE_ONLY=true npx ts-mocha -p ./tsconfig.json -t 1000000 \"tests/*.ts\""

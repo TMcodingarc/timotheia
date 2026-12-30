@@ -1,0 +1,79 @@
+{
+ "spec": "0.1",
+ "group": "x402_scheme",
+ "fn": "x402SchemeAccepted",
+ "compare": "exact",
+ "description": "spec 6: the scheme name timotheia-agreement and its legacy alias bull-agreement are accepted; anything else is not.",
+ "vectors": [
+  {
+   "id": "s1",
+   "description": "scheme \"timotheia-agreement\"",
+   "input": {
+    "scheme": "timotheia-agreement"
+   },
+   "expected": {
+    "accepted": true
+   }
+  },
+  {
+   "id": "s2",
+   "description": "scheme \"bull-agreement\"",
+   "input": {
+    "scheme": "bull-agreement"
+   },
+   "expected": {
+    "accepted": true
+   }
+  },
+  {
+   "id": "s3",
+   "description": "scheme \"exact\"",
+   "input": {
+    "scheme": "exact"
+   },
+   "expected": {
+    "accepted": false
+   }
+  },
+  {
+   "id": "s4",
+   "description": "scheme \"Timotheia-Agreement\"",
+   "input": {
+    "scheme": "Timotheia-Agreement"
+   },
+   "expected": {
+    "accepted": false
+   }
+  },
+  {
+   "id": "s5",
+   "description": "scheme \"timotheia-agreement \"",
+   "input": {
+    "scheme": "timotheia-agreement "
+   },
+   "expected": {
+    "accepted": false
+   }
+  },
+  {
+   "id": "s6",
+   "description": "scheme \"\"",
+   "input": {
+    "scheme": ""
+   },
+   "expected": {
+    "accepted": false
+   }
+  },
+  {
+   "id": "s7",
+   "description": "scheme \"upto\"",
+   "input": {
+    "scheme": "upto"
+   },
+   "expected": {
+    "accepted": false
+   }
+  }
+ ]
+}

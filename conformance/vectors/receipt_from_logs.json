@@ -1,0 +1,311 @@
+{
+ "spec": "0.1",
+ "group": "receipt_from_logs",
+ "fn": "receiptFactsFromLogs",
+ "compare": "subset",
+ "description": "spec 5: receipt facts come only from the AgreementCreated and Released or Refunded logs and the block time. The error code is not_settled (no closing log) or incomplete (no creation log).",
+ "vectors": [
+  {
+   "id": "rl1",
+   "description": "Released: facts are lowercased and the block time is the timestamp",
+   "input": {
+    "meta": {
+     "chain": "base",
+     "contract": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+     "dealId": "12"
+    },
+    "logs": [
+     {
+      "name": "AgreementCreated",
+      "args": {
+       "payer": "0x6666666666666666666666666666666666666666",
+       "payee": "0x5555555555555555555555555555555555555555",
+       "asset": "0x833589FCD6EDB6E08F4C7C32D4F71B54BDA02913",
+       "amount": "25000000",
+       "expiry": "1800086400",
+       "termsHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "blockNumber": "100"
+     },
+     {
+      "name": "Released",
+      "args": {
+       "payee": "0x5555555555555555555555555555555555555555",
+       "amount": "25000000"
+      },
+      "txHash": "0xABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+      "blockNumber": "150"
+     }
+    ],
+    "blockTimes": {
+     "150": 1800000600
+    }
+   },
+   "expected": {
+    "ok": true,
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000600
+    },
+    "digest": "0x629c23731c98df7eb662c2c7f94dd78b4f0386e927bddb8faf985013c5fb0e7c"
+   }
+  },
+  {
+   "id": "rl2",
+   "description": "Refunded gives releaseType refund",
+   "input": {
+    "meta": {
+     "chain": "base",
+     "contract": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+     "dealId": "12"
+    },
+    "logs": [
+     {
+      "name": "AgreementCreated",
+      "args": {
+       "payer": "0x6666666666666666666666666666666666666666",
+       "payee": "0x5555555555555555555555555555555555555555",
+       "asset": "0x833589FCD6EDB6E08F4C7C32D4F71B54BDA02913",
+       "amount": "25000000",
+       "expiry": "1800086400",
+       "termsHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "blockNumber": "100"
+     },
+     {
+      "name": "Refunded",
+      "args": {
+       "payer": "0x6666666666666666666666666666666666666666",
+       "amount": "25000000"
+      },
+      "txHash": "0xabababababababababababababababababababababababababababababababab",
+      "blockNumber": "160"
+     }
+    ],
+    "blockTimes": {
+     "160": 1800090000
+    }
+   },
+   "expected": {
+    "ok": true,
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "refund",
+     "timestamp": 1800090000
+    },
+    "digest": "0xca8e7a6253c277538f3a4528d17044072cc4ca92fe1a32ee9ddd5169bced7d2e"
+   }
+  },
+  {
+   "id": "rl3",
+   "description": "log order does not matter",
+   "input": {
+    "meta": {
+     "chain": "base",
+     "contract": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+     "dealId": "12"
+    },
+    "logs": [
+     {
+      "name": "Released",
+      "args": {
+       "payee": "0x5555555555555555555555555555555555555555",
+       "amount": "25000000"
+      },
+      "txHash": "0xabababababababababababababababababababababababababababababababab",
+      "blockNumber": "150"
+     },
+     {
+      "name": "AgreementCreated",
+      "args": {
+       "payer": "0x6666666666666666666666666666666666666666",
+       "payee": "0x5555555555555555555555555555555555555555",
+       "asset": "0x833589FCD6EDB6E08F4C7C32D4F71B54BDA02913",
+       "amount": "25000000",
+       "expiry": "1800086400",
+       "termsHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "blockNumber": "100"
+     }
+    ],
+    "blockTimes": {
+     "150": 1800000600
+    }
+   },
+   "expected": {
+    "ok": true,
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000600
+    },
+    "digest": "0x629c23731c98df7eb662c2c7f94dd78b4f0386e927bddb8faf985013c5fb0e7c"
+   }
+  },
+  {
+   "id": "rl4",
+   "description": "no Released or Refunded log: no receipt (not_settled)",
+   "input": {
+    "meta": {
+     "chain": "base",
+     "contract": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+     "dealId": "12"
+    },
+    "logs": [
+     {
+      "name": "AgreementCreated",
+      "args": {
+       "payer": "0x6666666666666666666666666666666666666666",
+       "payee": "0x5555555555555555555555555555555555555555",
+       "asset": "0x833589FCD6EDB6E08F4C7C32D4F71B54BDA02913",
+       "amount": "25000000",
+       "expiry": "1800086400",
+       "termsHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "blockNumber": "100"
+     }
+    ],
+    "blockTimes": {}
+   },
+   "expected": {
+    "ok": false,
+    "code": "not_settled"
+   }
+  },
+  {
+   "id": "rl5",
+   "description": "no AgreementCreated log: no receipt (incomplete)",
+   "input": {
+    "meta": {
+     "chain": "base",
+     "contract": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+     "dealId": "12"
+    },
+    "logs": [
+     {
+      "name": "Released",
+      "args": {
+       "payee": "0x5555555555555555555555555555555555555555",
+       "amount": "25000000"
+      },
+      "txHash": "0xabababababababababababababababababababababababababababababababab",
+      "blockNumber": "150"
+     }
+    ],
+    "blockTimes": {
+     "150": 1800000600
+    }
+   },
+   "expected": {
+    "ok": false,
+    "code": "incomplete"
+   }
+  },
+  {
+   "id": "rl6",
+   "description": "no logs at all (not_settled)",
+   "input": {
+    "meta": {
+     "chain": "base",
+     "contract": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+     "dealId": "12"
+    },
+    "logs": [],
+    "blockTimes": {}
+   },
+   "expected": {
+    "ok": false,
+    "code": "not_settled"
+   }
+  },
+  {
+   "id": "rl7",
+   "description": "extra fields on the logs and the meta are not read",
+   "input": {
+    "meta": {
+     "chain": "base",
+     "contract": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+     "dealId": "12",
+     "claimedAmount": "999",
+     "note": "ignore me"
+    },
+    "logs": [
+     {
+      "name": "AgreementCreated",
+      "args": {
+       "payer": "0x6666666666666666666666666666666666666666",
+       "payee": "0x5555555555555555555555555555555555555555",
+       "asset": "0x833589FCD6EDB6E08F4C7C32D4F71B54BDA02913",
+       "amount": "25000000",
+       "expiry": "1800086400",
+       "termsHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "txHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "blockNumber": "100",
+      "claimedPayee": "0x8888888888888888888888888888888888888888"
+     },
+     {
+      "name": "Released",
+      "args": {
+       "payee": "0x5555555555555555555555555555555555555555",
+       "amount": "25000000",
+       "paidTo": "0x8888888888888888888888888888888888888888"
+      },
+      "txHash": "0xabababababababababababababababababababababababababababababababab",
+      "blockNumber": "150",
+      "status": "refunded"
+     }
+    ],
+    "blockTimes": {
+     "150": 1800000600
+    }
+   },
+   "expected": {
+    "ok": true,
+    "facts": {
+     "chain": "base",
+     "kind": "agreement",
+     "contract": "0x7ab58faae65efcf0037635382caa546eac233da6",
+     "dealId": "12",
+     "payer": "0x6666666666666666666666666666666666666666",
+     "payee": "0x5555555555555555555555555555555555555555",
+     "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "amount": "25000000",
+     "txHash": "0xabababababababababababababababababababababababababababababababab",
+     "releaseType": "release",
+     "timestamp": 1800000600
+    },
+    "digest": "0x629c23731c98df7eb662c2c7f94dd78b4f0386e927bddb8faf985013c5fb0e7c"
+   }
+  }
+ ]
+}

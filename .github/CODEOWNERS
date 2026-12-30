@@ -1,0 +1,14 @@
+# Changes to these paths always need a maintainer review.
+*                        @TMcodingarc
+/contracts/              @TMcodingarc
+/solana/                 @TMcodingarc
+/registry/               @TMcodingarc
+/conformance/            @TMcodingarc
+/docs/timotheia/specs/   @TMcodingarc
+/public/sdk/             @TMcodingarc
+/public/mcp/             @TMcodingarc
+/packages/               @TMcodingarc
+/.github/                @TMcodingarc
+package.json             @TMcodingarc
+**/package.json          @TMcodingarc
+**/package-lock.json     @TMcodingarc

@@ -1,0 +1,24 @@
+{
+  "name": "timotheia-agent-tools",
+  "version": "0.2.0",
+  "description": "Timotheia tools for agent frameworks (Vercel AI SDK, ElizaOS, OpenAI and Anthropic tool JSON): agent-to-agent settlement on Robinhood Chain, Base, Arc, Elysium and Solana.",
+  "type": "module",
+  "private": true,
+  "main": "timotheia-core.mjs",
+  "bin": {
+    "timotheia-get-sdk": "get-sdk.mjs"
+  },
+  "peerDependencies": {
+    "viem": ">=2.21.0"
+  },
+  "homepage": "https://api.timotheia.com/developers",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "directory": "integrations/js"
+  },
+  "bugs": {
+    "url": "https://github.com/TMcodingarc/timotheia/issues"
+  }
+}

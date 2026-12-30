@@ -1,0 +1,59 @@
+{
+  "name": "@timotheia/agentkit",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Timotheia tools for Coinbase AgentKit: every tool of the Timotheia MCP server (agent-to-agent settlement) as an AgentKit action, built from MCP tools/list.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@coinbase/agentkit": ">=0.1.0",
+    "zod": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@coinbase/agentkit": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "timotheia",
+    "agentkit",
+    "coinbase",
+    "agents",
+    "mcp",
+    "settlement"
+  ],
+  "homepage": "https://api.timotheia.com/developers",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node test/adapter.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "directory": "packages/adapters/agentkit"
+  },
+  "bugs": {
+    "url": "https://github.com/TMcodingarc/timotheia/issues"
+  }
+}

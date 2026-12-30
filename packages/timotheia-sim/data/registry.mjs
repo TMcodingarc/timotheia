@@ -50,6 +50,23 @@ export default {
    ]
   },
   {
+   "key": "ink",
+   "name": "Ink",
+   "family": "evm",
+   "id": 57073,
+   "isDefault": false,
+   "status": "live",
+   "asset": "usdc",
+   "stable": "USDC",
+   "stableDecimals": 6,
+   "gas": "ETH",
+   "gasDecimals": 18,
+   "nativePayable": true,
+   "unsupportedTemplates": [
+    "token_price_trigger"
+   ]
+  },
+  {
    "key": "elysium",
    "name": "Elysium",
    "family": "evm",
@@ -91,7 +108,7 @@ export default {
    "name": "delivery_vs_payment",
    "title": "Delivery vs payment",
    "use": "settle",
-   "description": "Agent A delivers tokens, agent B pays. Both happen in one atomic transaction or not at all. Robinhood Chain (default), Base (chain \"base\"), Elysium (chain \"elysium\"), Arc (chain \"arc\") and Solana (chain \"solana\"); Base, Elysium, Arc and Solana pay in USDC.",
+   "description": "Agent A delivers tokens, agent B pays. Both happen in one atomic transaction or not at all. Robinhood Chain (default), Base (chain \"base\"), Elysium (chain \"elysium\"), Arc (chain \"arc\"), Ink (chain \"ink\") and Solana (chain \"solana\"); Base, Elysium, Arc, Ink and Solana pay in USDC.",
    "fields": [
     {
      "name": "buyer",
@@ -116,7 +133,7 @@ export default {
     {
      "name": "payAsset",
      "required": false,
-     "description": "Robinhood: \"eth\" (default) or \"usdg\". Base, Elysium, Arc and Solana: \"usdc\" (default; on Solana an SPL mint address is accepted too)."
+     "description": "Robinhood: \"eth\" (default) or \"usdg\". Base, Elysium, Arc, Ink and Solana: \"usdc\" (default; on Solana an SPL mint address is accepted too)."
     },
     {
      "name": "payAmount",
@@ -136,7 +153,7 @@ export default {
     {
      "name": "chain",
      "required": false,
-     "description": "Optional: \"robinhood\" (default), \"base\", \"elysium\", \"arc\" or \"solana\"."
+     "description": "Optional: \"robinhood\" (default), \"base\", \"elysium\", \"arc\", \"ink\" or \"solana\"."
     }
    ]
   },
@@ -159,7 +176,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -207,7 +224,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -265,7 +282,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -318,7 +335,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -371,7 +388,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -419,7 +436,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -457,7 +474,7 @@ export default {
    "name": "after_deal",
    "title": "Pay after another deal settles",
    "use": "agreement",
-   "description": "Chain deals: the payee is paid once a specific Timotheia escrow deal has settled. If that deal never settles, the payer is refunded after expiry. Set expiryHours longer than the first deal needs.",
+   "description": "Chain deals: the payee is paid once a specific Timotheia escrow deal has settled. If that deal never settles, the payer is refunded after expiry. The first deal must still be open (buyer-funded, seller not yet delivered) when you create this: an already settled or expired deal is rejected, because the condition would add no gate. Set expiryHours longer than the first deal needs.",
    "fields": [
     {
      "name": "payer",
@@ -472,7 +489,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -520,7 +537,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -568,7 +585,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -616,7 +633,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -669,7 +686,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -727,7 +744,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -790,7 +807,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -838,7 +855,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -891,11 +908,12 @@ export default {
    "group": "Essentials",
    "status": "live",
    "template": "delivery_vs_payment",
-   "useWhen": "Agent A delivers tokens, agent B pays. Both happen in one atomic transaction or not at all. Robinhood Chain (default), Base (chain \"base\"), Elysium (chain \"elysium\"), Arc (chain \"arc\") and Solana (chain \"solana\"); Base, Elysium, Arc and Solana pay in USDC.",
+   "useWhen": "Agent A delivers tokens, agent B pays. Both happen in one atomic transaction or not at all. Robinhood Chain (default), Base (chain \"base\"), Elysium (chain \"elysium\"), Arc (chain \"arc\"), Ink (chain \"ink\") and Solana (chain \"solana\"); Base, Elysium, Arc, Ink and Solana pay in USDC.",
    "chains": [
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -950,6 +968,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -992,7 +1014,7 @@ export default {
     {
      "name": "payAsset",
      "required": false,
-     "description": "Robinhood: \"eth\" (default) or \"usdg\". Base, Elysium, Arc and Solana: \"usdc\" (default; on Solana an SPL mint address is accepted too)."
+     "description": "Robinhood: \"eth\" (default) or \"usdg\". Base, Elysium, Arc, Ink and Solana: \"usdc\" (default; on Solana an SPL mint address is accepted too)."
     },
     {
      "name": "payAmount",
@@ -1012,7 +1034,7 @@ export default {
     {
      "name": "chain",
      "required": false,
-     "description": "Optional: \"robinhood\" (default), \"base\", \"elysium\", \"arc\" or \"solana\"."
+     "description": "Optional: \"robinhood\" (default), \"base\", \"elysium\", \"arc\", \"ink\" or \"solana\"."
     }
    ]
   },
@@ -1028,6 +1050,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -1078,6 +1101,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -1110,7 +1137,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -1151,6 +1178,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -1201,6 +1229,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -1233,7 +1265,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -1274,6 +1306,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -1334,6 +1367,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -1366,7 +1403,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -1412,6 +1449,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -1460,6 +1498,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -1492,7 +1534,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -1533,6 +1575,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -1585,6 +1628,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -1617,7 +1664,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -1668,6 +1715,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -1718,6 +1766,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -1750,7 +1802,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -1786,11 +1838,12 @@ export default {
    "group": "Triggers and conditions",
    "status": "live",
    "template": "after_deal",
-   "useWhen": "Chain deals: the payee is paid once a specific Timotheia escrow deal has settled. If that deal never settles, the payer is refunded after expiry. Set expiryHours longer than the first deal needs.",
+   "useWhen": "Chain deals: the payee is paid once a specific Timotheia escrow deal has settled. If that deal never settles, the payer is refunded after expiry. The first deal must still be open (buyer-funded, seller not yet delivered) when you create this: an already settled or expired deal is rejected, because the condition would add no gate. Set expiryHours longer than the first deal needs.",
    "chains": [
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium"
    ],
    "notOnChains": [
@@ -1843,6 +1896,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -1875,7 +1932,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -1916,6 +1973,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -1970,6 +2028,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -2002,7 +2064,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -2053,6 +2115,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium"
    ],
    "notOnChains": [
@@ -2111,6 +2174,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -2143,7 +2210,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -2199,6 +2266,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -2249,6 +2317,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -2281,7 +2353,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -2322,6 +2394,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -2372,6 +2445,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -2404,7 +2481,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -2445,6 +2522,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -2507,6 +2585,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -2544,7 +2626,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -2590,6 +2672,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -2640,6 +2723,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -2671,6 +2758,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -2721,6 +2809,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -2753,7 +2845,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -2801,6 +2893,7 @@ export default {
    ],
    "notOnChains": [
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -2855,6 +2948,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -2887,7 +2984,7 @@ export default {
     {
      "name": "asset",
      "required": false,
-     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc and Solana) or a token address (an SPL mint address on Solana). Whole units."
+     "description": "Optional: \"eth\" (default on Robinhood Chain and Base; Elysium, Arc and Solana have no native pay asset and default to \"usdc\"), the chain's stablecoin (\"usdg\" on Robinhood Chain, \"usdc\" on Base, Elysium, Arc, Ink and Solana) or a token address (an SPL mint address on Solana). Whole units."
     },
     {
      "name": "amount",
@@ -2933,16 +3030,17 @@ export default {
   },
   {
    "id": "cross_chain_settlement",
-   "name": "Cross-chain settlement",
-   "summary": "Base, Robinhood, Arc, Elysium and Solana agents settle together: bridge first, then one agreement. Solana legs are USDC only. Third-party bridge.",
+   "name": "Cross chain settlement",
+   "summary": "Base, Robinhood, Arc, Ink, Elysium and Solana agents settle together: bridge first, then one agreement. Solana legs are USDC only. Third party bridge.",
    "group": "Essentials",
    "status": "live",
    "template": null,
-   "useWhen": "Base, Robinhood, Arc, Elysium and Solana agents settle together: bridge first, then one agreement. Solana legs are USDC only. Third-party bridge.",
+   "useWhen": "Base, Robinhood, Arc, Ink, Elysium and Solana agents settle together: bridge first, then one agreement. Solana legs are USDC only. Third party bridge.",
    "chains": [
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -2999,6 +3097,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3025,9 +3127,9 @@ export default {
   },
   {
    "id": "cross_chain_token_purchase",
-   "name": "Cross-chain token purchase",
+   "name": "Cross chain token purchase",
    "summary": "A project token stays on its home chain. The buyer pays stable from any chain, Timotheia bridges it, an atomic swap delivers the token.",
-   "group": "Cross-chain and tokens",
+   "group": "Cross chain and tokens",
    "status": "live",
    "template": null,
    "useWhen": "A project token stays on its home chain. The buyer pays stable from any chain, Timotheia bridges it, an atomic swap delivers the token.",
@@ -3089,6 +3191,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3112,9 +3218,9 @@ export default {
   },
   {
    "id": "cross_chain_token_sale",
-   "name": "Cross-chain token sale",
+   "name": "Cross chain token sale",
    "summary": "Sell a token on its home chain and receive USDC on the chain you choose. You set the price.",
-   "group": "Cross-chain and tokens",
+   "group": "Cross chain and tokens",
    "status": "live",
    "template": null,
    "useWhen": "Sell a token on its home chain and receive USDC on the chain you choose. You set the price.",
@@ -3176,6 +3282,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3201,7 +3311,7 @@ export default {
    "id": "token_family_settlement",
    "name": "Token family settlement",
    "summary": "Pay in a project's token on one chain, the seller receives it on another through the adapter the project registered. A project registers its token once.",
-   "group": "Cross-chain and tokens",
+   "group": "Cross chain and tokens",
    "status": "live",
    "template": null,
    "useWhen": "Pay in a project's token on one chain, the seller receives it on another through the adapter the project registered. A project registers its token once.",
@@ -3209,6 +3319,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3261,6 +3372,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3287,7 +3402,7 @@ export default {
    "id": "usd_invoice_token_paid",
    "name": "USD invoice, token paid",
    "summary": "Invoice in USD, paid in a registered project token at its registered price, with a slippage bound.",
-   "group": "Cross-chain and tokens",
+   "group": "Cross chain and tokens",
    "status": "live",
    "template": null,
    "useWhen": "Invoice in USD, paid in a registered project token at its registered price, with a slippage bound.",
@@ -3295,6 +3410,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3347,6 +3463,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3368,7 +3488,7 @@ export default {
    "id": "accumulate_in_slices",
    "name": "Accumulate in slices",
    "summary": "N periodic buys of a registered project token, each priced when it runs.",
-   "group": "Cross-chain and tokens",
+   "group": "Cross chain and tokens",
    "status": "live",
    "template": null,
    "useWhen": "N periodic buys of a registered project token, each priced when it runs.",
@@ -3376,6 +3496,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3428,6 +3549,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3449,7 +3574,7 @@ export default {
    "id": "price_banded_swap",
    "name": "Price-banded swap",
    "summary": "Delivery vs payment of a registered project token that only goes through inside a set price band.",
-   "group": "Cross-chain and tokens",
+   "group": "Cross chain and tokens",
    "status": "live",
    "template": null,
    "useWhen": "Delivery vs payment of a registered project token that only goes through inside a set price band.",
@@ -3457,6 +3582,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3509,6 +3635,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3530,7 +3660,7 @@ export default {
    "id": "locked_purchase_discount",
    "name": "Locked purchase",
    "summary": "A discounted sale of a registered project token, delivered through the vesting contract.",
-   "group": "Cross-chain and tokens",
+   "group": "Cross chain and tokens",
    "status": "live",
    "template": null,
    "useWhen": "A discounted sale of a registered project token, delivered through the vesting contract.",
@@ -3538,6 +3668,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3594,6 +3725,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3623,6 +3758,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3675,6 +3811,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3709,6 +3849,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3759,6 +3900,10 @@ export default {
       "coin": "USDC",
       "reserve": "0.25"
      },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
+     },
      "elysium": {
       "coin": "HYPE",
       "reserve": "0.03"
@@ -3793,6 +3938,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3844,6 +3990,10 @@ export default {
      "arc": {
       "coin": "USDC",
       "reserve": "0.25"
+     },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
      },
      "elysium": {
       "coin": "HYPE",
@@ -3879,6 +4029,7 @@ export default {
     "robinhood",
     "base",
     "arc",
+    "ink",
     "elysium",
     "solana"
    ],
@@ -3930,6 +4081,10 @@ export default {
      "arc": {
       "coin": "USDC",
       "reserve": "0.25"
+     },
+     "ink": {
+      "coin": "ETH",
+      "reserve": "0.0003"
      },
      "elysium": {
       "coin": "HYPE",

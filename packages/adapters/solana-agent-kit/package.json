@@ -1,0 +1,60 @@
+{
+  "name": "@timotheia/solana-agent-kit",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Timotheia plugin for Solana Agent Kit (SendAI): every tool of the Timotheia MCP server (agent-to-agent settlement) as a plugin action, built from MCP tools/list.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "solana-agent-kit": ">=2.0.0",
+    "zod": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "solana-agent-kit": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "timotheia",
+    "solana",
+    "solana-agent-kit",
+    "sendai",
+    "agents",
+    "mcp",
+    "settlement"
+  ],
+  "homepage": "https://api.timotheia.com/developers",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node test/adapter.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "directory": "packages/adapters/solana-agent-kit"
+  },
+  "bugs": {
+    "url": "https://github.com/TMcodingarc/timotheia/issues"
+  }
+}

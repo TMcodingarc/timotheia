@@ -1,5 +1,5 @@
 // Core of the Timotheia action provider for Coinbase AgentKit (EVM chains). PURE: no network, no AgentKit or zod import, so it runs the same everywhere and is tested offline (tests/agentkit-core.cjs).
-// What it adds for free, without work for the integrator: (1) a plain-language PREVIEW of the exact deal and a one-time token, (2) settle only with that token (the model has to show the preview first), (3) per-deal and rolling 24h limits.
+// What it adds for free, without work for the builder: (1) a plain-language PREVIEW of the exact deal and a one-time token, (2) settle only with that token (the model has to show the preview first), (3) per-deal and rolling 24h limits.
 // The token proves the preview was produced by this provider instance for exactly these parameters. It is an ordering guard: it makes the agent show the terms before money moves, it is not proof that a human said yes.
 import { createHash, randomBytes } from "crypto";
 

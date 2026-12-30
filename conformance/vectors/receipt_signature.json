@@ -1,0 +1,105 @@
+{
+ "spec": "0.1",
+ "group": "receipt_signature",
+ "fn": "verifyReceiptSignature",
+ "compare": "exact",
+ "description": "spec 5: a server may sign the raw 32-byte digest; the signature is valid when it recovers to the published signer. Test key only (no value).",
+ "vectors": [
+  {
+   "id": "sig-ok-1",
+   "description": "a valid signature recovers to the published signer",
+   "input": {
+    "digest": "0x4f21cc33465cf45618d37673459511d2f47dd3763d4e99b993b0e0220cec1bea",
+    "signature": "0x37aae660eae56a78e1dee2e0980f620c96d3c0eef35d8c0a5f76ae5bd83de5644aa6534d94ef15ba24e2f936a69444f0c4762ee3b90333170591b570a67a0a181c",
+    "signer": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a"
+   },
+   "expected": {
+    "valid": true
+   }
+  },
+  {
+   "id": "sig-ok-2",
+   "description": "a valid signature on a second digest",
+   "input": {
+    "digest": "0xf7bf641020228e02b604c60bd79c743aa3eff127f5b0fed6b9f235ce52afa835",
+    "signature": "0x4124b11e9800753b01c5f32b47e7cd510e51138f82064621d71a6bacd46e51656a12f065600731c4c582124c91ac773829d4049e3bc36382b14a8b707a15c76b1b",
+    "signer": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a"
+   },
+   "expected": {
+    "valid": true
+   }
+  },
+  {
+   "id": "sig-ok-case",
+   "description": "the signer address is compared without case",
+   "input": {
+    "digest": "0x4f21cc33465cf45618d37673459511d2f47dd3763d4e99b993b0e0220cec1bea",
+    "signature": "0x37aae660eae56a78e1dee2e0980f620c96d3c0eef35d8c0a5f76ae5bd83de5644aa6534d94ef15ba24e2f936a69444f0c4762ee3b90333170591b570a67a0a181c",
+    "signer": "0x19E7E376E7C213B7E7E7E46CC70A5DD086DAFF2A"
+   },
+   "expected": {
+    "valid": true
+   }
+  },
+  {
+   "id": "sig-wrong-signer",
+   "description": "another address is not the signer",
+   "input": {
+    "digest": "0x4f21cc33465cf45618d37673459511d2f47dd3763d4e99b993b0e0220cec1bea",
+    "signature": "0x37aae660eae56a78e1dee2e0980f620c96d3c0eef35d8c0a5f76ae5bd83de5644aa6534d94ef15ba24e2f936a69444f0c4762ee3b90333170591b570a67a0a181c",
+    "signer": "0x1563915e194d8cfba1943570603f7606a3115508"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "sig-other-digest",
+   "description": "a signature does not carry over to another digest",
+   "input": {
+    "digest": "0xf7bf641020228e02b604c60bd79c743aa3eff127f5b0fed6b9f235ce52afa835",
+    "signature": "0x37aae660eae56a78e1dee2e0980f620c96d3c0eef35d8c0a5f76ae5bd83de5644aa6534d94ef15ba24e2f936a69444f0c4762ee3b90333170591b570a67a0a181c",
+    "signer": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "sig-short",
+   "description": "a signature of the wrong length is invalid",
+   "input": {
+    "digest": "0x4f21cc33465cf45618d37673459511d2f47dd3763d4e99b993b0e0220cec1bea",
+    "signature": "0x37aae660eae56a78e1dee2e0980f620c96d3c0eef35d8c0a5f76ae5bd83de5644aa6534d94ef15ba24e2f936a69444f0c4762ee3b90333170591b570a67a0a18",
+    "signer": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "sig-garbage",
+   "description": "a malformed signature is invalid",
+   "input": {
+    "digest": "0x4f21cc33465cf45618d37673459511d2f47dd3763d4e99b993b0e0220cec1bea",
+    "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "signer": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "sig-empty",
+   "description": "an empty signature is invalid",
+   "input": {
+    "digest": "0x4f21cc33465cf45618d37673459511d2f47dd3763d4e99b993b0e0220cec1bea",
+    "signature": "0x",
+    "signer": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a"
+   },
+   "expected": {
+    "valid": false
+   }
+  }
+ ]
+}

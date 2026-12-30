@@ -1,0 +1,109 @@
+{
+ "spec": "0.1",
+ "group": "x402_nonce",
+ "fn": "x402NonceValid",
+ "compare": "exact",
+ "description": "spec 6: a nonce is 8 to 64 characters of A-Z a-z 0-9 _ -.",
+ "vectors": [
+  {
+   "id": "n1",
+   "description": "nonce of 8 characters",
+   "input": {
+    "nonce": "abcdefgh"
+   },
+   "expected": {
+    "valid": true
+   }
+  },
+  {
+   "id": "n2",
+   "description": "nonce of 7 characters",
+   "input": {
+    "nonce": "abcdefg"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "n3",
+   "description": "nonce of 64 characters",
+   "input": {
+    "nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "expected": {
+    "valid": true
+   }
+  },
+  {
+   "id": "n4",
+   "description": "nonce of 65 characters",
+   "input": {
+    "nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "n5",
+   "description": "nonce of 11 characters",
+   "input": {
+    "nonce": "ab-cd_EF-12"
+   },
+   "expected": {
+    "valid": true
+   }
+  },
+  {
+   "id": "n6",
+   "description": "nonce of 10 characters",
+   "input": {
+    "nonce": "ab cd efgh"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "n7",
+   "description": "nonce of 9 characters",
+   "input": {
+    "nonce": "abcdefgh!"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "n8",
+   "description": "nonce of 8 characters",
+   "input": {
+    "nonce": "übcdefgh"
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "n9",
+   "description": "nonce of 0 characters",
+   "input": {
+    "nonce": ""
+   },
+   "expected": {
+    "valid": false
+   }
+  },
+  {
+   "id": "n10",
+   "description": "nonce of 16 characters",
+   "input": {
+    "nonce": "nonce-ABCDEFGH1\n"
+   },
+   "expected": {
+    "valid": false
+   }
+  }
+ ]
+}

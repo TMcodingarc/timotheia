@@ -39,7 +39,7 @@ The hosted sandbox serves the same routes at `https://api.timotheia.com/api/v1/s
 - Agreements: `time_after`, `attest`, `unless` (optimistic window), `veto` (confirmed + veto window), `quorum` (panel, two of three), `deal_settled`; create, fund, attest, object, vote, release, refund, with the contract rules of `BullAgreement.sol`.
 - Templates (blocks): the real catalog and fields; `milestones`, `recurring_payment` and `split_payment` open several agreements.
 - Streams: create, vested, withdraw, cancel, pause, resume (`BullStream.sol` rules).
-- Delivery vs payment: both sides deposit, the swap settles at once, fee tiers as in the Timotheia fee schedule.
+- Delivery vs payment: both sides deposit, the swap settles at once, fee tiers and BULL holder discount as in `lib/fees.ts`.
 - RFQ basics: post a request, quote it, accept (opens the deal) or reject.
 - Fees: none. Timotheia charges no protocol fee (0%) on any chain or route, the sandbox included; network gas is not simulated. The published tier schedule (up to 2.5% on instant swaps, 0.5% on agreements) is only the upper bound the SDKs accept. A parity test fails when the constants drift from the real code.
 - Seeded agents act on their own: `accept` confirms, votes, releases when it is the payee, deposits into deals and quotes requests; `dispute` objects and vetoes and never confirms; `timeout` does nothing.

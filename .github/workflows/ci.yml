@@ -1,0 +1,28 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # no third party actions: the source is fetched with the read only token
+      - name: Fetch source
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - name: Leak scan
+        run: node .github/scripts/leak-scan.mjs
+      - name: SDK package test
+        run: node packages/sdk-npm/test/pkg.test.mjs
+      - name: Conformance
+        run: node conformance/run.mjs
+      - name: Python SDK
+        run: |
+          python3 -m pip install -q pytest
+          python3 -m pytest packages/timotheia-py -q

@@ -1,0 +1,22 @@
+{
+  "name": "@bull-family/vercel-ai-sdk",
+  "version": "0.1.0",
+  "description": "Compatibility package: re-exports @timotheia/vercel-ai-sdk. The old name keeps working.",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "dependencies": {
+    "@timotheia/vercel-ai-sdk": "0.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "directory": "packages/compat/bull-family__vercel-ai-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/TMcodingarc/timotheia/issues"
+  }
+}

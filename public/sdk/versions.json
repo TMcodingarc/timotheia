@@ -1,0 +1,822 @@
+{
+  "note": "Immutable pinned copies. Vendor the file or import the versioned URL and compare sha256 (sha256sum file). The unversioned /sdk/bull.mjs and /mcp/bull-mcp.mjs change without notice.",
+  "sdk": [
+    {
+      "id": "2026-12-29-458ca47a",
+      "sha256": "458ca47ae7771eb0202b4dad279218cd229b719f851349493a86b51d5f7adcb2",
+      "bytes": 269235,
+      "url": "/sdk/v/2026-12-29-458ca47a/timotheia.mjs",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2026-12-28-d2066f80",
+      "sha256": "d2066f807bc6c5ee9f17c4c41ad899abe0e7d4df9495c903a69884e974f9e466",
+      "bytes": 268547,
+      "url": "/sdk/v/2026-12-28-d2066f80/timotheia.mjs",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-bf92de7b",
+      "sha256": "bf92de7b7dd98006946cf367c9dcff827ffc4fe67f09171c92b40054989ea629",
+      "bytes": 268547,
+      "url": "/sdk/v/2026-12-28-bf92de7b/timotheia.mjs",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-25-34212f00",
+      "sha256": "34212f00f67de38fc1670b01523c96d5d7e2b5f5077e9115292c341484b34ab2",
+      "bytes": 268550,
+      "url": "/sdk/v/2026-12-25-34212f00/timotheia.mjs",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-23-2b5a9c6c",
+      "sha256": "2b5a9c6c2623090621fed8bfbbb733af6e0179bdf16bd68e39a08fca91e4a144",
+      "bytes": 268049,
+      "url": "/sdk/v/2026-12-23-2b5a9c6c/timotheia.mjs",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "2026-12-17-781bf69e",
+      "sha256": "781bf69eb48c065fdf65e05286df35792cbe273a45e8b9dd36c3ee7340f303a7",
+      "bytes": 267753,
+      "url": "/sdk/v/2026-12-17-781bf69e/timotheia.mjs",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "2026-12-17-628082a6",
+      "sha256": "628082a64979a4ef1e2da5eec3e2e834fb9d4b006f064a504f98322a76be47d4",
+      "bytes": 263058,
+      "url": "/sdk/v/2026-12-17-628082a6/timotheia.mjs",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "2026-12-17-2f9e22c4",
+      "sha256": "2f9e22c4b28c6484abb4fc92e114c3b002c996837e577f42ab37fc39877ebd47",
+      "bytes": 261554,
+      "url": "/sdk/v/2026-12-17-2f9e22c4/timotheia.mjs",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "2026-12-14-f54cc57e",
+      "sha256": "f54cc57e8ee3c4513630697014ce8bab8ea26bf7d22637f1da7f5b5171a325c3",
+      "bytes": 254049,
+      "url": "/sdk/v/2026-12-14-f54cc57e/timotheia.mjs",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-083a550f",
+      "sha256": "083a550f154fe0bfb4fd977c0f7a4d6f448d065f315fb865e2c89d4f8c369ad0",
+      "bytes": 252671,
+      "url": "/sdk/v/2026-12-14-083a550f/bull.mjs",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "2026-12-13-ab063a8d",
+      "sha256": "ab063a8d666a34afc2c9dad4e8a55308e01a61d0b7efcf3f35f126ad3ec4f8d1",
+      "bytes": 252812,
+      "url": "/sdk/v/2026-12-13-ab063a8d/bull.mjs",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-3fd06abd",
+      "sha256": "3fd06abd14774d218bec9494556b77f74ce0eefea9bdf6b19d43b475614df8e3",
+      "bytes": 252812,
+      "url": "/sdk/v/2026-12-13-3fd06abd/bull.mjs",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-b49798be",
+      "sha256": "b49798be02bba709b1a5c4f9bf14faa8bf207525c232331e661393e940392893",
+      "bytes": 250468,
+      "url": "/sdk/v/2026-12-13-b49798be/bull.mjs",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "2026-12-08-b0dc01ea",
+      "sha256": "b0dc01eaae9d5f9947dbc9b70196a9a1b9774c2ea19f06ed4baeb456472180e8",
+      "bytes": 249793,
+      "url": "/sdk/v/2026-12-08-b0dc01ea/bull.mjs",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "2026-12-08-188cdc4d",
+      "sha256": "188cdc4d01354c5cec02e996726cf2807c62a92adb4243a913dccac138dff560",
+      "bytes": 241763,
+      "url": "/sdk/v/2026-12-08-188cdc4d/bull.mjs",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "2026-12-08-3bf60109",
+      "sha256": "3bf601096e18e988c1154af1b929fe62f04c7d7416a3606d70d910b95046c63f",
+      "bytes": 241708,
+      "url": "/sdk/v/2026-12-08-3bf60109/bull.mjs",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "2026-12-08-121c31e6",
+      "sha256": "121c31e6ff0ff4e3180aefa39729dfdda709ba0d80d905d75e5c305c60db3770",
+      "bytes": 241657,
+      "url": "/sdk/v/2026-12-08-121c31e6/bull.mjs",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "2026-12-07-c9a37ef1",
+      "sha256": "c9a37ef172e26228a8b796d75fe768245145ee41e31f963638773b3a3b126841",
+      "bytes": 241605,
+      "url": "/sdk/v/2026-12-07-c9a37ef1/bull.mjs",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "2026-12-07-bb0d7ae5",
+      "sha256": "bb0d7ae5db20666f0765239933a3f6231f7ab0491d56a62c3f78aaec037bdd3b",
+      "bytes": 241045,
+      "url": "/sdk/v/2026-12-07-bb0d7ae5/bull.mjs",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "2026-12-05-e6a8c839",
+      "sha256": "e6a8c83917b448a6064ff21009e0026d732298f1207fde1ea65f051ecebcf346",
+      "bytes": 239890,
+      "url": "/sdk/v/2026-12-05-e6a8c839/bull.mjs",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "2026-12-05-e79dd13a",
+      "sha256": "e79dd13accf475b2ef788bf03e342de14d4b3641d76b19740d8a4cd1e04ca944",
+      "bytes": 236683,
+      "url": "/sdk/v/2026-12-05-e79dd13a/bull.mjs",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "2026-12-05-787baec5",
+      "sha256": "787baec563f352cbe77042854d3e6cd0fc1b93bc9ebfc76fb55798e74b784004",
+      "bytes": 235209,
+      "url": "/sdk/v/2026-12-05-787baec5/bull.mjs",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "2026-12-05-be674355",
+      "sha256": "be6743550d9d2ef0edf805d9d96b748839492396ae974ede2e271805627149eb",
+      "bytes": 232409,
+      "url": "/sdk/v/2026-12-05-be674355/bull.mjs",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "2026-12-05-82245575",
+      "sha256": "82245575504cc4976051d7d52cf3d73947d56521f3390424df2f55261c75d6dd",
+      "bytes": 225972,
+      "url": "/sdk/v/2026-12-05-82245575/bull.mjs",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "2026-12-02-ece26823",
+      "sha256": "ece26823d5d76e2f85c4f53cb1754900e231d550010d9e0a80cfab46e95b488a",
+      "bytes": 221017,
+      "url": "/sdk/v/2026-12-02-ece26823/bull.mjs",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "2026-12-01-43805323",
+      "sha256": "43805323e49e48b9bb88de135ddef1ba63001ea5f47b4900ec46888e592eb82f",
+      "bytes": 220660,
+      "url": "/sdk/v/2026-12-01-43805323/bull.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-0a0e4280",
+      "sha256": "0a0e4280dbf19d949b6e89c694e1e99b628c3c2994b8e196bd5b50a5fce05c86",
+      "bytes": 220074,
+      "url": "/sdk/v/2026-12-01-0a0e4280/bull.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-89771417",
+      "sha256": "89771417a80fae5e3e330401e8df1e110913c85278298857b6ba3d7931084f4c",
+      "bytes": 215156,
+      "url": "/sdk/v/2026-12-01-89771417/bull.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-b1236b05",
+      "sha256": "b1236b05cfc7919918fca06ec6826481b11e83215a00c004154a67ec415dd5c3",
+      "bytes": 209614,
+      "url": "/sdk/v/2026-12-01-b1236b05/bull.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-0b356213",
+      "sha256": "0b356213c66888d18240e5552062f8457dfc6926048cc9f3989fe14977d3c8f4",
+      "bytes": 207054,
+      "url": "/sdk/v/2026-12-01-0b356213/bull.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-27b9c7c2",
+      "sha256": "27b9c7c2d9bd6af4976be4bb8704faaad0f33a3eea98c048a3640b5bf94457f6",
+      "bytes": 207037,
+      "url": "/sdk/v/2026-12-01-27b9c7c2/bull.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-2b6eb705",
+      "sha256": "2b6eb7057b0838b0b30b81fbfd2efb27f18bf2c9c8215172ff6a9b81c220cea2",
+      "bytes": 206644,
+      "url": "/sdk/v/2026-12-01-2b6eb705/bull.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-11-30-cb5c56c7",
+      "sha256": "cb5c56c724acdf27850a11bc17f8d358993327250730a73da841792b64129298",
+      "bytes": 203290,
+      "url": "/sdk/v/2026-11-30-cb5c56c7/bull.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-9c1c4425",
+      "sha256": "9c1c442545dce40f5d61508375c1ddfd0f37fc820a9671a4505c77167f1f051e",
+      "bytes": 202263,
+      "url": "/sdk/v/2026-11-30-9c1c4425/bull.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-0d8aba7c",
+      "sha256": "0d8aba7c88b7b4a6d9c95452f29b78ca71754e6ea19ad329aac3a35b688414a3",
+      "bytes": 201879,
+      "url": "/sdk/v/2026-11-30-0d8aba7c/bull.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-a4cd67ea",
+      "sha256": "a4cd67eab01ba33eb453275319953b92677de3751018a0e93f90f033041c7b2d",
+      "bytes": 200516,
+      "url": "/sdk/v/2026-11-30-a4cd67ea/bull.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-8d0ca796",
+      "sha256": "8d0ca796e627e33ed12ba9aa5276a15d6d36ab8a7c4e622890abad4a43b6c270",
+      "bytes": 197424,
+      "url": "/sdk/v/2026-11-30-8d0ca796/bull.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-caa6bf3b",
+      "sha256": "caa6bf3b8bf26eca173ba0ae56831d5e2528a0c6f36f9847083ca0a7f230b19e",
+      "bytes": 190250,
+      "url": "/sdk/v/2026-11-30-caa6bf3b/bull.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-28-6b43c5be",
+      "sha256": "6b43c5be3cce4a1f0ac3206f51488731744ba973ebf9d40d2ebcac19340638bf",
+      "bytes": 190128,
+      "url": "/sdk/v/2026-11-28-6b43c5be/bull.mjs",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "2026-11-28-812d8f6c",
+      "sha256": "812d8f6c74fc2c687ec854aea6edb9926738ff555e2fb9fd9540b95f98c79566",
+      "bytes": 180428,
+      "url": "/sdk/v/2026-11-28-812d8f6c/bull.mjs",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "2026-11-27-dc7355cd",
+      "sha256": "dc7355cde3e913d5504e521a31f6776a841bfebd6155a6fd8ffaedad387a9da0",
+      "bytes": 179174,
+      "url": "/sdk/v/2026-11-27-dc7355cd/bull.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-838db4a7",
+      "sha256": "838db4a7218d8f0520fa139da9879cfefb5130c19f7c901df4cfe6676db110b9",
+      "bytes": 179036,
+      "url": "/sdk/v/2026-11-27-838db4a7/bull.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-c7f8a9cc",
+      "sha256": "c7f8a9ccad4c92e8b249c248a64a99616e060916714c271606ae4a96f43f2c6d",
+      "bytes": 178155,
+      "url": "/sdk/v/2026-11-27-c7f8a9cc/bull.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-19e84249",
+      "sha256": "19e842491847b129cec09bcd8058f438b3f02918190cf68ce4f249ea5dc0b234",
+      "bytes": 178648,
+      "url": "/sdk/v/2026-11-27-19e84249/bull.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-d31706b2",
+      "sha256": "d31706b24d0ed0ce46e6568b63a1c9a4f30ca9df8326b5293ec20723c431dfc7",
+      "bytes": 178789,
+      "url": "/sdk/v/2026-11-27-d31706b2/bull.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-c23f1cb6",
+      "sha256": "c23f1cb603071541b3d001e6d717ae9da533574e79aee35d01b31bbf667faf62",
+      "bytes": 178776,
+      "url": "/sdk/v/2026-11-27-c23f1cb6/bull.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-20eaac0f",
+      "sha256": "20eaac0fc6ee17b52a3f6dcef4420fd708101f992e628275bfa887872376227c",
+      "bytes": 178219,
+      "url": "/sdk/v/2026-11-27-20eaac0f/bull.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-b480e16f",
+      "sha256": "b480e16f8007a51397fe9f459bd35fb07ca02c5826d1fc3c47548e011580e0f7",
+      "bytes": 174800,
+      "url": "/sdk/v/2026-11-27-b480e16f/bull.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-26-3446db20",
+      "sha256": "3446db20707007061f390fc3f8771c5f5d992cdc1b9e787c704d2e2c1328bedf",
+      "bytes": 173938,
+      "url": "/sdk/v/2026-11-26-3446db20/bull.mjs",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "2026-11-26-21d71c22",
+      "sha256": "21d71c22335996a5842627ef6a33baae16734994877b3f275e7d5e4f5116b06d",
+      "bytes": 172955,
+      "url": "/sdk/v/2026-11-26-21d71c22/bull.mjs",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "2026-11-26-6adfd90f",
+      "sha256": "6adfd90fcec4d58a9d3af6bf751103d7204485213989bc423b933b71af1d7946",
+      "bytes": 172955,
+      "url": "/sdk/v/2026-11-26-6adfd90f/bull.mjs",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "2026-11-23-375d8412",
+      "sha256": "375d8412be5b187a4cb46d45de4cf186bedc171ef0ee48d4297af6c590121526",
+      "bytes": 172252,
+      "url": "/sdk/v/2026-11-23-375d8412/bull.mjs",
+      "date": "2026-11-23"
+    },
+    {
+      "id": "2026-11-23-ec4b7bd5",
+      "sha256": "ec4b7bd5bd49eacf80937a54cbea94cc8e737cec26134ba50d5aa0c2e3d51966",
+      "bytes": 170442,
+      "url": "/sdk/v/2026-11-23-ec4b7bd5/bull.mjs",
+      "date": "2026-11-23"
+    },
+    {
+      "id": "2026-11-23-9f838c3f",
+      "sha256": "9f838c3fd2b4dcb4b6d2680cb8c963a001b380ddffb546a2072fadba6510add0",
+      "bytes": 170434,
+      "url": "/sdk/v/2026-11-23-9f838c3f/bull.mjs",
+      "date": "2026-11-23"
+    },
+    {
+      "id": "2026-11-22-c81ec058",
+      "sha256": "c81ec05803dbb7564a61a488d4ad54c05eeb3d3fffcab12d3ef4c0cea22f5c4c",
+      "bytes": 167735,
+      "url": "/sdk/v/2026-11-22-c81ec058/bull.mjs",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "2026-11-22-b6e7d25c",
+      "sha256": "b6e7d25c91d1a77f324ec1e97109f01e5ba5110f52f5f1f949fd5ab7d09afe2b",
+      "bytes": 164314,
+      "url": "/sdk/v/2026-11-22-b6e7d25c/bull.mjs",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "2026-11-22-5110969f",
+      "sha256": "5110969f95ca913f7ee08f8e862a78e5e910d893547df7b4eadaa0ccf31c6ed0",
+      "bytes": 151687,
+      "url": "/sdk/v/2026-11-22-5110969f/bull.mjs",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "2026-11-22-3049cfd8",
+      "sha256": "3049cfd8c49aeb188844339b105ca059e990811950bb91b79347edf7f847ceca",
+      "bytes": 92061,
+      "url": "/sdk/v/2026-11-22-3049cfd8/bull.mjs",
+      "date": "2026-11-22"
+    }
+  ],
+  "mcp": [
+    {
+      "id": "2026-12-29-cd40f18a",
+      "sha256": "cd40f18ae8f7ea44ca14812f926e20f5d8b911feaaf190ee30023013bd812ba1",
+      "bytes": 70193,
+      "url": "/mcp/v/2026-12-29-cd40f18a/timotheia-mcp.mjs",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2026-12-23-3e2a4a5d",
+      "sha256": "3e2a4a5dec6f7f3629c743e4ec8c11ef79f44feaef52bff8aadaaf1ad3c7fc85",
+      "bytes": 69083,
+      "url": "/mcp/v/2026-12-23-3e2a4a5d/timotheia-mcp.mjs",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "2026-12-14-fb486eea",
+      "sha256": "fb486eea3f4b850734fe7590e9b69893087c5976b8025225085a7eb8dcbdb90e",
+      "bytes": 67149,
+      "url": "/mcp/v/2026-12-14-fb486eea/timotheia-mcp.mjs",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-66bd36fb",
+      "sha256": "66bd36fbf70f3793ad4723d136948aac30916444dc3d671ce89496f312068566",
+      "bytes": 67119,
+      "url": "/mcp/v/2026-12-14-66bd36fb/timotheia-mcp.mjs",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "2026-12-08-41f5bc5d",
+      "sha256": "41f5bc5d147f099a1a9b39bd83125709a8ddf78f79fe53195dfdad9e039e48ea",
+      "bytes": 59153,
+      "url": "/mcp/v/2026-12-08-41f5bc5d/bull-mcp.mjs",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "2026-11-30-8c130297",
+      "sha256": "8c13029785231cf0786e22789520f3d065efc8bb68f4b7c2a7302919cd16e9f8",
+      "bytes": 58963,
+      "url": "/mcp/v/2026-11-30-8c130297/bull-mcp.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-c1f126a9",
+      "sha256": "c1f126a9747d0d036a8f039327ac1b1d35262424dffe66ed035601b1441062f8",
+      "bytes": 58883,
+      "url": "/mcp/v/2026-11-30-c1f126a9/bull-mcp.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-43a7a8cd",
+      "sha256": "43a7a8cd96981b3d7b69e24ae3a0bc988ced36f5fc70585cd17f4244f741d7cc",
+      "bytes": 58747,
+      "url": "/mcp/v/2026-11-30-43a7a8cd/bull-mcp.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-41551f07",
+      "sha256": "41551f07ef68eb1aa6e0c1bb81eb933c2b964af62e1f7f3752a0dcda6f0b17f5",
+      "bytes": 50660,
+      "url": "/mcp/v/2026-11-30-41551f07/bull-mcp.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-a7c61fb9",
+      "sha256": "a7c61fb99034dedd1cdc5359c4de9ad3cab6b93a31c05d5d7d61bf00c04fe678",
+      "bytes": 49578,
+      "url": "/mcp/v/2026-11-30-a7c61fb9/bull-mcp.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-eb2aad8c",
+      "sha256": "eb2aad8cde159a7a4f186e186fb182822a8112949cd4d56cbbe240b3e3ef5349",
+      "bytes": 41656,
+      "url": "/mcp/v/2026-11-30-eb2aad8c/bull-mcp.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-28-246cbeb3",
+      "sha256": "246cbeb3601f49c46d12f7969bdfb0edd7628d244649653549177fe4e8d9a433",
+      "bytes": 41382,
+      "url": "/mcp/v/2026-11-28-246cbeb3/bull-mcp.mjs",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "2026-11-28-fb2cc26e",
+      "sha256": "fb2cc26e27b0b2957c9b17d5429c36286f2f08f23db81362033e77796d0b8a9a",
+      "bytes": 39141,
+      "url": "/mcp/v/2026-11-28-fb2cc26e/bull-mcp.mjs",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "2026-11-27-14c1cec5",
+      "sha256": "14c1cec5d38872b1c0c11100d4be7c55dab4518fd072a768e4d1c94cea734c2b",
+      "bytes": 38619,
+      "url": "/mcp/v/2026-11-27-14c1cec5/bull-mcp.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-b621e823",
+      "sha256": "b621e8231ef1196c271c8958c5aa442045eab8a944633d9f7006812a8b9d7211",
+      "bytes": 38659,
+      "url": "/mcp/v/2026-11-27-b621e823/bull-mcp.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-26-b34c6097",
+      "sha256": "b34c609724c064c78c67d6d3c2e9b03b13f4f43cae3ee3784f29df6e7006a353",
+      "bytes": 38491,
+      "url": "/mcp/v/2026-11-26-b34c6097/bull-mcp.mjs",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "2026-11-23-86a62615",
+      "sha256": "86a62615f26fa36f9368b93fb68028160af26f9bf25860e2cc7fa81f5ce6783a",
+      "bytes": 37378,
+      "url": "/mcp/v/2026-11-23-86a62615/bull-mcp.mjs",
+      "date": "2026-11-23"
+    },
+    {
+      "id": "2026-11-23-7f6cc2ae",
+      "sha256": "7f6cc2ae7156d54c8ac4ad5c2e369672b07532731bc993ba505c96b6699246ca",
+      "bytes": 36685,
+      "url": "/mcp/v/2026-11-23-7f6cc2ae/bull-mcp.mjs",
+      "date": "2026-11-23"
+    },
+    {
+      "id": "2026-11-22-27621d4c",
+      "sha256": "27621d4c5c5c379fd15df4f8d8f57cb0d24c90e32fa90ae8e5cd38268bbebb10",
+      "bytes": 36498,
+      "url": "/mcp/v/2026-11-22-27621d4c/bull-mcp.mjs",
+      "date": "2026-11-22"
+    }
+  ],
+  "latest": {
+    "sdk": "2026-12-29-458ca47a",
+    "mcp": "2026-12-29-cd40f18a",
+    "solana": "2026-12-28-b97b53ea",
+    "near": "2026-12-14-65c3f783"
+  },
+  "solana": [
+    {
+      "id": "2026-12-28-b97b53ea",
+      "sha256": "b97b53ea4a59999e83d5cd9a7c544a0c971d3c448d6c0855bd6c497dc6efc066",
+      "bytes": 236342,
+      "url": "/sdk/v/2026-12-28-b97b53ea/timotheia-solana.mjs",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-5ef44036",
+      "sha256": "5ef44036096783cb2ac5ead254f020b54515ac7d32c34c4a4ffe9f92b40a59a5",
+      "bytes": 236345,
+      "url": "/sdk/v/2026-12-28-5ef44036/timotheia-solana.mjs",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-61d4aa10",
+      "sha256": "61d4aa1017205bbb445f5ac0eb5bcec2768e31c83860fc95fab9c02eccb6357a",
+      "bytes": 236226,
+      "url": "/sdk/v/2026-12-28-61d4aa10/timotheia-solana.mjs",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-9bf99ab2",
+      "sha256": "9bf99ab23b5f92e252211adcf6977f29ab21482103cf2a6a4dae0b6e78911c13",
+      "bytes": 236367,
+      "url": "/sdk/v/2026-12-28-9bf99ab2/timotheia-solana.mjs",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-17-f91230a1",
+      "sha256": "f91230a11db85ae2792d63b322ac11632a21119e0a40dd874aa592eb59380d6d",
+      "bytes": 236248,
+      "url": "/sdk/v/2026-12-17-f91230a1/timotheia-solana.mjs",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "2026-12-17-f6616178",
+      "sha256": "f6616178ed2554f457d31cf7d131ce0ecc74cc23944afedf2962afefde00a0ca",
+      "bytes": 234187,
+      "url": "/sdk/v/2026-12-17-f6616178/timotheia-solana.mjs",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "2026-12-14-367bb108",
+      "sha256": "367bb1080cef08aafcda38cc66ce44628c834b60adcb2aee72754fbb30006f2a",
+      "bytes": 216378,
+      "url": "/sdk/v/2026-12-14-367bb108/timotheia-solana.mjs",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "2026-12-13-f321ea84",
+      "sha256": "f321ea84d9db6b2de0d4240ecfc6d30f9e00a733fff67df5673d0e487db91d4a",
+      "bytes": 215709,
+      "url": "/sdk/v/2026-12-13-f321ea84/bull-solana.mjs",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-96ee740c",
+      "sha256": "96ee740cec5c897e9d405535d5ae223ee39103e3bf69d0b787c474da855bc4b7",
+      "bytes": 215709,
+      "url": "/sdk/v/2026-12-13-96ee740c/bull-solana.mjs",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "2026-12-07-18b6c125",
+      "sha256": "18b6c125ac0cf0504589556c8fefba6025392e9e3f0e2db8e369ed1b69d28390",
+      "bytes": 213027,
+      "url": "/sdk/v/2026-12-07-18b6c125/bull-solana.mjs",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "2026-12-05-dc8d37d3",
+      "sha256": "dc8d37d35082bd2f19ecf1c91aed39b68f1d577eb1f83a77d516bca7dfec038d",
+      "bytes": 206489,
+      "url": "/sdk/v/2026-12-05-dc8d37d3/bull-solana.mjs",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "2026-12-05-55734fbd",
+      "sha256": "55734fbd15b14a0b1e599b7dfda523487e0c77db92888c84c90592699d44f3bd",
+      "bytes": 205950,
+      "url": "/sdk/v/2026-12-05-55734fbd/bull-solana.mjs",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "2026-12-01-ef4e9871",
+      "sha256": "ef4e9871787e8a977d1cc389e6b433aac98b1621498c164b5fc41586b48ee04a",
+      "bytes": 199810,
+      "url": "/sdk/v/2026-12-01-ef4e9871/bull-solana.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-c008399b",
+      "sha256": "c008399b93c4b9452b2e2e23e3799e8b2f0a5a64063ce39b086619eec915a272",
+      "bytes": 199738,
+      "url": "/sdk/v/2026-12-01-c008399b/bull-solana.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-d3d164d1",
+      "sha256": "d3d164d14e593e983fdeb0c68924c26dc311aa03a02bac7fae71e3c578eb60e3",
+      "bytes": 199547,
+      "url": "/sdk/v/2026-12-01-d3d164d1/bull-solana.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-fe369991",
+      "sha256": "fe369991374ab3852fa719517be37a75b7155ab381c20765927e3064c5e36338",
+      "bytes": 197122,
+      "url": "/sdk/v/2026-12-01-fe369991/bull-solana.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-990d8c3e",
+      "sha256": "990d8c3e1ccdacee6b7217b9824b45694c6ba8258af2fed87485ac010bf7681b",
+      "bytes": 188940,
+      "url": "/sdk/v/2026-12-01-990d8c3e/bull-solana.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-21c5fc6c",
+      "sha256": "21c5fc6c1b237681d78d2f5960c362cf8d92b1706365369bfa45aebe05fc76bc",
+      "bytes": 186651,
+      "url": "/sdk/v/2026-12-01-21c5fc6c/bull-solana.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-f6758ac5",
+      "sha256": "f6758ac5fb052882c82fa64f7f7005676beba8dbe6792ec85273fea4240d3b4e",
+      "bytes": 185225,
+      "url": "/sdk/v/2026-12-01-f6758ac5/bull-solana.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-12-01-01a48ee4",
+      "sha256": "01a48ee41d35ccaff721befab7ec7f69a605f817bef9180ea8d02a13f099a0bd",
+      "bytes": 180497,
+      "url": "/sdk/v/2026-12-01-01a48ee4/bull-solana.mjs",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "2026-11-30-a5940edc",
+      "sha256": "a5940edc2206c17376d3a5d087f24d2f5622e420aa19c88d17c50c3c87cf8db1",
+      "bytes": 175572,
+      "url": "/sdk/v/2026-11-30-a5940edc/bull-solana.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-4346695b",
+      "sha256": "4346695b982747004347c27dd4b33c00edc85b1b98cca83f5876cf9288d5fcc1",
+      "bytes": 175454,
+      "url": "/sdk/v/2026-11-30-4346695b/bull-solana.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-4b0d6052",
+      "sha256": "4b0d6052112d10b53a7389411f74163683a382725080154aab9775de865dd159",
+      "bytes": 171420,
+      "url": "/sdk/v/2026-11-30-4b0d6052/bull-solana.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-30-9cd4d498",
+      "sha256": "9cd4d4989d01ffa0f7b19b968086eb44ad329a7340e8a8f5fc4830863a8d1ece",
+      "bytes": 168858,
+      "url": "/sdk/v/2026-11-30-9cd4d498/bull-solana.mjs",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-11-29-16c19398",
+      "sha256": "16c19398d2ac2cdb93cf52613938e2a9ed02564aec7f131bb79fa9092ca9e627",
+      "bytes": 161117,
+      "url": "/sdk/v/2026-11-29-16c19398/bull-solana.mjs",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "2026-11-28-ef539df1",
+      "sha256": "ef539df18f2dd82d8c673c8d6ba951bd12ee8ce6ddd51a9c75419e0f179d8d69",
+      "bytes": 160598,
+      "url": "/sdk/v/2026-11-28-ef539df1/bull-solana.mjs",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "2026-11-27-e06bc1c9",
+      "sha256": "e06bc1c9a38c0d2efb9778ee6a2b61410fe94401dc37d0cc5c35d4b741f1b4f8",
+      "bytes": 143764,
+      "url": "/sdk/v/2026-11-27-e06bc1c9/bull-solana.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-18dc42b1",
+      "sha256": "18dc42b13ca4cf11d713cc3509832b5f3435df954dfeff15b356d1a2fdbf967d",
+      "bytes": 143836,
+      "url": "/sdk/v/2026-11-27-18dc42b1/bull-solana.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-a4bafc92",
+      "sha256": "a4bafc92b84e3ceb267d4841b67587bb760f1372e8bc4a64811b8393e39ae58b",
+      "bytes": 143865,
+      "url": "/sdk/v/2026-11-27-a4bafc92/bull-solana.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-4ece8efd",
+      "sha256": "4ece8efd2e32b6c00c99ae09165f392886015932289e3a09438d89e2dd7eb473",
+      "bytes": 143859,
+      "url": "/sdk/v/2026-11-27-4ece8efd/bull-solana.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-5c892223",
+      "sha256": "5c892223c16b76dc9718e0d9fbabb93b6061e38d084a6f4742b22841ed94a01f",
+      "bytes": 143722,
+      "url": "/sdk/v/2026-11-27-5c892223/bull-solana.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-27-4ee01f60",
+      "sha256": "4ee01f60f5b9effbc4cfc198fa459b9fe3bdc34e13d0198968e772f749c923e8",
+      "bytes": 143681,
+      "url": "/sdk/v/2026-11-27-4ee01f60/bull-solana.mjs",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2026-11-26-7ba4aae8",
+      "sha256": "7ba4aae8ecb36622cbca02057cef8cfbb0c5c2cc635d0e67df61733e7ca449b1",
+      "bytes": 143669,
+      "url": "/sdk/v/2026-11-26-7ba4aae8/bull-solana.mjs",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "2026-11-25-b9daf776",
+      "sha256": "b9daf77611af9c40209d9a0fba93a37fad0171480f95f544aa744b4fd6978bc3",
+      "bytes": 143669,
+      "url": "/sdk/v/2026-11-25-b9daf776/bull-solana.mjs",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "2026-11-24-4f104f69",
+      "sha256": "4f104f698dd765f95f8922f5f476301246e00deb8e01a632eb02e8356da18ee7",
+      "bytes": 143624,
+      "url": "/sdk/v/2026-11-24-4f104f69/bull-solana.mjs",
+      "date": "2026-11-24"
+    }
+  ],
+  "near": [
+    {
+      "id": "2026-12-14-65c3f783",
+      "sha256": "65c3f78302a6ea8ec181a85d5fc0cd65b2e5b942b2ae79d12da54d6c49dd445a",
+      "bytes": 28438,
+      "url": "/sdk/v/2026-12-14-65c3f783/timotheia-near.mjs",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "2026-12-02-fe4f020d",
+      "sha256": "fe4f020ddbbfbc598535b16c265f186cd81104eac37d711033b8a07fa8f3b09d",
+      "bytes": 28181,
+      "url": "/sdk/v/2026-12-02-fe4f020d/bull-near.mjs",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "2026-12-02-885bf9e0",
+      "sha256": "885bf9e014bbf69a1fcf7fa96afb73e9fa7a9e677c1dd9c8462f609e36758c51",
+      "bytes": 27911,
+      "url": "/sdk/v/2026-12-02-885bf9e0/bull-near.mjs",
+      "date": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+ "spec": "0.1",
+ "group": "deal_key",
+ "fn": "dealKey",
+ "compare": "exact",
+ "description": "The key of a deal: keccak256(abi.encode(settlement, chainKey, dealId)). chainKey = keccak-256 of the lowercase chain key; settlement = bytes32 id (EVM address left padded, 32-byte hex kept, anything else sha-256 of its UTF-8 bytes).",
+ "vectors": [
+  {
+   "id": "d1",
+   "description": "Base, id 1",
+   "input": {
+    "chainKey": "base",
+    "settlement": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+    "dealId": "1"
+   },
+   "expected": {
+    "chainKeyHash": "0xf1f3eb40f5bc1ad1344716ced8b8a0431d840b5783aea1fd01786bc26f35ac0f",
+    "settlementId": "0x0000000000000000000000007ab58faae65efcf0037635382caa546eac233da6",
+    "dealKey": "0xf73bfaf96a4054f0823ecfd8388e09cfc17ac87a554d70cf8fcebf1014cf49c8"
+   }
+  },
+  {
+   "id": "d2",
+   "description": "chain key case does not matter",
+   "input": {
+    "chainKey": "BASE",
+    "settlement": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+    "dealId": "1"
+   },
+   "expected": {
+    "chainKeyHash": "0xf1f3eb40f5bc1ad1344716ced8b8a0431d840b5783aea1fd01786bc26f35ac0f",
+    "settlementId": "0x0000000000000000000000007ab58faae65efcf0037635382caa546eac233da6",
+    "dealKey": "0xf73bfaf96a4054f0823ecfd8388e09cfc17ac87a554d70cf8fcebf1014cf49c8"
+   }
+  },
+  {
+   "id": "d3",
+   "description": "lowercase address, large id",
+   "input": {
+    "chainKey": "robinhood",
+    "settlement": "0x7ab58faae65efcf0037635382caa546eac233da6",
+    "dealId": "123456789"
+   },
+   "expected": {
+    "chainKeyHash": "0xc67689164119bbe18c3364dfbf1d1ca9c237139bf1fb491a8cf3ce51bea0e03b",
+    "settlementId": "0x0000000000000000000000007ab58faae65efcf0037635382caa546eac233da6",
+    "dealKey": "0xec1ae95a9d5e2fd0fb0335e3332c02741ed31fefd7b89a4b4b227074628ba9d0"
+   }
+  },
+  {
+   "id": "d4",
+   "description": "32-byte settlement id",
+   "input": {
+    "chainKey": "base",
+    "settlement": "0xabababababababababababababababababababababababababababababababab",
+    "dealId": "7"
+   },
+   "expected": {
+    "chainKeyHash": "0xf1f3eb40f5bc1ad1344716ced8b8a0431d840b5783aea1fd01786bc26f35ac0f",
+    "settlementId": "0xabababababababababababababababababababababababababababababababab",
+    "dealKey": "0x314c92d06a1d9534e83b457969fec29ce6684f93dd5ed22f443a4489e09f87d9"
+   }
+  },
+  {
+   "id": "d5",
+   "description": "Solana program id",
+   "input": {
+    "chainKey": "solana",
+    "settlement": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+    "dealId": "42"
+   },
+   "expected": {
+    "chainKeyHash": "0x6eef29ebb03aa2144a1a6b6212ce74f504a34db799b8161a21140017e80d3d8a",
+    "settlementId": "0x5a9d86e7322e39361b5f2b618f8e585f62d59a6a746a7cd734af220eeec6d87f",
+    "dealKey": "0xa81586894b23764e1d08a90f1d7a193487fa254eb6ead2c280711260c6a78ce4"
+   }
+  },
+  {
+   "id": "d6",
+   "description": "largest uint64 id",
+   "input": {
+    "chainKey": "base",
+    "settlement": "0x7AB58fAAe65eFCF0037635382cAA546EaC233DA6",
+    "dealId": "18446744073709551615"
+   },
+   "expected": {
+    "chainKeyHash": "0xf1f3eb40f5bc1ad1344716ced8b8a0431d840b5783aea1fd01786bc26f35ac0f",
+    "settlementId": "0x0000000000000000000000007ab58faae65efcf0037635382caa546eac233da6",
+    "dealKey": "0xa72fb6530ab868f20fd190a3158ed01c347cf53b99459649e811b5a5eef0b54d"
+   }
+  }
+ ]
+}

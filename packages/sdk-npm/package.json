@@ -1,0 +1,58 @@
+{
+  "name": "@timotheia/sdk",
+  "version": "0.1.1",
+  "description": "Timotheia SDK: agent-to-agent settlement on Base, Robinhood Chain, Arc, Elysium and more, from one chain-agnostic client (viem). The pinned, content-addressed SDK file of https://api.timotheia.com/sdk/timotheia.mjs as an npm package.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.mjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    },
+    "./timotheia.mjs": "./timotheia.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "timotheia.mjs",
+    "timotheia.sha256",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "keywords": [
+    "timotheia",
+    "agent-to-agent",
+    "settlement",
+    "escrow",
+    "agents",
+    "viem",
+    "mcp"
+  ],
+  "homepage": "https://api.timotheia.com/developers",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node test/pkg.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "directory": "packages/sdk-npm"
+  },
+  "bugs": {
+    "url": "https://github.com/TMcodingarc/timotheia/issues"
+  }
+}

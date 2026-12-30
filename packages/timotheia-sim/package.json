@@ -45,5 +45,13 @@
   "homepage": "https://api.timotheia.com/developers",
   "scripts": {
     "test": "node test/run.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "directory": "packages/timotheia-sim"
+  },
+  "bugs": {
+    "url": "https://github.com/TMcodingarc/timotheia/issues"
   }
 }

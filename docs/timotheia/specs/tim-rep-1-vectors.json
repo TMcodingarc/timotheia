@@ -1,0 +1,254 @@
+{
+  "rulebook": "tim-rep-1",
+  "rulebookId": "0x6099570043a161f1831d5f30349949b651aa0caace2650d26610ed5dbf8ff996",
+  "params": {
+    "pairCap": 3,
+    "minLockSeconds": 3600,
+    "outsideCpCapCt": "25920000000000000",
+    "minUsdMicro": "1000000",
+    "usdCapMicro": "10000000000",
+    "maxLockSeconds": 2592000,
+    "maxGroup": 8,
+    "t0Ct": "8640000000000",
+    "kRaw": "29393876"
+  },
+  "scenarios": {
+    "honest_ten_counterparties": {
+      "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+      "dealCount": 10,
+      "facts": {
+        "rulebook": "tim-rep-1",
+        "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+        "counted": {
+          "deals": 10,
+          "counterparties": 10
+        },
+        "settledDeals": 10,
+        "excluded": {
+          "sameAgent": 0,
+          "unpricedOrTiny": 0,
+          "pairCapped": 0,
+          "closedGroup": 0,
+          "cluster": 0,
+          "refunded": 0
+        },
+        "capitalTime": "259200000000000",
+        "independentRaw": "50911680",
+        "scoreBps": 6339,
+        "perChain": {
+          "base": 10
+        }
+      },
+      "factsHash": "0xa8afdea899a01ff00326178e8ec3eb419cf5c5ac56424a1b3bd2679860f4c648",
+      "scoreRoot": "0x0ed18e45531e2c5a41875cc17ba263a7c1169a32b666750dc85ceafed5ff78e5",
+      "leafCount": 11
+    },
+    "one_counterparty_same_capital": {
+      "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+      "dealCount": 1,
+      "facts": {
+        "rulebook": "tim-rep-1",
+        "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+        "counted": {
+          "deals": 1,
+          "counterparties": 1
+        },
+        "settledDeals": 1,
+        "excluded": {
+          "sameAgent": 0,
+          "unpricedOrTiny": 0,
+          "pairCapped": 0,
+          "closedGroup": 0,
+          "cluster": 0,
+          "refunded": 0
+        },
+        "capitalTime": "259200000000000",
+        "independentRaw": "16099689",
+        "scoreBps": 3538,
+        "perChain": {
+          "base": 1
+        }
+      },
+      "factsHash": "0x7765a415eb2d0ddf02b83385825c2797223546c58416aeac146aea0c3b45b281",
+      "scoreRoot": "0xb9cce315b0ce557b450191e233891d07222b7ba537a7a3abb5e82d99dd9e7889",
+      "leafCount": 2
+    },
+    "tiny_repeated_one_counterparty": {
+      "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+      "dealCount": 200,
+      "facts": {
+        "rulebook": "tim-rep-1",
+        "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+        "counted": {
+          "deals": 3,
+          "counterparties": 1
+        },
+        "settledDeals": 200,
+        "excluded": {
+          "sameAgent": 0,
+          "unpricedOrTiny": 0,
+          "pairCapped": 197,
+          "closedGroup": 0,
+          "cluster": 0,
+          "refunded": 0
+        },
+        "capitalTime": "10800000000",
+        "independentRaw": "3674",
+        "scoreBps": 1,
+        "perChain": {
+          "base": 3
+        }
+      },
+      "factsHash": "0xa45b12b5e6051df56ad6bdb24b45084326c6c0ef8780d61ba767153db0db5feb",
+      "scoreRoot": "0x22900bdbe1a60a66c3975cbff89f246a82a56237ce9da9b2aff67e140e65d301",
+      "leafCount": 2
+    },
+    "ring_of_three": {
+      "agent": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "dealCount": 12,
+      "facts": {
+        "rulebook": "tim-rep-1",
+        "agent": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "counted": {
+          "deals": 0,
+          "counterparties": 0
+        },
+        "settledDeals": 8,
+        "excluded": {
+          "sameAgent": 0,
+          "unpricedOrTiny": 0,
+          "pairCapped": 0,
+          "closedGroup": 8,
+          "cluster": 0,
+          "refunded": 0
+        },
+        "capitalTime": "0",
+        "independentRaw": "0",
+        "scoreBps": 0,
+        "perChain": {}
+      },
+      "factsHash": "0x9b81db6b221fdf53749d696240c54ce8210df0dcd475bb52c49f897e30d091c5",
+      "scoreRoot": "0x3ef210faceb19f022ed9897c2d1d373e7ab7f4336dd2db25bfb99173123fc758",
+      "leafCount": 3
+    },
+    "self_and_same_agent": {
+      "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+      "dealCount": 3,
+      "facts": {
+        "rulebook": "tim-rep-1",
+        "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+        "counted": {
+          "deals": 0,
+          "counterparties": 0
+        },
+        "settledDeals": 0,
+        "excluded": {
+          "sameAgent": 3,
+          "unpricedOrTiny": 0,
+          "pairCapped": 0,
+          "closedGroup": 0,
+          "cluster": 0,
+          "refunded": 0
+        },
+        "capitalTime": "0",
+        "independentRaw": "0",
+        "scoreBps": 0,
+        "perChain": {}
+      },
+      "factsHash": "0x2b63acddeaf68c2b06f30b8f5302363f5e2abfeb4618781337dd60db16d10529",
+      "scoreRoot": null,
+      "leafCount": 0
+    },
+    "ring_with_flash_outside": {
+      "agent": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "dealCount": 3,
+      "facts": {
+        "rulebook": "tim-rep-1",
+        "agent": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "counted": {
+          "deals": 0,
+          "counterparties": 0
+        },
+        "settledDeals": 3,
+        "excluded": {
+          "sameAgent": 0,
+          "unpricedOrTiny": 1,
+          "pairCapped": 0,
+          "closedGroup": 2,
+          "cluster": 0,
+          "refunded": 0
+        },
+        "capitalTime": "0",
+        "independentRaw": "0",
+        "scoreBps": 0,
+        "perChain": {}
+      },
+      "factsHash": "0xda63dbc7a866cbdf51b7d1a58532cb69ed3ebb23551693b24ab955157fa187a9",
+      "scoreRoot": "0xcf509d82aae73e499a91198b086c0b6dd2d54aae39a4fc20cf139b603da51658",
+      "leafCount": 3
+    },
+    "same_deal_id_two_contracts": {
+      "agent": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "dealCount": 2,
+      "facts": {
+        "rulebook": "tim-rep-1",
+        "agent": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "counted": {
+          "deals": 2,
+          "counterparties": 2
+        },
+        "settledDeals": 2,
+        "excluded": {
+          "sameAgent": 0,
+          "unpricedOrTiny": 0,
+          "pairCapped": 0,
+          "closedGroup": 0,
+          "cluster": 0,
+          "refunded": 0
+        },
+        "capitalTime": "432000000000000",
+        "independentRaw": "29393876",
+        "scoreBps": 5000,
+        "perChain": {
+          "base": 2
+        }
+      },
+      "factsHash": "0x4e8610804a0456b751e8126f853e3506c6fd269ee1de977fa7819bc80086e209",
+      "scoreRoot": "0xec02238efd4ccebd54889108d6ebbb415d0068cb53e5d76389f631cc6a057e24",
+      "leafCount": 3
+    },
+    "unpriced_and_refunded": {
+      "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+      "dealCount": 2,
+      "facts": {
+        "rulebook": "tim-rep-1",
+        "agent": "0xd1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1",
+        "counted": {
+          "deals": 0,
+          "counterparties": 0
+        },
+        "settledDeals": 1,
+        "excluded": {
+          "sameAgent": 0,
+          "unpricedOrTiny": 1,
+          "pairCapped": 0,
+          "closedGroup": 0,
+          "cluster": 0,
+          "refunded": 1
+        },
+        "capitalTime": "0",
+        "independentRaw": "0",
+        "scoreBps": 0,
+        "perChain": {}
+      },
+      "factsHash": "0x2814cff3eeb20471359730b3d68fccea7ab6c20631d6d1a6c8f4beb8ffbbd606",
+      "scoreRoot": "0x423dc6bb962d92324369c6ad022c5fca047ba38552041ae41f01aa07644891ff",
+      "leafCount": 2
+    }
+  },
+  "merklePins": {
+    "leaf_1_2": "0xf08fd8860b9467156f3947e4270748a83c6966d43dd5cb94162189af575662d7",
+    "leaf_3_4": "0xbf911900795c617010eddba8019fbeb09566bd227a18c05b3151b18e7f28a1c4",
+    "root_1_2_3_4": "0x3008185274c6e2251353f30795e7d7fc1ab20605909d24febfbaf4f9959f0a7e"
+  }
+}

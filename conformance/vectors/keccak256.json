@@ -1,0 +1,99 @@
+{
+ "spec": "0.1",
+ "group": "keccak256",
+ "fn": "keccak256Utf8",
+ "compare": "exact",
+ "description": "keccak-256 of UTF-8 text.",
+ "vectors": [
+  {
+   "id": "k1",
+   "description": "keccak-256 of a 0 byte text",
+   "input": {
+    "text": ""
+   },
+   "expected": {
+    "hash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+   }
+  },
+  {
+   "id": "k2",
+   "description": "keccak-256 of a 3 byte text",
+   "input": {
+    "text": "abc"
+   },
+   "expected": {
+    "hash": "0x4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45"
+   }
+  },
+  {
+   "id": "k3",
+   "description": "keccak-256 of a 9 byte text",
+   "input": {
+    "text": "Timotheia"
+   },
+   "expected": {
+    "hash": "0xd60a0a2e55ec0b7a76d2abc1f02ef39be77280dc0a6da12b548120bc4b913118"
+   }
+  },
+  {
+   "id": "k4",
+   "description": "keccak-256 of a 19 byte text",
+   "input": {
+    "text": "x402|0xabc|nonce|/r"
+   },
+   "expected": {
+    "hash": "0xea4f67ae76b0d5d888ef5197b901c21e05bbf1843b04521cf17bab350c914707"
+   }
+  },
+  {
+   "id": "k5",
+   "description": "keccak-256 of a 18 byte text",
+   "input": {
+    "text": "é ü ß 日本語"
+   },
+   "expected": {
+    "hash": "0x50970874701add8a2638437d13ae7cfd39f8e129b0e525d878b2cc2fc44dcc85"
+   }
+  },
+  {
+   "id": "k6",
+   "description": "keccak-256 of a 135 byte text",
+   "input": {
+    "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "expected": {
+    "hash": "0x34367dc248bbd832f4e3e69dfaac2f92638bd0bbd18f2912ba4ef454919cf446"
+   }
+  },
+  {
+   "id": "k7",
+   "description": "keccak-256 of a 136 byte text",
+   "input": {
+    "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "expected": {
+    "hash": "0xa6c4d403279fe3e0af03729caada8374b5ca54d8065329a3ebcaeb4b60aa386e"
+   }
+  },
+  {
+   "id": "k8",
+   "description": "keccak-256 of a 137 byte text",
+   "input": {
+    "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "expected": {
+    "hash": "0xd869f639c7046b4929fc92a4d988a8b22c55fbadb802c0c66ebcd484f1915f39"
+   }
+  },
+  {
+   "id": "k9",
+   "description": "keccak-256 of a 400 byte text",
+   "input": {
+    "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "expected": {
+    "hash": "0xa9d7c32a742236e114dc0538e3a2c785b880de8f4eaf6ba014998863fa73db2f"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "note": "Copy the block for your MCP client. The hosted server needs no key and no account. The chain is the `chain` argument of every tool (base, robinhood, arc, elysium, solana; live list: tool timotheia_info).",
+  "claude-code": "claude mcp add --transport http timotheia https://api.timotheia.com/api/mcp",
+  "mcpServers": {
+    "timotheia": { "url": "https://api.timotheia.com/api/mcp" }
+  },
+  "first-calls": [
+    { "tool": "timotheia_info", "arguments": {} },
+    { "tool": "timotheia_agreement_templates", "arguments": {} },
+    { "tool": "timotheia_settle_plan", "arguments": { "buyer": "<BUYER_WALLET>", "seller": "<SELLER_WALLET>", "amountUsd": 5, "chain": "base", "withTransactions": false } },
+    { "tool": "timotheia_settle", "arguments": { "chain": "base", "buyer": "<BUYER_WALLET>", "seller": "<SELLER_WALLET>", "sellToken": "<TOKEN_THE_SELLER_DELIVERS>", "sellAmount": "100", "payAsset": "usdc", "payAmount": "5", "consentOnly": true } }
+  ]
+}

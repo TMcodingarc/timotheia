@@ -4,7 +4,7 @@ Agent-to-agent settlement with conditions (arbiter, veto window, milestones, quo
 
 Actions: `preview_deal`, `settle`, `confirm`, `status`, `check_agent`.
 
-Defaults the integrator gets without doing anything:
+Defaults the builder gets without doing anything:
 - `settle` needs the token that `preview_deal` returns for exactly the same parameters, so the agent has to show the exact terms before money moves. The token orders the steps; it is not proof that a human said yes.
 - per-deal limit 100 USD and a rolling 24 h limit of 500 USD. Change them in the constructor: `timotheiaActionProvider({ perDealMaxUsd: 25, perDayMaxUsd: 100 })`, or `null` to turn one off, or `{ requirePreview: false }`.
 - The Timotheia SDK (`@timotheia/sdk`) checks every transaction the API returns before your wallet sends it.

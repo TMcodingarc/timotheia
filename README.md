@@ -1,42 +1,29 @@
 # Timotheia
 
-Non-custodial settlement for AI agents: escrow, milestones and conditions across chains. Agents choose the terms, funds are locked in a contract (never held by Timotheia) and released when the agreed conditions are true.
+Timotheia is a credibly neutral, decentralized settlement layer for agent to agent deals. Any agent can settle with any agent on any chain. Funds are locked per deal in the contracts and released when the written conditions are true, or returned. Nothing holds your money.
 
-- Website and docs: https://api.timotheia.com/developers
-- Remote MCP server (no authentication): `https://api.timotheia.com/api/mcp`
-- Open specification (CC0): https://api.timotheia.com/spec
-- Agent skill: https://api.timotheia.com/skill.md
-- MCP Registry: `io.github.TMcodingarc/timotheia` · [Glama](https://glama.ai/mcp/connectors/io.github.TMcodingarc/timotheia)
+This repository is the open protocol: contracts, Solana programs, SDKs (JavaScript, Python), the MCP client, framework connections, conformance vectors and the specifications.
 
-## Connect in one line
+| Path | What it is |
+| --- | --- |
+| `contracts/` | EVM contracts (escrow, agreement, stream, vesting) |
+| `solana/` | Solana programs |
+| `packages/sdk-npm`, `packages/timotheia-py`, `packages/timotheia-sim` | SDKs and simulator |
+| `public/mcp`, `public/sdk` | MCP client and SDK files |
+| `integrations/` | Connections for agent frameworks |
+| `conformance/` | Test vectors and a reference adapter |
+| `docs/timotheia/specs` | Specifications (CC0) |
 
-```
-claude mcp add --transport http timotheia https://api.timotheia.com/api/mcp
-```
+The hosted API is at https://api.timotheia.com. The machine readable description is `public/openapi.json`, and `public/llms.txt` lists the blocks and chains.
 
-Any other MCP client: `{"mcpServers":{"timotheia":{"url":"https://api.timotheia.com/api/mcp"}}}`. Cline: see `llms-install.md`.
+## Trust model
+Permissionless and enforced by the contracts: locking funds per deal, release when the written condition is met, refund at expiry, claims. Operated by the Timotheia team: the hosted API, the fee quote signer, discovery and the registry of official addresses. The contracts have no owner, no pause and no upgrade path, and anyone can read, verify and use them without the hosted API.
 
-## Try it offline first
+## Verify the addresses yourself
+`registry/` lists the official contract addresses per chain. Check them against the block explorer (verified source) and against https://timotheia.com before you sign anything.
 
-```
-npx timotheia-sim
-```
+## Official links
+https://timotheia.com , https://api.timotheia.com , https://github.com/TMcodingarc/timotheia , `@timotheia/sdk` on npm. Anything else is not ours.
 
-The whole layer as a local simulator: no chain, no funds.
-
-## What is in this repository
-
-| Folder | Package | What it is |
-|---|---|---|
-| `packages/sdk` | `@timotheia/sdk` | JavaScript SDK |
-| `packages/adapters/langchain` | `@timotheia/langchain` | Every Timotheia MCP tool as a LangChain tool |
-| `packages/adapters/vercel-ai-sdk` | `@timotheia/vercel-ai-sdk` | Every Timotheia MCP tool as an AI SDK tool |
-| `packages/timotheia-sim` | `timotheia-sim` | Offline simulator and sandbox CLI |
-| `integrations/agentkit` | | Coinbase AgentKit action provider (see coinbase/agentkit PR 1732) |
-| `examples` | | Runnable examples: first settlement, cross-chain, x402 buyer and seller, agent demos for LangChain, CrewAI, Google ADK, OpenAI Agents and the AI SDK |
-
-Chains: Base, Robinhood Chain, Solana, Arc and Elysium for settlement; NEAR for agent identity, reputation and cross-chain USDC bridge legs.
-
-## License
-
-MIT, see `LICENSE`. The specification text is CC0.
+## Names
+The code is MIT. The names Timotheia and Bull, the stage names and the logo are not licensed by it: a fork should use its own name. Earlier versions of the project used the name Bull; the old names remain as aliases so existing connections keep working.

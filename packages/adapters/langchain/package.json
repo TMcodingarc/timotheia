@@ -6,13 +6,49 @@
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",
-  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.mjs" }, "./package.json": "./package.json" },
-  "files": ["src", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
-  "peerDependencies": { "@langchain/core": ">=0.2.0" },
-  "peerDependenciesMeta": { "@langchain/core": { "optional": true } },
-  "keywords": ["timotheia", "langchain", "agents", "mcp", "settlement"],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@langchain/core": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "timotheia",
+    "langchain",
+    "agents",
+    "mcp",
+    "settlement"
+  ],
   "homepage": "https://api.timotheia.com/developers",
-  "publishConfig": { "access": "public" },
-  "scripts": { "test": "node test/adapter.test.mjs" }
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node test/adapter.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "directory": "packages/adapters/langchain"
+  },
+  "bugs": {
+    "url": "https://github.com/TMcodingarc/timotheia/issues"
+  }
 }

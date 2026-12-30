@@ -1,0 +1,99 @@
+{
+ "spec": "0.1",
+ "group": "x402_terms",
+ "fn": "x402TermsText",
+ "compare": "exact",
+ "description": "spec 6: the text the agreement's termsHash commits to (payTo in lowercase, resource cut to 200 characters) and its keccak-256. The vectors use no character outside the Basic Multilingual Plane: 'character' means a UTF-16 code unit, as in the reference code.",
+ "vectors": [
+  {
+   "id": "t1",
+   "description": "plain",
+   "input": {
+    "payTo": "0x5555555555555555555555555555555555555555",
+    "nonce": "nonce-ABCDEFGH1",
+    "resource": "/report"
+   },
+   "expected": {
+    "text": "x402|0x5555555555555555555555555555555555555555|nonce-ABCDEFGH1|/report",
+    "hash": "0x415dce2861186b52491df28e370fc265dd4fdccbdfb5dff2f98d8a6348085713"
+   }
+  },
+  {
+   "id": "t2",
+   "description": "mixed-case payTo is lowercased",
+   "input": {
+    "payTo": "0x5555AAAAbbbbCCCCdddd5555555555555555EEEE",
+    "nonce": "Abc_123-xyz",
+    "resource": "https://api.example.com/v1/quote?pair=ETH-USD"
+   },
+   "expected": {
+    "text": "x402|0x5555aaaabbbbccccdddd5555555555555555eeee|Abc_123-xyz|https://api.example.com/v1/quote?pair=ETH-USD",
+    "hash": "0x25a8d0aedbe475f28490eb8e6389081eac6894ebf4245c4dfabb04485609a394"
+   }
+  },
+  {
+   "id": "t3",
+   "description": "no resource",
+   "input": {
+    "payTo": "0x5555555555555555555555555555555555555555",
+    "nonce": "nonce-ABCDEFGH1"
+   },
+   "expected": {
+    "text": "x402|0x5555555555555555555555555555555555555555|nonce-ABCDEFGH1|",
+    "hash": "0x92555ed986d7295012bc9852b480ff9fafdd5b3d3140b120df07b0e1340ba84c"
+   }
+  },
+  {
+   "id": "t4",
+   "description": "empty resource",
+   "input": {
+    "payTo": "0x5555555555555555555555555555555555555555",
+    "nonce": "nonce-ABCDEFGH1",
+    "resource": ""
+   },
+   "expected": {
+    "text": "x402|0x5555555555555555555555555555555555555555|nonce-ABCDEFGH1|",
+    "hash": "0x92555ed986d7295012bc9852b480ff9fafdd5b3d3140b120df07b0e1340ba84c"
+   }
+  },
+  {
+   "id": "t5",
+   "description": "resource of exactly 200 characters",
+   "input": {
+    "payTo": "0x5555555555555555555555555555555555555555",
+    "nonce": "nonce-ABCDEFGH1",
+    "resource": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+   },
+   "expected": {
+    "text": "x402|0x5555555555555555555555555555555555555555|nonce-ABCDEFGH1|rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "hash": "0x426e7f36009c542f0b4a4d87e54417ac89085c330d6ffcf87771e734ad61cef1"
+   }
+  },
+  {
+   "id": "t6",
+   "description": "resource of 201 characters is cut to 200",
+   "input": {
+    "payTo": "0x5555555555555555555555555555555555555555",
+    "nonce": "nonce-ABCDEFGH1",
+    "resource": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+   },
+   "expected": {
+    "text": "x402|0x5555555555555555555555555555555555555555|nonce-ABCDEFGH1|rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "hash": "0x426e7f36009c542f0b4a4d87e54417ac89085c330d6ffcf87771e734ad61cef1"
+   }
+  },
+  {
+   "id": "t7",
+   "description": "multi-byte characters, cut at 200 characters",
+   "input": {
+    "payTo": "0x5555555555555555555555555555555555555555",
+    "nonce": "nonce-ABCDEFGH1",
+    "resource": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+   },
+   "expected": {
+    "text": "x402|0x5555555555555555555555555555555555555555|nonce-ABCDEFGH1|éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+    "hash": "0xdd0c5b19f511d5e16981e2a61a8748a608cf1f0a928154a4cec741e70fbb971f"
+   }
+  }
+ ]
+}

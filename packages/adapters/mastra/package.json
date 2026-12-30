@@ -1,0 +1,58 @@
+{
+  "name": "@timotheia/mastra",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Timotheia tools for Mastra: every tool of the Timotheia MCP server (agent-to-agent settlement) as a Mastra tool, built from MCP tools/list.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@mastra/core": ">=0.10.0",
+    "zod": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@mastra/core": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "timotheia",
+    "mastra",
+    "agents",
+    "mcp",
+    "settlement"
+  ],
+  "homepage": "https://api.timotheia.com/developers",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node test/adapter.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "directory": "packages/adapters/mastra"
+  },
+  "bugs": {
+    "url": "https://github.com/TMcodingarc/timotheia/issues"
+  }
+}

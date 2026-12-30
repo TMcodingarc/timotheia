@@ -1,0 +1,105 @@
+{
+ "spec": "0.1",
+ "group": "fee_is_zero",
+ "fn": "protocolFee",
+ "compare": "subset",
+ "description": "spec 2: the current protocol fee is 0%: only network gas is paid. The published tier schedule (up to 2.5%) is only an upper bound; what is charged is 0 for every value, on every route.",
+ "vectors": [
+  {
+   "id": "f1",
+   "description": "value 0 USD (schedule bound 250 bps and 0.05 USD, charged 0 bps and 0 USD)",
+   "input": {
+    "valueUsd": 0
+   },
+   "expected": {
+    "swapBps": 0,
+    "swapFeeUsd": 0,
+    "agreementFeeUsd": 0
+   }
+  },
+  {
+   "id": "f2",
+   "description": "value 0.01 USD (schedule bound 250 bps and 0.05 USD, charged 0 bps and 0 USD)",
+   "input": {
+    "valueUsd": 0.01
+   },
+   "expected": {
+    "swapBps": 0,
+    "swapFeeUsd": 0,
+    "agreementFeeUsd": 0
+   }
+  },
+  {
+   "id": "f3",
+   "description": "value 1 USD (schedule bound 250 bps and 0.05 USD, charged 0 bps and 0 USD)",
+   "input": {
+    "valueUsd": 1
+   },
+   "expected": {
+    "swapBps": 0,
+    "swapFeeUsd": 0,
+    "agreementFeeUsd": 0
+   }
+  },
+  {
+   "id": "f4",
+   "description": "value 9999.99 USD (schedule bound 250 bps and 49.99995 USD, charged 0 bps and 0 USD)",
+   "input": {
+    "valueUsd": 9999.99
+   },
+   "expected": {
+    "swapBps": 0,
+    "swapFeeUsd": 0,
+    "agreementFeeUsd": 0
+   }
+  },
+  {
+   "id": "f5",
+   "description": "value 10000 USD (schedule bound 200 bps and 50 USD, charged 0 bps and 0 USD)",
+   "input": {
+    "valueUsd": 10000
+   },
+   "expected": {
+    "swapBps": 0,
+    "swapFeeUsd": 0,
+    "agreementFeeUsd": 0
+   }
+  },
+  {
+   "id": "f6",
+   "description": "value 100000 USD (schedule bound 150 bps and 250 USD, charged 0 bps and 0 USD)",
+   "input": {
+    "valueUsd": 100000
+   },
+   "expected": {
+    "swapBps": 0,
+    "swapFeeUsd": 0,
+    "agreementFeeUsd": 0
+   }
+  },
+  {
+   "id": "f7",
+   "description": "value 1000000 USD (schedule bound 150 bps and 250 USD, charged 0 bps and 0 USD)",
+   "input": {
+    "valueUsd": 1000000
+   },
+   "expected": {
+    "swapBps": 0,
+    "swapFeeUsd": 0,
+    "agreementFeeUsd": 0
+   }
+  },
+  {
+   "id": "f8",
+   "description": "value 1000000000000 USD (schedule bound 150 bps and 250 USD, charged 0 bps and 0 USD)",
+   "input": {
+    "valueUsd": 1000000000000
+   },
+   "expected": {
+    "swapBps": 0,
+    "swapFeeUsd": 0,
+    "agreementFeeUsd": 0
+   }
+  }
+ ]
+}

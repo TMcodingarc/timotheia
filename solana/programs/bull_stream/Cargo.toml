@@ -1,0 +1,30 @@
+# Versions: see README.md.
+[package]
+name = "bull_stream"
+version = "0.0.1-draft"
+description = "Bull streams and vesting for Solana."
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "bull_stream"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+# Integration tests (solana/tests/README.md): deliberately has NO effect in this program (fee signer and treasury live in its Config account, set by initialize_config).
+# Declared only so that `--features testing` can be passed to all three programs in one `anchor test` command.
+testing = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "1.0.0"
+anchor-spl = { version = "1.0.0", features = ["token", "token_2022"] }
+bull_common = { path = "../../crates/bull_common" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

@@ -1,0 +1,19 @@
+# Shared by bull_escrow, bull_agreement, bull_stream so the cluster tags and the ed25519 precompile checks exist exactly once.
+# Version is an unverified guess for Anchor 1.0.x, same as the programs.
+[package]
+name = "bull_common"
+version = "0.0.1"
+description = "Shared cluster tags and Ed25519 precompile verification for the Bull Solana programs."
+edition = "2021"
+
+[lib]
+crate-type = ["lib"]
+name = "bull_common"
+
+[dependencies]
+anchor-lang = { version = "1.0.0" }
+# Anchor 1.x no longer re-exports ed25519_program / instructions-sysvar loaders / hash. Majors match anchor-lang 1.0.0's own deps
+# (solana-instructions-sysvar 3, solana-sdk-ids 3.1; solana-sha256-hasher 3 as in the Solana 3.x line).
+solana-instructions-sysvar = "3"
+solana-sdk-ids = "3"
+solana-sha256-hasher = "3"
