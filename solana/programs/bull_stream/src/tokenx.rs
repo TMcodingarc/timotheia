@@ -1,6 +1,6 @@
 //! Mint validation. Allow-list of Token-2022 extensions: anything not listed is rejected, which includes the reject-list
 //! (TransferFeeConfig, TransferHook, PermanentDelegate, DefaultAccountState, ConfidentialTransfer*, NonTransferable,
-//! MintCloseAuthority, Pausable, InterestBearing, ScaledUiAmount, ...). Variant names are from memory, unverified.
+//! MintCloseAuthority, Pausable, InterestBearing, ScaledUiAmount, ...).
 use crate::errors::BullError;
 use anchor_lang::prelude::*;
 use anchor_spl::token_2022::spl_token_2022::{

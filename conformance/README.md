@@ -46,7 +46,7 @@ Trust boundary: in `x402_verify` the vector supplies the chain state your code w
 
 ## Where the vectors come from
 
-`gen-vectors.mjs` runs the repository's own code and writes the vectors: `lib/x402.ts` (terms, nonce, scheme names, verification), `lib/receipt.ts` (typed data, digest, facts from logs, signature check), `lib/timeval.ts` (deal key), `lib/fees.ts`, `lib/vesting.ts` and `lib/feeswitch.ts` (fee schedule and what is charged), and `packages/timotheia-sim` (the agreement lifecycle, which follows `contracts/BullAgreement.sol`). No expected value is typed in by hand. `node conformance/gen-vectors.mjs --check` fails when the files differ from what the code produces now. Only maintainers need it (it uses the repository's TypeScript loader); the vectors are plain JSON and `run.mjs` needs only Node.
+`gen-vectors.mjs` runs the reference implementation and writes the vectors: x402 terms, nonce, scheme names and verification, receipt typed data, digest, facts from logs and signature check, the deal key, the fee schedule and what is charged, and `packages/timotheia-sim` (the agreement lifecycle, which follows `contracts/BullAgreement.sol`). No expected value is typed in by hand. `node conformance/gen-vectors.mjs --check` fails when the files differ from what the code produces now. Only maintainers need it (it uses the repository's TypeScript loader); the vectors are plain JSON and `run.mjs` needs only Node.
 
 `tests/conformance.cjs` (repository test) runs the check, the reference adapter, a set of deliberately wrong adapters that must fail, and a cross-check that the plain JS reference and the repository code agree on random inputs that are not in the vectors (60 per function).
 

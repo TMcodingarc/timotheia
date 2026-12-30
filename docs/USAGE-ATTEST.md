@@ -2,7 +2,7 @@
 
 An agreement where an arbiter attests a measured value (tokens delivered, latency, success rate ...) and the payee is paid only if the measurement meets a spec both sides committed to. It is a composition of existing blocks: no contract change, no new endpoint, no new onchain function.
 
-State: built, **off** (`USAGE_ATTEST` unset) and **unlisted** (see "Public surfaces at go-live").
+State: built, **off** (`USAGE_ATTEST` unset) and **unlisted** .
 
 ## What it is made of
 
@@ -12,9 +12,9 @@ State: built, **off** (`USAGE_ATTEST` unset) and **unlisted** (see "Public surfa
 | Commitment to the measurement | the agreement's `termsHash` (terms text hashed: keccak256 on EVM chains, sha256 on Solana, the rule of every template) |
 | Verdict onchain | the arbiter's existing `attest` transaction; then anyone releases to the payee |
 | Refund | the existing `refund` after expiry (anyone can send it) |
-| Chains | the request is rewritten to `arbiter_escrow` and goes through the same code as on every chain (EVM routes, `lib/soltemplates.ts`) |
+| Chains | the request is rewritten to `arbiter_escrow` and goes through the same code as on every chain (EVM routes, the server source) |
 
-Code: `lib/usageattest.ts` (pure: spec, hashing, terms, evidence checks), glue in `app/api/v1/templates/route.ts` (one wrapper around the POST handler). Tests: `tests/usage-attest.cjs`, hooked into `tests/drift.cjs`.
+Code: the server source (pure: spec, hashing, terms, evidence checks), glue in the server source (one wrapper around the POST handler). Tests: `tests/usage-attest.cjs`, hooked into `tests/drift.cjs`.
 
 ## Gate
 
@@ -111,20 +111,4 @@ Signed text: `"Bull usage evidence v1\n" + canonicalJson(evidence)`.
 
 ## Chain parity
 
-One rewrite, one code path per chain family, no per-chain branch. The usage request becomes the `arbiter_escrow` request, so it is available on every chain where `arbiter_escrow` is (every chain in `lib/chainreg.ts`; `UNSUPPORTED_TEMPLATES` lists none for `arbiter_escrow`). Differences that are physical: the termsHash function (keccak256 on EVM, sha256 on Solana, the same as every template), the wallet and signature format of the arbiter (EVM address and personal_sign, Solana public key and ed25519), and the fee (native coin on EVM, lamports on Solana). Tests compare the request each chain receives, and on Solana compare the full answer of `usage_attest` with the `arbiter_escrow` answer for the same terms.
-
-## Public surfaces at go-live
-
-None of these mention Usage-Attest today (`tests/usage-attest.cjs` asserts the name and the flag appear in no public file). To go live, set `USAGE_ATTEST=1` in production and update, in the same push:
-
-1. `lib/templates.ts`: add the template entry (its fields as above) so `GET /api/v1/templates` and the per-chain `?chain=` view list it; then `lib/soltemplates.ts` (Solana accepts it through the same entry) and drop the rewrite-only special case in the route if the entry is used directly.
-2. `lib/blocks.ts`: a block (status live, template `usage_attest`, id `usage_attest`, worked example); this feeds the home page, `/api/v1/blocks`, `llms-full.txt`, openapi `x-blocks`, the A2A card extensions and the MCP server card (`scripts/gen-discovery.mjs`).
-3. `public/llms.txt`: the live-block count, the block name, the template in the `Names:` list and the "N templates in all" count; then `public/llms-full.txt`.
-4. `scripts/gen-openapi.mjs` then `public/openapi.json` (the `/templates` description lists every template name).
-5. `lib/mcp.ts`: the `template` description of `bull_agreement_from_template` and its input schema (the new fields), `lib/recipes.ts` (a recipe), and the `public/.well-known` cards and `server.json` that carry the counts (`scripts/gen-chains.mjs`, `scripts/gen-discovery.mjs`).
-6. SDKs: `public/sdk/bull.mjs` (a helper that builds and signs evidence, and `verifyUsageEvidence`), `public/sdk/bull-solana.mjs`, the Python SDK, then `node scripts/pin-sdk.mjs` and the hash in `llms.txt`.
-7. `app/developers/page.tsx` and the quickstarts under `public/examples`.
-8. `tests/usage-attest.cjs`: the "unlisted" block must be inverted (surfaces required instead of forbidden) in the same change; `tests/drift.cjs` then enforces the lists.
-9. `README.md` and the wording of the public copy: only with the owner's explicit OK.
-
-An evidence endpoint (a `POST` that checks signed evidence) is not part of this build: it would be a new route and so a new public surface (openapi, llms.txt, MCP). `verifyUsageEvidence` is the library function any such endpoint or SDK helper would call.
+One rewrite, one code path per chain family, no per-chain branch. The usage request becomes the `arbiter_escrow` request, so it is available on every chain where `arbiter_escrow` is (every chain in the server source; `UNSUPPORTED_TEMPLATES` lists none for `arbiter_escrow`). Differences that are physical: the termsHash function (keccak256 on EVM, sha256 on Solana, the same as every template), the wallet and signature format of the arbiter (EVM address and personal_sign, Solana public key and ed25519), and the fee (native coin on EVM, lamports on Solana). Tests compare the request each chain receives, and on Solana compare the full answer of `usage_attest` with the `arbiter_escrow` answer for the same terms.

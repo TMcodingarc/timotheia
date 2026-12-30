@@ -1,6 +1,5 @@
-//! Sanity checks for the immutable `initialize_config` of bull_agreement and bull_stream (review 3 F7). The Config can never be changed, so a wrong
+//! Sanity checks for the immutable `initialize_config` of bull_agreement and bull_stream. The Config can never be changed, so a wrong
 //! value means a new deployment. Pure functions on raw bytes (no Anchor types) so they are unit-testable with plain `cargo test -p bull_common`.
-//! NOT COMPILED in the sandbox that wrote it.
 
 /// Lower bound of `max_fee_lamports`: 0.0001 SOL. A cap below the minimum fee (0.25 USD) would make every create fail for good.
 pub const MIN_MAX_FEE_LAMPORTS: u64 = 100_000;

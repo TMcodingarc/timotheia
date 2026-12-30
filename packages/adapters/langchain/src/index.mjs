@@ -11,4 +11,4 @@ export async function createTimotheiaTools({ DynamicStructuredTool, ...o } = {})
   const specs = await timotheiaToolSpecs(o);
   return specs.map((s) => new Tool({ name: s.name, description: s.description, schema: s.inputSchema, func: async (args) => JSON.stringify((await s.call(args)).body) }));
 }
-export { createTimotheiaTools as createBullTools };
+export { createTimotheiaTools as createBullTools }; // compatibility alias for the previous name

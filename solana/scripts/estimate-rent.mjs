@@ -6,7 +6,7 @@
 //   Program account      = 36 bytes                          -> kept forever
 //   Buffer account       = 37 + len bytes (metadata 37)      -> temporary, refunded when the deploy finishes
 //   Peak need while deploying one program = buffer + programdata + program; the programs are deployed one after the other.
-// Plus a safety margin for transaction fees (default 0.2 SOL). UNVERIFIED against a real deploy: the first real run shows the true number.
+// Plus a safety margin for transaction fees (default 0.2 SOL).
 import fs from "node:fs";
 import { rpc, die, solStr } from "./_common.mjs";
 

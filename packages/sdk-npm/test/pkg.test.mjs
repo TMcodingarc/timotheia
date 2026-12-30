@@ -34,7 +34,7 @@ await t("the type declarations compile and cover every runtime export of timothe
   for (const n of new Set([...methods, ...getters])) assert.ok(new RegExp(`\\b${n}\\b`).test(dts.slice(dts.indexOf("export class Timotheia"))), "index.d.ts lacks Timotheia." + n);
   let ts; try { ts = createRequire()("typescript"); } catch { ts = null; }
   if (ts) {
-    const file = join(tmpdir(), "bull-sdk-types-" + process.pid + ".ts"); writeFileSync(file, `import { Timotheia, verifyTimotheiaContract, TimotheiaSettleError } from ${JSON.stringify(join(pkgDir, "index.d.ts").replace(/\.d\.ts$/, ""))};\nconst b = new Timotheia({ walletClient: {}, publicClient: {}, chain: "base" });\nconst id: Promise<string> = b.agree({ payee: "0x", asset: "usdc", amount: "1", conditions: [{ type: "attest", by: "0x" }] });\nconst ids: Promise<string | string[]> = b.deal("milestones", {});\nconst s: Promise<string> = b.stream.create({ payee: "0x", amount: "1", durationDays: 1 });\nvoid [id, ids, s, verifyTimotheiaContract, TimotheiaSettleError];\n`);
+    const file = join(tmpdir(), "timotheia-sdk-types-" + process.pid + ".ts"); writeFileSync(file, `import { Timotheia, verifyTimotheiaContract, TimotheiaSettleError } from ${JSON.stringify(join(pkgDir, "index.d.ts").replace(/\.d\.ts$/, ""))};\nconst b = new Timotheia({ walletClient: {}, publicClient: {}, chain: "base" });\nconst id: Promise<string> = b.agree({ payee: "0x", asset: "usdc", amount: "1", conditions: [{ type: "attest", by: "0x" }] });\nconst ids: Promise<string | string[]> = b.deal("milestones", {});\nconst s: Promise<string> = b.stream.create({ payee: "0x", amount: "1", durationDays: 1 });\nvoid [id, ids, s, verifyTimotheiaContract, TimotheiaSettleError];\n`);
     const prog = ts.createProgram([file], { noEmit: true, strict: true, skipLibCheck: true, moduleResolution: ts.ModuleResolutionKind.Bundler, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020, lib: ["lib.esnext.d.ts", "lib.dom.d.ts"] });
     const diags = ts.getPreEmitDiagnostics(prog).filter((d) => !/Cannot find (?:name|module) .*(?:fetch|node:)/.test(ts.flattenDiagnosticMessageText(d.messageText, "\n")));
     rmSync(file, { force: true }); assert.equal(diags.length, 0, diags.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")).join("\n"));
@@ -55,11 +55,11 @@ export const parseAbi = (x) => x, erc20Abi = [];`);
   try {
     const M = await import(pathToFileURL(join(dir, "pkg/index.mjs"))); assert.equal(typeof (M.Timotheia ?? M.Timotheia), "function"); assert.equal(M.default, (M.Timotheia ?? M.Timotheia)); assert.equal(typeof M.verifyTimotheiaContract, "function"); assert.equal(typeof M.pinnedTimotheiaContracts, "function");
     const alice = s.sim.wallet("alice", "base"), bob = s.sim.wallet("bob", "base"), carol = s.sim.wallet("carol", "base");
-    const bull = new (M.Timotheia ?? M.Timotheia)({ walletClient: { account: { address: alice } }, publicClient: {}, baseUrl: s.url, chain: "base" });
-    assert.equal(bull.address, alice); const tpl = await bull.templates(); assert.ok(tpl.templates.some((x) => x.name === "arbiter_escrow") && tpl.sandbox.label === "sandbox", "templates over HTTP from the simulator");
+    const timotheia = new (M.Timotheia ?? M.Timotheia)({ walletClient: { account: { address: alice } }, publicClient: {}, baseUrl: s.url, chain: "base" });
+    assert.equal(timotheia.address, alice); const tpl = await timotheia.templates(); assert.ok(tpl.templates.some((x) => x.name === "arbiter_escrow") && tpl.sandbox.label === "sandbox", "templates over HTTP from the simulator");
     const c = s.sim.client(alice, { chain: "base" }); await c.faucet(); const id = await c.agree({ payee: bob, asset: "usdc", amount: "5", conditions: [{ type: "attest", by: carol }] });
-    const a = await bull.agreement(id); assert.equal(a.status, "open"); assert.equal(a.payer, alice); assert.equal(a.waitingOn[0].by, carol, "the real SDK reads the simulated agreement");
-    await assert.rejects(() => bull.release(id), /Not releasable/, "the SDK's own release guard works on the simulated state");
+    const a = await timotheia.agreement(id); assert.equal(a.status, "open"); assert.equal(a.payer, alice); assert.equal(a.waitingOn[0].by, carol, "the real SDK reads the simulated agreement");
+    await assert.rejects(() => timotheia.release(id), /Not releasable/, "the SDK's own release guard works on the simulated state");
   } finally { console.warn = warn; await s.close(); rmSync(dir, { recursive: true, force: true }); }
 });
 await t("no secrets, no risk labels in the package text", () => { for (const f of ["README.md", "index.mjs", "index.d.ts", "package.json", "scripts/sync.mjs"]) { const x = readFileSync(join(pkgDir, f), "utf8"); assert.ok(!new RegExp(["exper" + "imental", "un" + "audited", "not " + "audited", "\\bbe" + "ta\\b", "test" + "net", "0x[0-9a-fA-F]{64}\\b"].join("|"), "i").test(x), f); } });

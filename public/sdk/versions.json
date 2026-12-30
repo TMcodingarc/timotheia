@@ -2,6 +2,13 @@
   "note": "Immutable pinned copies. Vendor the file or import the versioned URL and compare sha256 (sha256sum file). The unversioned /sdk/bull.mjs and /mcp/bull-mcp.mjs change without notice.",
   "sdk": [
     {
+      "id": "2026-12-30-d86e007f",
+      "sha256": "d86e007f04d73f908df0a6543c77dbc012da97c90621c41888fd7f1bb05a0e2b",
+      "bytes": 269520,
+      "url": "/sdk/v/2026-12-30-d86e007f/timotheia.mjs",
+      "date": "2026-12-30"
+    },
+    {
       "id": "2026-12-29-458ca47a",
       "sha256": "458ca47ae7771eb0202b4dad279218cd229b719f851349493a86b51d5f7adcb2",
       "bytes": 269235,
@@ -544,12 +551,20 @@
     }
   ],
   "latest": {
-    "sdk": "2026-12-29-458ca47a",
+    "sdk": "2026-12-30-d86e007f",
     "mcp": "2026-12-29-cd40f18a",
-    "solana": "2026-12-28-b97b53ea",
-    "near": "2026-12-14-65c3f783"
+    "solana": "2026-12-30-d3b0ae7c",
+    "near": "2026-12-30-3f6ae8cd",
+    "tim-layers": "2026-12-30-868db12e"
   },
   "solana": [
+    {
+      "id": "2026-12-30-d3b0ae7c",
+      "sha256": "d3b0ae7ccf49f74ab6c7e2e240a7d1cb81619d181e20121ab2419b18ecd5bcb0",
+      "bytes": 236504,
+      "url": "/sdk/v/2026-12-30-d3b0ae7c/timotheia-solana.mjs",
+      "date": "2026-12-30"
+    },
     {
       "id": "2026-12-28-b97b53ea",
       "sha256": "b97b53ea4a59999e83d5cd9a7c544a0c971d3c448d6c0855bd6c497dc6efc066",
@@ -798,6 +813,13 @@
   ],
   "near": [
     {
+      "id": "2026-12-30-3f6ae8cd",
+      "sha256": "3f6ae8cd3c3704e3ad5d2fe761d6fe35a83c27f88f3fcf18ae52b4235d304657",
+      "bytes": 28575,
+      "url": "/sdk/v/2026-12-30-3f6ae8cd/timotheia-near.mjs",
+      "date": "2026-12-30"
+    },
+    {
       "id": "2026-12-14-65c3f783",
       "sha256": "65c3f78302a6ea8ec181a85d5fc0cd65b2e5b942b2ae79d12da54d6c49dd445a",
       "bytes": 28438,
@@ -817,6 +839,15 @@
       "bytes": 27911,
       "url": "/sdk/v/2026-12-02-885bf9e0/bull-near.mjs",
       "date": "2026-12-02"
+    }
+  ],
+  "tim-layers": [
+    {
+      "id": "2026-12-30-868db12e",
+      "sha256": "868db12e16e04d239be71cdce878fde31e803e74ab41f15ce633e4dc2cd10c4d",
+      "bytes": 14590,
+      "url": "/sdk/v/2026-12-30-868db12e/timotheia-tim-layers.mjs",
+      "date": "2026-12-30"
     }
   ]
 }

@@ -35,7 +35,7 @@ await run(async () => {
     if (parsed.threshold < 2) warn("threshold below 2: one key can upgrade the programs alone");
     if (parsed.timeLock === 0) warn("no time lock: an approved upgrade executes immediately (docs/LAUNCH-SOLANA-MAINNET.md explains the trade-off)");
     if (parsed.configAuthority !== SYSTEM_PROGRAM) warn(`this multisig has a CONFIG AUTHORITY (${parsed.configAuthority}): that key can change members, threshold and time lock alone. Prefer an autonomous multisig.`);
-  } else warn("could not read threshold / time lock from the multisig account (layout not verified): check them in the Squads app before you confirm");
+  } else warn("could not read threshold / time lock from the multisig account (unknown layout): check them in the Squads app before you confirm");
   const va = await getAccount(vault);
   if (va && va.owner !== SYSTEM_PROGRAM) die(`SQUADS_VAULT is owned by ${va.owner}, not the System program`, "the vault of a Squads multisig is a System-owned PDA");
   if (derivationMatches) ok(`SQUADS_VAULT equals the vault PDA derived from the multisig (index ${vaultIndex})`);

@@ -42,4 +42,4 @@ export async function createTimotheiaPlugin({ name = "timotheia", z, ...o } = {}
   return { name, methods, actions, initialize() {} };
 }
 export default createTimotheiaPlugin;
-export { createTimotheiaPlugin as createBullPlugin };
+export { createTimotheiaPlugin as createBullPlugin }; // compatibility alias for the previous name

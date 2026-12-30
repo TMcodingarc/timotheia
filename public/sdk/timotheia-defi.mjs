@@ -1,11 +1,11 @@
 // Timotheia DeFi position blocks for the SDK. ONE module for every chain: it wraps a Timotheia instance from /sdk/timotheia.mjs (EVM chains), which exposes timotheia.deal(template, params).
 //   import { Timotheia } from "./timotheia.mjs";  import { defiPositions } from "./timotheia-defi.mjs";
-//   const d = defiPositions({ bulls: { base: bullBase }, clients: { base: { publicClient } }, entries: [PINNED_ENTRY] });
+//   const d = defiPositions({ bulls: { base: timBase }, clients: { base: { publicClient } }, entries: [PINNED_ENTRY] });
 //   await d.ptSwap({ token: "pendle-pt-sKAITO-28JAN2027", settlementChain: "base", buyer, seller, amount: "100", payAmount: "95" });
 // PINNED ENTRIES: `entries` are the registry entries YOU verified (GET /api/v1/defi-positions): { id, form: "pt"|"erc4626"|"wrapped-atoken", chain, symbol, decimals, token (the PT or share token), market + oracle (PT), assetDecimals (shares), maturity (PT, unix seconds) }.
 // The SDK never takes a token address, oracle or market from a server answer: the planned token must equal your pinned one, and the rate is re-read from the chain right before the deal is opened.
 // CROSS-CHAIN: Timotheia settles every agreement on ONE chain, the position chain (settlementChain). Pass originChain (and buyerOrigin for a non-EVM origin) when the buyer's pay stable is on another chain: the plan carries `bridge` beside `then`.
-//   bulls: { base: bullBase, robinhood: bullRh } (origin chain's Timotheia holds the buyer's wallet).  await d.ptSwap({ ..., settlementChain: "robinhood", originChain: "base" }, { dryRun: true })  // describes the bridge, sends nothing
+//   bulls: { base: timBase, robinhood: timRh } (origin chain's Timotheia holds the buyer's wallet).  await d.ptSwap({ ..., settlementChain: "robinhood", originChain: "base" }, { dryRun: true })  // describes the bridge, sends nothing
 //   Order (not atomic): 1 bridge the pay stable to your OWN address on the settlement chain (Relay, third party), 2 re-read the rate band and refuse outside it, 3 pt_swap: refuse if the PT matured meanwhile, 4 open and fund. maturity_release re-plans after the bridge.
 // The delivery_vs_payment contract has no price input: the band is enforced by both agents' SDKs before they open and fund, not onchain. No imports: pure ES module (BigInt).
 export class TimotheiaDefiError extends Error { constructor(code, message, extra) { super(message); this.name = "TimotheiaDefiError"; this.code = code; if (extra) this.extra = extra; } }
@@ -95,8 +95,8 @@ export class DefiPositions {
   async #swap(block, body, { dryRun = false } = {}) {
     const t = this.entry(body.token), p = await this.plan(block, body); await this.assertInBand(body.token, p.band, body.settlementChain); this.#notExpired(t); if (dryRun) return p;
     if (p.bridge) { await this.#bridge(p); this.#notExpired(t); await this.assertInBand(body.token, p.band, body.settlementChain); } // the bridge takes time: expiry and band are checked again before anything is opened
-    const bull = this.bulls[body.settlementChain]; if (!bull) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
-    const { template, chain, ...params } = p.then.body; return bull.deal(template, params);
+    const tim = this.bulls[body.settlementChain]; if (!tim) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
+    const { template, chain, ...params } = p.then.body; return tim.deal(template, params);
   }
   ptSwap(body, o) { return this.#swap("pt_swap", body, o); }
   vaultSwap(body, o) { return this.#swap("vault_swap", body, o); }
@@ -104,9 +104,9 @@ export class DefiPositions {
   async maturityRelease(body, { dryRun = false } = {}) {
     let p = await this.plan("maturity_release", body); if (dryRun) return p;
     if (p.bridge) { await this.#bridge(p); const { originChain, fromChain, buyerOrigin, originBuyer, originAddress, ...same } = body; p = await this.plan("maturity_release", same); } // the unlock delay counts from the open: plan again after the bridge
-    const bull = this.bulls[body.settlementChain]; if (!bull) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
-    const { template, chain, ...params } = p.then.body; return bull.deal(template, params);
+    const tim = this.bulls[body.settlementChain]; if (!tim) bad("no_bull", `bulls.${body.settlementChain} is missing.`);
+    const { template, chain, ...params } = p.then.body; return tim.deal(template, params);
   }
 }
 export const defiPositions = (opts) => new DefiPositions(opts);
-export { TimotheiaDefiError as BullDefiError };
+export { TimotheiaDefiError as BullDefiError }; // compatibility alias for the previous name

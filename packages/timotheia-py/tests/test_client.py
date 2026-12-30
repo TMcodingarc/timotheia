@@ -78,7 +78,7 @@ class T(unittest.TestCase):
         sb.refund(aid)
         self.assertEqual(sb.agreement(aid)["status"], "refunded")
 
-    def test_errors_are_bull_errors_with_fix(self):
+    def test_errors_are_timotheia_errors_with_fix(self):
         sb = self.sb()
         with self.assertRaises(TimotheiaError) as cm:
             sb.agreement("999")

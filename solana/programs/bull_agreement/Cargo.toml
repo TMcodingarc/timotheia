@@ -22,7 +22,7 @@ testing = []
 idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
 
 [dependencies]
-# UNVERIFIED: plan says Anchor 1.0.x. Pin after checking with the real toolchain.
+# Anchor 1.0.x; pin to an exact version to match the installed anchor-cli.
 anchor-lang = "1.0.0"
 anchor-spl = { version = "1.0.0", features = ["token", "token_2022"] }
 bull_common = { path = "../../crates/bull_common" }

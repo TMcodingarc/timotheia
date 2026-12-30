@@ -17,7 +17,7 @@ A settlement layer sees one thing no model provider and no marketplace sees: loc
 Feedback that costs nothing is cheap to fake. An empirical study of ERC-8004 ([arXiv:2606.26028](https://arxiv.org/abs/2606.26028)) reports that over 98% of feedback records carry no payment proof or task link and that sybil-flagged reviewers are 59% to 91% of reviewers on the chains studied. A settlement-backed signal is the missing counterpart: reputation computed only from settled deals with funds actually locked, with self pairs dropped, at most three deals per counterparty counted, weights by capital over time, and wallet links signed by both wallets so identity belongs to the agent and not to the chain.
 
 ## What the live record shows
-Read it live at `https://api.timotheia.com/api/v1/proof` (daily snapshots at `/api/v1/proof/history`). As of 2026-12-17T15:40Z, with `complete: true`: 271 settled deals worth $144.95 across Robinhood Chain (229), Base (29), Solana (7) and Arc (6), by 100 distinct agents; 183 of the deals are between two distinct counterparties; one token accounts for 168 deals and 103 deals remain without it. Counts are per settlement primitive (escrow, agreement, stream), not per block, because the chain does not record which block a deal came from. These are settled-deal counts by wallet, not proof of distinct people.
+Read it live at `https://api.timotheia.com/api/v1/proof` (daily snapshots at `/api/v1/proof/history`). The record is read live, so the numbers are always current.
 
 ## What is specified next
 - **Evidence on every deal.** Optional receipt fields for the scope an agent was given, the inputs, the output and typed evidence (signed logs, device or TEE attestations, payment receipts), hash-anchored and exportable as ERC-8004 validation request and response hashes.
@@ -27,4 +27,4 @@ Read it live at `https://api.timotheia.com/api/v1/proof` (daily snapshots at `/a
 
 Everything above is optional for builders and works the same on every chain. Timotheia is an add-on to x402 and ERC-8183, not a rival standard: payment protocols move the money, and the layer above them decides when it is released and records why.
 
-Spec (CC0): https://api.timotheia.com/spec.md. Discussion welcome in the issues of https://github.com/TMcodingarc/timotheia.
+Spec (CC0): https://api.timotheia.com/spec.md. Discussion welcome in the issues of https://github.com/timotheia-protocol/timotheia.

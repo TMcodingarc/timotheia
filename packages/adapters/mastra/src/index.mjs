@@ -36,4 +36,4 @@ export async function createTimotheiaTools({ createTool, z, ...o } = {}) {
   }
   return out;
 }
-export { createTimotheiaTools as createBullTools };
+export { createTimotheiaTools as createBullTools }; // compatibility alias for the previous name

@@ -59,7 +59,7 @@ const status = {
 };
 
 export const timotheiaPlugin = {
-  name: "plugin-bull",
+  name: "plugin-timotheia",
   description: "Agent-to-agent settlement on Timotheia: lock a payment under agreed conditions (arbiter, veto window, milestones, quorum), non-custodial, the same on every chain.",
   actions: [settle, confirm, check, status],
   providers: [],

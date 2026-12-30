@@ -49,10 +49,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TMcodingarc/timotheia.git",
+    "url": "git+https://github.com/timotheia-protocol/timotheia.git",
     "directory": "packages/sdk-npm"
   },
   "bugs": {
-    "url": "https://github.com/TMcodingarc/timotheia/issues"
+    "url": "https://github.com/timotheia-protocol/timotheia/issues"
   }
 }

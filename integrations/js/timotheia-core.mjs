@@ -76,8 +76,8 @@ export async function makeTimotheia(o = {}) {
   return new Timotheia({ walletClient, publicClient, chain, ...(o.baseUrl ? { baseUrl: o.baseUrl } : {}) });
 }
 
-/** One agent, several chains: `tools.bull("base")` creates (once) and returns the client of that chain. Build the per-chain options with `perChain`, e.g. { solana: { signer, sendTransaction, pins } }.
- *  Pass a ready client with `clients: { base: myBull }` to skip creation (tests, custom wallets). */
+/** One agent, several chains: `tools.forChain("base")` creates (once) and returns the client of that chain. Build the per-chain options with `perChain`, e.g. { solana: { signer, sendTransaction, pins } }.
+ *  Pass a ready client with `clients: { base: myClient }` to skip creation (tests, custom wallets). */
 export function makeToolset({ chain, perChain = {}, clients = {}, ...common } = {}) {
   const def = resolveChain(chain), cache = new Map(Object.entries(clients).map(([k, v]) => [resolveChain(k), Promise.resolve(v)]));
   return {
@@ -87,30 +87,30 @@ export function makeToolset({ chain, perChain = {}, clients = {}, ...common } = 
 }
 // A bare Timotheia client is accepted everywhere a toolset is: it serves only its own chain.
 const clientFor = async (ctx, ch) => {
-  if (typeof ctx?.forChain === "function") return { chain: resolveChain(ch || ctx.defaultChain), bull: await ctx.forChain(ch) };
+  if (typeof ctx?.forChain === "function") return { chain: resolveChain(ch || ctx.defaultChain), client: await ctx.forChain(ch) };
   const own = resolveChain(ctx?.chainName || DEFAULT_CHAIN), want = resolveChain(ch || own);
   if (want !== own) throw new Error(`this Timotheia client is on ${own}; use makeToolset() to serve several chains.`);
-  return { chain: own, bull: ctx };
+  return { chain: own, client: ctx };
 };
 
 /** timotheia_settle: lock funds for another agent under agreed conditions on `chain`. Returns the agreement id. */
 export async function timotheiaSettle(ctx, { chain, block = "arbiter_escrow", payee, amount, asset, terms, arbiter, ...rest } = {}) {
-  const { chain: ch, bull } = await clientFor(ctx, chain);
+  const { chain: ch, client } = await clientFor(ctx, chain);
   checkBlock(ch, block); checkWallet(ch, payee, "payee");
   if (arbiter) checkWallet(ch, arbiter, "arbiter");
   if (!/^\d+(\.\d+)?$/.test(String(amount ?? "")) || Number(amount) <= 0) throw new Error('amount must be a positive plain decimal string in whole units, e.g. "5".');
-  const id = await bull.deal(block, { payee, amount: String(amount), asset: asset || CHAINS[ch].asset, terms, arbiter, ...rest });
+  const id = await client.deal(block, { payee, amount: String(amount), asset: asset || CHAINS[ch].asset, terms, arbiter, ...rest });
   return { chain: ch, agreementId: id, status: `${API}/agreements/${Array.isArray(id) ? id[0] : id}?chain=${ch}`, next: "The named arbiter/payer runs timotheia_confirm; the payee is paid when every condition is true." };
 }
 
 /** timotheia_confirm: act on an agreement with this wallet. action: confirm (attest or vote), object (veto window), release, refund. */
 export async function timotheiaConfirm(ctx, { chain, agreementId, action = "confirm" } = {}) {
-  const { chain: ch, bull } = await clientFor(ctx, chain);
+  const { chain: ch, client } = await clientFor(ctx, chain);
   if (agreementId === undefined || agreementId === null || agreementId === "") throw new Error("agreementId is required.");
-  if (action === "confirm") return { chain: ch, txs: await bull.attest(agreementId) };
-  if (action === "object") return { chain: ch, txs: await bull.object(agreementId) };
-  if (action === "release") return { chain: ch, tx: await bull.release(agreementId) };
-  if (action === "refund") return { chain: ch, tx: await bull.refund(agreementId) };
+  if (action === "confirm") return { chain: ch, txs: await client.attest(agreementId) };
+  if (action === "object") return { chain: ch, txs: await client.object(agreementId) };
+  if (action === "release") return { chain: ch, tx: await client.release(agreementId) };
+  if (action === "refund") return { chain: ch, tx: await client.refund(agreementId) };
   throw new Error("action must be confirm, object, release or refund");
 }
 
