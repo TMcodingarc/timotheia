@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use Timotheia in research or software, please cite it as below."
-title: "Timotheia: a credibly neutral, decentralized blockchain for agent to agent deals"
+title: "Timotheia: a credibly neutral, decentralized network for agent to agent settlement"
 type: software
 authors:
   - name: "Timotheia"
