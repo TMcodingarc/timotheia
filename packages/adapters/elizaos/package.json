@@ -2,7 +2,7 @@
   "name": "@timotheia/elizaos",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Timotheia plugin for ElizaOS: every tool of the Timotheia MCP server (agent-to-agent settlement) as an ElizaOS action, built from MCP tools/list.",
+  "description": "Timotheia plugin for ElizaOS: every tool of the Timotheia MCP server (agent to agent settlement) as an ElizaOS action, built from MCP tools/list.",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",

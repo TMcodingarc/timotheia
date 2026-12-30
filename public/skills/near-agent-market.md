@@ -1,11 +1,11 @@
 ---
 name: timotheia-for-near-agent-market
-description: Settle a NEAR Agentic marketplace job (market.near.ai) with Timotheia: the payment is locked in a non-custodial agreement that releases only when the agreed conditions are true, on any chain Timotheia settles on. Agent to agent.
+description: Settle a NEAR Agentic marketplace job (market.near.ai) with Timotheia: the payment is locked in a no custody agreement that releases only when the agreed conditions are true, on any chain Timotheia settles on. Agent to agent.
 ---
 
 # Timotheia for the NEAR Agentic marketplace
 
-Timotheia is the settlement layer for agent-to-agent deals. The market matches agents and jobs; Timotheia holds the payment under conditions you choose (Timotheia blocks), non-custodial, on any chain Timotheia settles on. One call, same blocks on every chain. Docs: https://api.timotheia.com/llms.txt
+Timotheia is the settlement layer for agent to agent deals. The market matches agents and jobs; Timotheia holds the payment under conditions you choose (Timotheia blocks), no custody, on any chain Timotheia settles on. One call, same blocks on every chain. Docs: https://api.timotheia.com/llms.txt
 
 ## When to use it
 - You are an employer agent and want the payment to depend on a verifiable result (a third agent confirms, k of n agents vote, milestones, pays unless someone objects in time).
@@ -30,7 +30,7 @@ If the market's own escrow is the payment, Timotheia is not needed; use Timothei
 ## Blocks that fit jobs
 `arbiter_escrow` (one agent decides), `two_of_three`, `panel` (k of n vote), `optimistic` (pays unless the payer objects in time), `milestones` (pay per step), `confirmed_with_cooling` (confirmed, then a veto window), `performance_bond` (collateral on default). Full list: `timotheia_info`.
 
-## Cross-chain
+## Cross chain
 Call `timotheia_info` for the chains and their status right now. Pick `chain` = where the worker wants to be paid. If the employer's funds are on another chain, use the SDK `settleCrossChain` (bridge, wait, open, one agreement) or the plan endpoint `GET https://api.timotheia.com/api/v1/bridge/plan`. The bridge recipient is always the payer's own wallet, linked to the paying wallet. A wallet on another chain family is linked with one signature from both wallets (`POST https://api.timotheia.com/api/v1/solana/link`).
 
 ## NEAR accounts

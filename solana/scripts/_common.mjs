@@ -10,7 +10,7 @@ import { b58encode, pubkeyBytes, pubkeyOfKeypairJson } from "./_b58.mjs";
 export const CLUSTER = (process.env.TIMOTHEIA_CLUSTER || process.env.BULL_CLUSTER) || "devnet";
 if (!["devnet", "localnet"].includes(CLUSTER)) { console.error(`\nFEHLER / ERROR: TIMOTHEIA_CLUSTER="${CLUSTER}" is not supported (devnet or localnet). This kit never targets mainnet.`); process.exit(1); }
 export const IS_LOCAL = CLUSTER === "localnet";
-/** u32 tags of bull_common::cluster (solana/crates/bull_common/src/cluster.rs, lib/solquote.ts SOL_CLUSTER_TAG): devnet 1, mainnet-beta 2, localnet 3. */
+/** u32 tags of bull_common::cluster (solana/crates/bull_common/src/cluster.rs, the server side cluster tag): devnet 1, mainnet-beta 2, localnet 3. */
 export const CLUSTER_TAG = IS_LOCAL ? 3 : 1;
 const DEVNET_CFG = path.join(os.homedir(), ".config", "timotheia-solana");
 export const CFG_DIR = IS_LOCAL
@@ -26,7 +26,7 @@ if (IS_LOCAL && [DEVNET_CFG, path.join(os.homedir(), ".config", "timotheia-solan
 export const REPO_SOLANA = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 export const REPO_ROOT = path.resolve(REPO_SOLANA, "..");
 export const PROGRAMS = ["bull_escrow", "bull_agreement", "bull_stream"];
-/** CAIP-2 reference of devnet = first 32 characters of the devnet genesis hash (lib/solcfg.ts SOL_CAIP2). */
+/** CAIP-2 reference of devnet = first 32 characters of the devnet genesis hash (the server side CAIP-2 constant). */
 export const DEVNET_GENESIS_PREFIX = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1";
 
 export const say = (m) => console.log(m);

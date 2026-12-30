@@ -5,7 +5,7 @@ Legend: V = read on the cited page, I = our inference, unknown = not established
 
 ## 1. The scheme as implemented
 
-Code: the server source (verify, release, scheme constants), the server source (one adapter per listed EVM chain from the chain registry), `app/api/x402/{supported,verify,settle,prepare}/route.ts`, seller and buyer examples `public/examples/x402-seller.mjs` and `x402-buyer.mjs`, text in `public/llms.txt` and `public/spec.md` section 6, interop notes `docs/X402-INTEROP.md`, spec conformance test `tests/x402-spec-conformance.cjs` (213 checks, "all 213 passed" on 2026-12-18; offline, no official client or facilitator run).
+Code: the server source (verify, release, scheme constants), the server source (one adapter per listed EVM chain from the chain registry), `app/api/x402/{supported,verify,settle,prepare}/route.ts`, seller and buyer examples `public/examples/x402-seller.mjs` and `x402-buyer.mjs`, text in `public/llms.txt` and `public/spec.md` section 6, interop notes `docs/X402-INTEROP.md`, spec conformance test the test suite (213 checks, "all 213 passed" on 2026-12-18; offline, no official client or facilitator run).
 
 Name: `timotheia-agreement`. The earlier name `bull-agreement` stays accepted everywhere and behaves identically (`SCHEMES` in the server source; `paymentRequirements.scheme` and `paymentPayload.accepted.scheme` must be the same name). x402 version 2 only.
 
@@ -42,7 +42,7 @@ Core v2 (https://github.com/x402-foundation/x402/blob/main/specs/x402-specificat
 - Flows: `authorization` (default), `upfront`, `escrow` (settle, resource, settle, respond). If the flow is not `authorization`, `accepts[].extra.paymentFlow` MUST be present (V).
 - HTTP transport (V, docs.x402.org/core-concepts/http-402): 402 with a base64 `PAYMENT-REQUIRED` header; client sends base64 `PAYMENT-SIGNATURE`; server returns base64 `PAYMENT-RESPONSE`. The page did not say whether a JSON body is sent.
 
-Match: every required `PaymentRequirements` field is present (`tests/x402-spec-conformance.cjs`); network is CAIP-2; the header and the JSON body are both sent by the reference seller; `/supported` has all three keys.
+Match: every required `PaymentRequirements` field is present; network is CAIP-2; the header and the JSON body are both sent by the reference seller; `/supported` has all three keys.
 
 Differences (kept on purpose, `docs/X402-INTEROP.md`):
 1. Our flow resembles `escrow` (lock, serve, release) but does not declare `paymentFlow: "escrow"`; the step is `extra.step`, a scheme key. I: a generic resource server that follows the default flow still works (its single settle call is the lock step); one that follows the `escrow` rule would not know the release step. Whether the spec's escrow flow could describe our two steps is unknown; the five scheme specs were not read.

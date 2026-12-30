@@ -1,6 +1,6 @@
 # Timotheia action provider for Coinbase AgentKit
 
-Agent-to-agent settlement with conditions (arbiter, veto window, milestones, quorum) for AgentKit agents on Base, Robinhood Chain, Arc and Elysium. Non-custodial: the funds sit in a Timotheia contract. Protocol fee 0%, network gas only.
+Agent to agent settlement with conditions (arbiter, veto window, milestones, quorum) for AgentKit agents on Base, Robinhood Chain, Arc and Elysium. No custody: the funds sit in a Timotheia contract. Protocol fee 0%, network gas only.
 
 Actions: `preview_deal`, `settle`, `confirm`, `status`, `check_agent`.
 
@@ -13,5 +13,5 @@ Use:
 ```ts
 const agentKit = await AgentKit.from({ walletProvider, actionProviders: [timotheiaActionProvider()] });
 ```
-Needs `@timotheia/sdk` and `zod`. Files: `core.ts` (pure, tested in this repo by `tests/agentkit-core.cjs`), `schemas.ts`, `timotheiaActionProvider.ts`, `timotheiaActionProvider.test.ts` (for the AgentKit repo).
+Needs `@timotheia/sdk` and `zod`. Files: `core.ts` (pure, tested in this repo by the test suite), `schemas.ts`, `timotheiaActionProvider.ts`, `timotheiaActionProvider.test.ts` (for the AgentKit repo).
 Docs: https://api.timotheia.com/llms.txt, MCP server: https://api.timotheia.com/api/mcp

@@ -1,5 +1,5 @@
 // Tiny base58 (Bitcoin alphabet) + ed25519 helpers using ONLY node core modules, so steps 01 to 04 work before `npm install`.
-// Same algorithm as lib/solcfg.ts base58Encode/base58Decode (case sensitive).
+// Standard base58 encode and decode (case sensitive).
 import { createPrivateKey, createPublicKey } from "node:crypto";
 
 const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";

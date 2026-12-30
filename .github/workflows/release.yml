@@ -1,0 +1,98 @@
+name: release
+# Runs on version tags. Publishing uses npm trusted publishing (OIDC) with provenance: no token is stored.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      # no third party actions: the source is fetched with the read only token
+      - name: Fetch source
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - name: Leak scan
+        run: node .github/scripts/leak-scan.mjs
+      - name: Pins and generated files
+        run: |
+          node packages/sdk-npm/scripts/sync.mjs --check
+          node scripts/verify-pins.mjs
+      - name: Tests
+        run: |
+          node packages/sdk-npm/test/pkg.test.mjs
+          node conformance/run.mjs
+          for d in agentkit elizaos langchain mastra solana-agent-kit vercel-ai-sdk; do node "packages/adapters/$d/test/adapter.test.mjs"; done
+
+  publish-npm:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # no third party actions: the source is fetched with the read only token
+      - name: Fetch source
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - name: Publish every package whose version is not on npm yet
+        run: |
+          # trusted publishing needs a recent npm
+          npm install -g npm@^11.5.1
+          for dir in packages/sdk-npm packages/timotheia-sim packages/adapters/agentkit packages/adapters/elizaos packages/adapters/langchain packages/adapters/mastra packages/adapters/solana-agent-kit packages/adapters/vercel-ai-sdk integrations/js; do
+            [ -f "$dir/package.json" ] || continue
+            name=$(node -p "require('./$dir/package.json').name"); version=$(node -p "require('./$dir/package.json').version")
+            private=$(node -p "Boolean(require('./$dir/package.json').private)")
+            if [ "$private" = "true" ]; then echo "skip private $name"; continue; fi
+            if npm view "$name@$version" version >/dev/null 2>&1; then echo "already published: $name@$version"; continue; fi
+            echo "publishing $name@$version"
+            (cd "$dir" && npm publish --provenance --access public)
+          done
+
+  github-release:
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # no third party actions: the source is fetched with the read only token
+      - name: Fetch source
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - name: Pack, checksums and SBOM
+        run: |
+          mkdir -p dist
+          (cd packages/sdk-npm && npm pack --pack-destination ../../dist)
+          (cd packages/sdk-npm && npm install --package-lock-only --ignore-scripts >/dev/null && npm sbom --sbom-format cyclonedx --package-lock-only > ../../dist/timotheia-sdk.cdx.json)
+          (cd dist && sha256sum * > SHA256SUMS)
+          cat dist/SHA256SUMS
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist/* --repo "${{ github.repository }}" --title "${{ github.ref_name }}" --generate-notes
+
+  # PyPI is not enabled yet: the Python package is not published. When it is, add a PyPI trusted publisher for
+  # packages/timotheia-py (repository, workflow release.yml) and add a job like this one, pinning any third party
+  # action by its full commit SHA:
+  #
+  #   publish-pypi:
+  #     needs: verify
+  #     runs-on: ubuntu-latest
+  #     permissions:
+  #       id-token: write
+  #     steps:
+  #       - (fetch source as above)
+  #       - run: python3 -m pip install build && python3 -m build packages/timotheia-py
+  #       - uses: pypa/gh-action-pypi-publish@<full commit sha>
+  #         with:
+  #           packages-dir: packages/timotheia-py/dist

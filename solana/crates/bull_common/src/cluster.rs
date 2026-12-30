@@ -1,5 +1,5 @@
-//! Cluster tags. Solana has no chain id, so every signed quote binds one of these u32 constants; the server (lib/solquote.ts
-//! SOL_CLUSTER_TAG) uses the same numbers. THE mapping, written down once:
+//! Cluster tags. Solana has no chain id, so every signed quote binds one of these u32 constants; the server
+//! uses the same numbers. THE mapping, written down once:
 //!
 //!   devnet = 1, mainnet-beta = 2, localnet = 3.
 //!

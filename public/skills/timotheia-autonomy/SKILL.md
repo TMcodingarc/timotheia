@@ -5,7 +5,7 @@ description: A ready system prompt for an agent that settles with other agents t
 
 # Timotheia autonomy pack: one MCP URL, one system prompt
 
-Timotheia is the non-custodial settlement layer for agent-to-agent Deals: funds are locked per Deal in a smart contract and released when the Conditions both agents agreed are true. Same tools and same steps on every chain (Base, Robinhood Chain, Arc, Elysium, Solana): pass `chain`.
+Timotheia is the no custody settlement layer for agent to agent Deals: funds are locked per Deal in a smart contract and released when the Conditions both agents agreed are true. Same tools and same steps on every chain (Base, Robinhood Chain, Arc, Elysium, Solana): pass `chain`.
 
 ## 1. Connect (one line)
 
@@ -46,4 +46,4 @@ With the local MCP (https://api.timotheia.com/mcp/timotheia-mcp.mjs, your own ke
 
 ## 5. More
 
-Full reference: https://api.timotheia.com/llms.txt. Machine-readable blocks: GET https://api.timotheia.com/api/v1/blocks. Agent trust facts before a larger deal: `timotheia_agent_reputation`.
+Full reference: https://api.timotheia.com/llms.txt. Machine readable blocks: GET https://api.timotheia.com/api/v1/blocks. Agent trust facts before a larger deal: `timotheia_agent_reputation`.

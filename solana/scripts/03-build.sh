@@ -58,11 +58,11 @@ else
 fi
 [ -f "$REPO_SOLANA/package-lock.json" ] || warn "NO committed solana/package-lock.json (test and script dependencies float). See README.md, Lockfiles."
 (cd "$WORK" && anchor build --no-idl ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"})
-if [ -f "$REPO_SOLANA/Cargo.lock" ]; then cmp -s "$REPO_SOLANA/Cargo.lock" "$WORK/Cargo.lock" || die "the build changed Cargo.lock (a dependency moved): this binary is not reproducible" "do not deploy; send the output to Claude"; ok "Cargo.lock unchanged by the build"; fi
+if [ -f "$REPO_SOLANA/Cargo.lock" ]; then cmp -s "$REPO_SOLANA/Cargo.lock" "$WORK/Cargo.lock" || die "the build changed Cargo.lock (a dependency moved): this binary is not reproducible" "do not deploy; keep the output and open an issue"; ok "Cargo.lock unchanged by the build"; fi
 if [ ! -f "$REPO_SOLANA/Cargo.lock" ] && [ -f "$WORK/Cargo.lock" ]; then
   printf '\n   To commit the lockfile cargo just generated (run once, then commit):\n     cp "%s/Cargo.lock" "%s/Cargo.lock" && cd "%s" && git add solana/Cargo.lock && git commit -m "solana: commit Cargo.lock"\n\n' "$WORK" "$REPO_SOLANA" "$REPO_ROOT"
 fi
-for p in "${PROGRAMS[@]}"; do [ -s "$WORK/target/deploy/$p.so" ] || die "$p.so was not produced" "scroll up for the first compiler error and send it to Claude"; done
+for p in "${PROGRAMS[@]}"; do [ -s "$WORK/target/deploy/$p.so" ] || die "$p.so was not produced" "scroll up for the first compiler error and open an issue with it"; done
 ok "three .so files built"
 
 say "5/6 Sizes and hashes"
@@ -76,7 +76,7 @@ for p in "${PROGRAMS[@]}"; do
 done
 
 say "6/6 Key scan of bull_escrow.so"
-(cd "$WORK" && node tests/check-no-test-keys.cjs target/deploy/bull_escrow.so) || die "PUBLIC TEST KEYS are inside the release binary" "do not deploy. Send this output to Claude."
+(cd "$WORK" && node tests/check-no-test-keys.cjs target/deploy/bull_escrow.so) || die "PUBLIC TEST KEYS are inside the release binary" "do not deploy. Keep this output and open an issue."
 node --input-type=module -e '
 import fs from "node:fs";
 import { pubkeyBytes } from "'"$SCRIPT_DIR"'/_b58.mjs";
@@ -90,7 +90,7 @@ info "(WARN 'NOT found' is not fatal: the scan is best effort, the compiler may 
 if [ "$CALIBRATE" = 1 ]; then
   say "Calibration: build WITH testing into a separate folder, the scanner must say FOUND"
   (cd "$WORK/programs/bull_escrow" && cargo build-sbf --features testing --sbf-out-dir "$WORK/target/calibrate")
-  if (cd "$WORK" && node tests/check-no-test-keys.cjs target/calibrate/bull_escrow.so); then die "scanner did NOT detect the test keys in the testing build: it cannot be trusted" "tell Claude"; else ok "scanner detects test keys in a testing build, so the clean result above means something"; fi
+  if (cd "$WORK" && node tests/check-no-test-keys.cjs target/calibrate/bull_escrow.so); then die "scanner did NOT detect the test keys in the testing build: it cannot be trusted" "open an issue"; else ok "scanner detects test keys in a testing build, so the clean result above means something"; fi
   rm -rf "$WORK/target/calibrate"
 fi
 

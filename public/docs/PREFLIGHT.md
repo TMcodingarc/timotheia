@@ -1,6 +1,6 @@
 # Preflight, safe retries and one error contract
 
-Timotheia is ONE chain-agnostic layer. The three features below behave identically on every chain (Base, Robinhood Chain, Arc, Elysium, Solana and every chain added to the registry): the wrapper (the server source, the server source) reads the same request fields and the same answer fields on every chain, so there is no per-chain code.
+Timotheia is ONE layer for every chain. The three features below behave identically on every chain (Base, Robinhood Chain, Arc, Elysium, Solana and every chain added to the registry): the wrapper (the server source) reads the same request fields and the same answer fields on every chain, so there is no per-chain code.
 
 Routes covered: `POST /api/v1/settle`, `/agreements`, `/streams`, `/vesting`, `/templates`, `/settle-plan`, `/bridge/plan`, `/token-trade/plan`, `/project-tokens/plan`, `/defi-positions/plan` and `POST /api/x402/prepare`. The RFQ and quote routes keep their signed `Idempotency-Key` and `dryRun` (same shape, `idempotency_key_reuse` since this release; `legacyCode: "idempotency_conflict"` is kept).
 
@@ -64,4 +64,4 @@ Every JSON error of every `/api/v1` route (and `/api/x402/prepare`):
 
 - MCP: `dryRun` and `idempotencyKey` on `timotheia_settle`, `timotheia_agreement_create`, `timotheia_stream_create`, `timotheia_vesting_lock`, `timotheia_agreement_from_template`, `timotheia_settle_plan`, `timotheia_cross_chain_plan`, `timotheia_token_trade_plan`, `timotheia_project_token_plan`, `timotheia_defi_plan`.
 - SDK: `await timotheia.dryRun("/api/v1/agreements", body, { idempotencyKey })`; `timotheia.agree({ ..., idempotencyKey })`.
-- Tests: `node tests/preflight.cjs` (mocked storage, no network).
+- Tests: the test suite (mocked storage, no network).

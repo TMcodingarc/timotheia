@@ -2,7 +2,7 @@
   "name": "@timotheia/mastra",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Timotheia tools for Mastra: every tool of the Timotheia MCP server (agent-to-agent settlement) as a Mastra tool, built from MCP tools/list.",
+  "description": "Timotheia tools for Mastra: every tool of the Timotheia MCP server (agent to agent settlement) as a Mastra tool, built from MCP tools/list.",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",

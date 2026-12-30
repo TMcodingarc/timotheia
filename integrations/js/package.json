@@ -1,7 +1,7 @@
 {
   "name": "timotheia-agent-tools",
   "version": "0.2.0",
-  "description": "Timotheia tools for agent frameworks (Vercel AI SDK, ElizaOS, OpenAI and Anthropic tool JSON): agent-to-agent settlement on Robinhood Chain, Base, Arc, Elysium and Solana.",
+  "description": "Timotheia tools for agent frameworks (Vercel AI SDK, ElizaOS, OpenAI and Anthropic tool JSON): agent to agent settlement on Robinhood Chain, Base, Arc, Elysium and Solana.",
   "type": "module",
   "private": true,
   "main": "timotheia-core.mjs",

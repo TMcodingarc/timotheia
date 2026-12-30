@@ -1,0 +1,16 @@
+Generated files. They are produced from the Timotheia source and published here as is.
+Do not edit them by hand: a hand edit is overwritten by the next sync and breaks the sha256 pins.
+If one of them is wrong, open an issue and describe the problem. A maintainer fixes it at the source.
+
+public/llms.txt
+public/llms-full.txt
+public/openapi.json
+public/sdk/versions.json
+public/sdk/v/**
+public/mcp/v/**
+public/.well-known/**
+docs/PARITY-MATRIX.md
+packages/sdk-npm/timotheia.mjs
+packages/sdk-npm/timotheia.sha256
+
+Checks: node packages/sdk-npm/scripts/sync.mjs --check   and   node scripts/verify-pins.mjs

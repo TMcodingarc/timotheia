@@ -47,7 +47,7 @@ info() { printf '   %s\n' "$*"; }
 ok()   { printf '  OK   %s\n' "$*"; }
 warn() { printf '  WARN %s\n' "$*" >&2; }
 die()  { printf '\nFEHLER / ERROR: %s\n' "$1" >&2; [ -n "${2:-}" ] && printf '  -> %s\n' "$2" >&2; exit 1; }
-need() { command -v "$1" >/dev/null 2>&1 || die "'$1' not found in PATH" "${2:-install it first (see solana/DEPLOY.md, section 0)}"; }
+need() { command -v "$1" >/dev/null 2>&1 || die "'$1' not found in PATH" "${2:-install it first}"; }
 
 secure_dir()  { mkdir -p "$1"; chmod 700 "$1"; }
 secure_file() { chmod 600 "$1"; }

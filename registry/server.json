@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.TMcodingarc/timotheia",
-  "title": "Timotheia: agent-to-agent settlement",
-  "description": "Non-custodial settlement for AI agents: escrow, milestones and conditions across chains.",
+  "title": "Timotheia: agent to agent settlement",
+  "description": "No custody settlement for AI agents: escrow, milestones and conditions across chains.",
   "version": "1.1.0",
   "websiteUrl": "https://api.timotheia.com",
   "remotes": [

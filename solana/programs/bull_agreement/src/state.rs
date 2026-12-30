@@ -2,7 +2,7 @@ use anchor_lang::prelude::*;
 
 pub const MAX_CONDITIONS: usize = 8;
 /// Quorum voter limit. LOWERED from 10 to 6 because of the 1,232-byte transaction limit: a create_agreement transaction has about
-/// 363 bytes left for the conditions blob (estimator in lib/solclient.ts), so one 10-voter quorum (364 bytes) does not fit at all.
+/// 363 bytes left for the conditions blob, so one 10-voter quorum (364 bytes) does not fit at all.
 /// The count is ONE byte (u8) in the blob, which is both the signed form and the instruction-argument form.
 pub const MAX_VOTERS: usize = 6;
 pub const MIN_VETO_WINDOW: i64 = 3_600;
