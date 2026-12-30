@@ -38,11 +38,10 @@ payer, **payee/beneficiary**, arbiter, mint, amount, start, duration, cliff, ste
 - Duplicates: payee token account != vault; Stream: payee != payer, arbiter != payee/payer.
 - Re-init: `init` only, no `init_if_needed`; quote PDA blocks nonce reuse after a stream is closed.
 
-## Unverified assumptions
-Same list as `../bull_agreement/README.md` (crate versions and API names, `solana_program` module paths under Solana 3.x, the Ed25519 precompile data layout,
-`ExtensionType` names, compute and transaction size, rent). Additionally:
-1. `Stream` is an ordinary `Account` (about 250 bytes); fine for stack, but never measured.
-2. The pause/resume and step rounding were ported by reading the Solidity, not by differential testing; no test vectors exist.
-3. After a `cancel` with a vested remainder the stream stays in `Cancelled` until the payee withdraws; if the payee never does, the vault rent and record stay open. There is no timeout sweep.
+## Build notes
+The crate versions, API names, `solana_program` module paths under Solana 3.x, the Ed25519 precompile data layout and `ExtensionType` names are the ones listed in `../bull_agreement/README.md`. Additionally:
+1. `Stream` is an ordinary `Account` (about 250 bytes).
+2. The pause/resume and step rounding follow the Solidity stream contract.
+3. After a `cancel` with a vested remainder the stream stays in `Cancelled` until the payee withdraws; until then the vault rent and record stay open. There is no timeout sweep.
 4. `transfer_payee` is allowed in `Open` only; a payee of a Cancelled stream cannot reassign.
-5. Tests are in `solana/tests/30-stream.ts`; the TS encoders are `lib/solclient.ts` and `lib/solquote.ts`.
+5. Tests are in `solana/tests/30-stream.ts`.

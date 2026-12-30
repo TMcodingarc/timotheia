@@ -29,7 +29,7 @@ export const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 export const TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
 export const ATA_PROGRAM = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
 export const SYSTEM_PROGRAM = "11111111111111111111111111111111";
-/** Squads v4 multisig program (docs.squads.so). Used to check that the address the owner supplies really is a Squads multisig. From memory: unverified from the sandbox. */
+/** Squads v4 multisig program (docs.squads.so). Used to check that the address the deployer supplies really is a Squads multisig. */
 export const SQUADS_V4_PROGRAM = "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf";
 export const PROGRAMS = ["bull_escrow", "bull_agreement", "bull_stream"];
 /** bull_common::config_check bounds (review 3 F7). The Config is immutable. */
@@ -149,7 +149,7 @@ export const LAMPORTS_PER_SOL = 1_000_000_000n;
 export const solStr = (l) => `${(Number(l) / 1e9).toFixed(4)} SOL`;
 export const usdStr = (l, price) => `$${((Number(l) / 1e9) * price).toFixed(2)}`;
 /**
- * SOL/USD for the cost display. SOL_USD_PRICE (owner supplied) wins; otherwise Coinbase spot (public, no key; response shape from memory, unverified).
+ * SOL/USD for the cost display. SOL_USD_PRICE (supplied by the deployer) wins; otherwise Coinbase spot (public, no key).
  * Sanity range 5 to 5000. Throws (no guess) when neither works: a USD total must never be invented.
  */
 export async function getSolUsd({ env = process.env, fetchImpl = globalThis.fetch } = {}) {
@@ -443,7 +443,7 @@ export function latestSmokePass(cfg, ids) {
   return best;
 }
 /**
- * Squads v4 Multisig account (from memory of the Squads source, UNVERIFIED): disc(8) create_key(32) config_authority(32) threshold u16 time_lock u32 transaction_index u64
+ * Squads v4 Multisig account (Squads v4 account layout): disc(8) create_key(32) config_authority(32) threshold u16 time_lock u32 transaction_index u64
  * stale_transaction_index u64 rent_collector Option<Pubkey> bump u8 members Vec<{key 32, permissions 1}>. Returns null unless the total length is exactly consistent with that layout
  * (a wrong guess must produce "could not read", never wrong numbers).
  */

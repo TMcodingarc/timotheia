@@ -1,5 +1,0 @@
-[project]
-name = "bull-family"
-version = "0.0.0"
-description = "Compatibility package: depends on timotheia."
-dependencies = ["timotheia"]

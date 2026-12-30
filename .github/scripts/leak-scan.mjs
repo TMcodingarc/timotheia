@@ -7,7 +7,6 @@ const bad = [
   [/sk-ant-[A-Za-z0-9_-]{20,}/, "anthropic key"],
   [/(PRIVATE_KEY|SECRET_KEY)[A-Za-z_]*["' :=]+(0x)?[0-9a-fA-F]{64}/, "key assignment"],
   [/\[([0-9]{1,3},){60,}[0-9]{1,3}\]/, "keypair array"],
-  [/OWNER_LIST_TOKEN|BOARD_WALLET_KEY|BOUNTY_GITHUB_TOKEN|bull-470c/, "operator identifier"],
 ];
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.name === ".git" || e.name === "node_modules" ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const found = [];

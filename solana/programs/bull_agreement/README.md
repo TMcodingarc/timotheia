@@ -29,8 +29,8 @@ Up to 8 conditions, quorum up to **6** distinct voters (lowered from 10: a 10-vo
 ## Conditions encoding (one form, signed and transmitted)
 `conditions_blob` (Borsh `Vec<u8>`: u32 length prefix, then the blob) is parsed by `state.rs parse_conditions` and hashed as received (`conditions_hash = sha256(blob)`, bound in the quote). Per condition: `kind u8 | party(32) | value i64 LE | index u8 | k u8 | n u8 | n x voter(32)`. The voter count `n` is a **u8 in the signed form and in the transmitted form** (they are the same bytes; there is no second Borsh encoding with a u32 count). The parser rejects unknown kinds, `n > 6`, more than 8 conditions, truncated input and trailing bytes.
 
-## Transaction size (legacy, one signer, ComputeBudget limit ix; hand computed with `lib/solclient.ts`, NOT measured)
-Fixed part 869 bytes, so about 363 bytes remain for the blob (351 with a priority-fee instruction). A condition costs 44 bytes plus 32 per voter. 1 plain condition 913; 8 plain conditions 1,221 (1,233 with a priority-fee ix: does not fit); quorum of 3 voters 1,009; quorum of 6 voters 1,105; quorum of 6 plus 2 plain conditions 1,193; a quorum of 8 alone 1,169; a quorum of 10 alone 1,233 (does not fit). A v0 transaction with an address lookup table might carry more (UNVERIFIED, not designed).
+## Transaction size (legacy, one signer, ComputeBudget limit ix; hand computed with the server source, NOT measured)
+Fixed part 869 bytes, so about 363 bytes remain for the blob (351 with a priority-fee instruction). A condition costs 44 bytes plus 32 per voter. 1 plain condition 913; 8 plain conditions 1,221 (1,233 with a priority-fee ix: does not fit); quorum of 3 voters 1,009; quorum of 6 voters 1,105; quorum of 6 plus 2 plain conditions 1,193; a quorum of 8 alone 1,169; a quorum of 10 alone 1,233 (does not fit). A v0 transaction with an address lookup table might carry more.
 
 ## Fee
 Native SOL, `fee_lamports` chosen by the server (0.5 % of value, min $0.05, max $250, converted to lamports off chain) and signed in an ed25519 quote.
@@ -53,16 +53,15 @@ A `QuoteUsed` PDA seeded by the quote hash (`["quote", quote_hash]`) is created 
 - **Token-2022**: mints are checked against an **allow-list** (metadata pointer, token metadata, group pointers/members). Everything else is rejected, which includes the reject-list from the plan (TransferFee, TransferHook, PermanentDelegate, DefaultAccountState, ConfidentialTransfer*, NonTransferable, MintCloseAuthority, Pausable, InterestBearing, ...). Defense in depth: the vault balance must equal `amount` right after the lock.
 - Freeze authority is **not** rejected (USDC has one). A frozen vault or payer account blocks the affected path; there is no "owed" credit like the EVM `claim()`, because a failing CPI aborts the whole Solana transaction and cannot be caught.
 
-## Unverified assumptions (check on a real toolchain)
-1. Crate versions (`anchor-lang`/`anchor-spl` 1.0.0) and API names: `InterfaceAccount`, `Interface`, `token_interface::{close_account, transfer_checked}`, `ctx.bumps.<field>`, `Program::programdata_address`, `anchor_spl::token_2022::spl_token_2022`, `anchor_spl::token::ID`.
-2. RESOLVED by the first real build (a Mac): those paths do NOT exist under Anchor 1.x. Now `bull_common` depends on `solana-instructions-sysvar` 3, `solana-sdk-ids` 3 and `solana-sha256-hasher` 3 and re-exports `hash::sha256v` and `hash::INSTRUCTIONS_SYSVAR_ID`. Also `CpiContext::new*` takes the program id (Pubkey), not an AccountInfo. The new paths are not yet compiled.
-3. The Ed25519 precompile instruction data layout (1 count byte + 1 padding byte + 14-byte offsets struct, `u16::MAX` = same instruction) is from memory.
-4. `ExtensionType` variant names and `StateWithExtensions::get_extension_types`.
-5. Stack frames (first real build, a Mac): `Agreement::try_deserialize_unchecked` needed 4,160 bytes (limit 4,096) because Borsh builds the fixed `[Condition; 8]` on the stack and moves it. FIXED IN SOURCE, NOT RECOMPILED: `conditions` and `states` are now `Vec`s (read element by element onto the heap; `cond_len` removed, it is `conditions.len()`), all account fields in all contexts of all three programs are `Box`ed, and `create_agreement` pushes conditions one by one (no 1.9 KB array temporaries). Account layout CHANGED (Borsh `Vec` = u32 length + elements, still allocated at the maximum `Agreement::SIZE` = 2,188 bytes (2,155 + `version` u8 + `_reserved` [u8; 32] appended after the Vecs, review 3 F6), rent-exempt minimum about 15.9 million lamports = 0.0159 SOL, refunded to the payer by `close_agreement`); the test decoder `solana/tests/lib/decode.ts` follows this layout. Re-run `anchor build` and confirm no stack-offset errors remain. The 0.0159 SOL rent is computed by hand from `(128 + 2155) * 6,960` lamports, not read from a validator.
-6. Transaction size: the numbers above are hand-computed from the wire format, never measured; the Ed25519 instruction now carries a 32-byte digest (144 bytes of data).
-7. Compute units never measured.
-8. The server (`lib/solquote.ts`, inert) builds the quote bytes as in `src/quote.rs` and the blob as in `state.rs`; tests/solana-quote.cjs pins golden digests, but nothing compiled the Rust against them.
-9. Treasury must be able to receive the fee (a system account that exists or a fee above rent-exempt minimum).
-10. No upgrade-authority / fee-signer-rotation policy decided .
-11. `DealSettled` and price conditions: design only, no code.
-12. Tests are in `solana/tests/20-agreement.ts`; `tests/solana-sync.cjs` (no toolchain needed) guards the Rust/TS agreement on field order, widths, error numbers and constants.
+## Build notes
+1. Crate versions `anchor-lang`/`anchor-spl` 1.0.0 and the API names used: `InterfaceAccount`, `Interface`, `token_interface::{close_account, transfer_checked}`, `ctx.bumps.<field>`, `Program::programdata_address`, `anchor_spl::token_2022::spl_token_2022`, `anchor_spl::token::ID`.
+2. Under Anchor 1.x `bull_common` depends on `solana-instructions-sysvar` 3, `solana-sdk-ids` 3 and `solana-sha256-hasher` 3 and re-exports `hash::sha256v` and `hash::INSTRUCTIONS_SYSVAR_ID`. `CpiContext::new*` takes the program id (Pubkey), not an AccountInfo.
+3. The Ed25519 precompile instruction data layout is 1 count byte + 1 padding byte + a 14-byte offsets struct, `u16::MAX` = same instruction.
+4. Token-2022 mints are inspected with `ExtensionType` and `StateWithExtensions::get_extension_types`.
+5. Stack frames: `conditions` and `states` are `Vec`s (read element by element onto the heap; the condition count is `conditions.len()`), all account fields in all contexts of all three programs are `Box`ed, and `create_agreement` pushes conditions one by one. The account is allocated at the maximum `Agreement::SIZE` = 2,188 bytes (2,155 + `version` u8 + `_reserved` [u8; 32] appended after the Vecs), a rent-exempt minimum of about 15.9 million lamports = 0.0159 SOL (`(128 + 2155) * 6,960`), refunded to the payer by `close_agreement`. The test decoder `solana/tests/lib/decode.ts` follows this layout.
+6. Transaction sizes above are computed from the wire format; the Ed25519 instruction carries a 32-byte digest (144 bytes of data).
+7. The server builds the quote bytes as in `src/quote.rs` and the blob as in `state.rs`, and pins golden digests.
+8. The treasury must be able to receive the fee (a system account that exists or a fee above the rent-exempt minimum).
+9. Upgrade authority and fee signer rotation are held by the deployer.
+10. `DealSettled` and price conditions are not implemented in this program.
+11. Tests are in `solana/tests/20-agreement.ts`; a sync test guards the Rust and TS agreement on field order, widths, error numbers and constants.

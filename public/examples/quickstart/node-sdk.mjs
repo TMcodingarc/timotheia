@@ -40,7 +40,7 @@ export async function makeAgent(info, who, env, createTimotheiaImpl) {
   if (!secret) throw new QuickstartError("setup", "missing_env", `${who}_${solana ? "SEED" : "KEY"} is not set.`, { action: "set_env", next: `Set ${who}_${solana ? "SEED" : "KEY"} in the environment of this process (a throwaway wallet; never paste it into a file or a chat).`, retryable: false });
   if (solana) {
     const sol = await import((env.TIMOTHEIA_SOLANA_SDK || env.BULL_SOLANA_SDK) || "./timotheia-solana.mjs");
-    if (!(env.TIMOTHEIA_PINS || env.BULL_PINS)) throw new QuickstartError("setup", "missing_env", "BULL_PINS is not set.", { action: "set_env", next: "Set BULL_PINS to the program ids, fee signer, treasury and cluster YOU verified from GET /api/v1/trust?chain=solana.", endpoint: { method: "GET", path: "/api/v1/trust?chain=solana" }, retryable: false });
+    if (!(env.TIMOTHEIA_PINS || env.BULL_PINS)) throw new QuickstartError("setup", "missing_env", "TIMOTHEIA_PINS is not set.", { action: "set_env", next: "Set TIMOTHEIA_PINS to the program ids, fee signer, treasury and cluster YOU verified from GET /api/v1/trust?chain=solana.", endpoint: { method: "GET", path: "/api/v1/trust?chain=solana" }, retryable: false });
     const signer = sol.solSignerFromSeed(Buffer.from(secret, "hex"));
     const dry = async () => { throw new Error("dry run: this quickstart does not send Solana transactions (use EXECUTE=1 with a funded wallet and the sending helper in quickstart-solana.mjs)"); };
     return { address: signer.address, timotheia: await sol.createTimotheia({ chain: "solana", pins: JSON.parse((env.TIMOTHEIA_PINS || env.BULL_PINS)), wallet: sol.solWallet(signer, dry), baseUrl: (env.TIMOTHEIA_URL || env.BULL_URL) }) };

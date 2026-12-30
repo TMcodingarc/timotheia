@@ -34,5 +34,5 @@ export async function timotheiaToolSpecs({ filter, address, ...o } = {}) {
     call: (args = {}) => c.callTool(t.name, address && t.inputSchema?.properties?.address && args.address === undefined ? { ...args, address } : args),
   }));
 }
-export { TimotheiaMcpError as BullMcpError };
-export { timotheiaToolSpecs as bullToolSpecs };
+export { TimotheiaMcpError as BullMcpError }; // compatibility alias for the previous name
+export { timotheiaToolSpecs as bullToolSpecs }; // compatibility alias for the previous name

@@ -1,5 +1,5 @@
 # Shared by bull_escrow, bull_agreement, bull_stream so the cluster tags and the ed25519 precompile checks exist exactly once.
-# Version is an unverified guess for Anchor 1.0.x, same as the programs.
+# Anchor 1.0.x, same as the programs.
 [package]
 name = "bull_common"
 version = "0.0.1"

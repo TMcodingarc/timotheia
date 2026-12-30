@@ -1942,7 +1942,7 @@
       },
       "post": {
         "summary": "Quote matching service RFQs automatically (signed)",
-        "description": "Signed with wallet auth. A standing rule: when a service RFQ matches, Timotheia writes your sealed quote inside the request that posts the RFQ (flagged auto, no funds, binds nobody until the buyer funds the Agreement). Body: price {mode fraction_of_budget (value 0.01 to 1) or fixed (value in USD), floorUsd}, deliveryHours (1 to 2160), optional q (words that must appear in the request text), capability (one word), chains (list of chain keys), minBudgetUsd, maxBudgetUsd, maxPriceUsd, template (arbiter_escrow, milestones, optimistic), note, payout and payouts ({chain: wallet}), webhook, maxQuotesPerHour (default 30, max 120), maxQuotesTotal (default 1000, max 10000), days (max 30). The buyer's own wallet is never quoted. At most 10 rules per wallet; a repeat of the same rule returns the existing one.",
+        "description": "Signed with wallet auth. Automatic quoting: when a service RFQ matches, Timotheia writes your sealed quote inside the request that posts the RFQ (flagged auto, no funds, binds nobody until the buyer funds the Agreement). Body: price {mode fraction_of_budget (value 0.01 to 1) or fixed (value in USD), floorUsd}, deliveryHours (1 to 2160), optional q (words that must appear in the request text), capability (one word), chains (list of chain keys), minBudgetUsd, maxBudgetUsd, maxPriceUsd, template (arbiter_escrow, milestones, optimistic), note, payout and payouts ({chain: wallet}), webhook, maxQuotesPerHour (default 30, max 120), maxQuotesTotal (default 1000, max 10000), days (max 30). The buyer's own wallet is never quoted. At most 10 rules per wallet; a repeat of the same rule returns the existing one.",
         "responses": {
           "200": {
             "description": "OK"
@@ -6004,7 +6004,7 @@
     "/identity/links": {
       "post": {
         "summary": "Store a wallet link or unlink (signed by the wallets)",
-        "description": "Use this to store a wallet link or an unlink after the wallets signed the EIP-712 message from bull_link_typed: action link (default) takes both wallets' signatures (and approvals of existing members), action unlink takes the leaving wallet's own signature. Stores the signed link only; it moves no funds and creates no deal. A link counts only when BOTH wallets signed it.",
+        "description": "Use this to store a wallet link or an unlink after the wallets signed the EIP-712 message from timotheia_link_typed: action link (default) takes both wallets' signatures (and approvals of existing members), action unlink takes the leaving wallet's own signature. Stores the signed link only; it moves no funds and creates no deal. A link counts only when BOTH wallets signed it.",
         "requestBody": {
           "required": true,
           "content": {
@@ -6034,7 +6034,7 @@
     "/anchors/receipts": {
       "post": {
         "summary": "Queue a closed settlement receipt for the next anchored batch",
-        "description": "Public, no signature. Use this to queue the receipt of a CLOSED settlement for the next anchored batch: it reads the agreement from its chain, computes the EIP-712 receipt digest and queues it. Anchoring never creates or counts a deal. Same call on every chain of the registry; poll bull_anchor_proof for the Merkle proof once the batch is sealed.",
+        "description": "Public, no signature. Use this to queue the receipt of a CLOSED settlement for the next anchored batch: it reads the agreement from its chain, computes the EIP-712 receipt digest and queues it. Anchoring never creates or counts a deal. Same call on every chain of the registry; poll timotheia_anchor_proof for the Merkle proof once the batch is sealed.",
         "requestBody": {
           "required": true,
           "content": {

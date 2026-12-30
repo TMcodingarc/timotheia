@@ -12,7 +12,7 @@
 //   BUYER_KEY=0x... SELLER_ADDRESS=0x... [ARBITER_ADDRESS=0x...] [AMOUNT_USD=1] [EXECUTE=1] node settle-natural.mjs
 //   Default is a DRY RUN: it prints the plan and sends nothing. EXECUTE=1 runs it (policy.requireDryRun is on here, so the dry run's planDigest is passed back).
 //   The buyer needs a little ETH (gas + protocol fee) on the settlement chain, plus the stablecoin on EITHER chain (USDC on Base, USDG on Robinhood Chain).
-// Seller side, once (optional): await sellerBull.payoutPrefs.set({ chains: [{ chain: "base", assets: ["stable"], priority: 1 }, { chain: "robinhood", assets: ["stable"], priority: 2 }] })
+// Seller side, once (optional): await sellerTimotheia.payoutPrefs.set({ chains: [{ chain: "base", assets: ["stable"], priority: 1 }, { chain: "robinhood", assets: ["stable"], priority: 2 }] })
 // Read-only HTTP twin: POST https://api.timotheia.com/api/v1/settle-plan   MCP (read only): timotheia_settle_plan, timotheia_payout_prefs_get
 import fs from "node:fs";
 import { createWalletClient, createPublicClient, http, defineChain } from "viem";

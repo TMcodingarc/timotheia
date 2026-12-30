@@ -63,4 +63,4 @@ def create_timotheia_tools(url: str = "https://api.timotheia.com/api/mcp", addre
 
 
 __all__ = ["create_timotheia_tools", "args_model"]
-create_bull_tools = create_timotheia_tools
+create_bull_tools = create_timotheia_tools  # compatibility alias for the previous name

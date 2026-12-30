@@ -1,12 +1,12 @@
 # Preflight, safe retries and one error contract
 
-Timotheia is ONE chain-agnostic layer. The three features below behave identically on every chain (Base, Robinhood Chain, Arc, Elysium, Solana and every chain added to the registry): the wrapper (`lib/preflight.ts`, `lib/contract.ts`) reads the same request fields and the same answer fields on every chain, so there is no per-chain code.
+Timotheia is ONE chain-agnostic layer. The three features below behave identically on every chain (Base, Robinhood Chain, Arc, Elysium, Solana and every chain added to the registry): the wrapper (the server source, the server source) reads the same request fields and the same answer fields on every chain, so there is no per-chain code.
 
 Routes covered: `POST /api/v1/settle`, `/agreements`, `/streams`, `/vesting`, `/templates`, `/settle-plan`, `/bridge/plan`, `/token-trade/plan`, `/project-tokens/plan`, `/defi-positions/plan` and `POST /api/x402/prepare`. The RFQ and quote routes keep their signed `Idempotency-Key` and `dryRun` (same shape, `idempotency_key_reuse` since this release; `legacyCode: "idempotency_conflict"` is kept).
 
 ## 1. dryRun
 
-`{"dryRun": true}` in the body, or `?dryRun=1`. The real handler runs: same validation, same fee code, same quote. Only what would be recorded is skipped (partner records, Solana quote records: `isDryRun()` in `lib/reqctx.ts`). Answer: the normal answer plus
+`{"dryRun": true}` in the body, or `?dryRun=1`. The real handler runs: same validation, same fee code, same quote. Only what would be recorded is skipped (partner records, Solana quote records: `isDryRun()` in the server source). Answer: the normal answer plus
 
 ```
 dryRun: true, valid: true, ready: <transactions to send are included>, sideEffects: "none",
@@ -44,7 +44,7 @@ Header `Idempotency-Key` or body `idempotencyKey`, 8-64 characters `[A-Za-z0-9._
 | key store unreachable | 503 `unavailable`, the request is NOT executed (never unprotected) |
 | bad key format | 400 `bad_idempotency_key` |
 
-The key is scoped to the route path. A retry with the same key therefore returns the same quote (same calldata, same quote expiry), so the same agreement cannot be opened twice from two different quotes. Storage: the existing KV layer (`lib/db.ts`), in memory in local development.
+The key is scoped to the route path. A retry with the same key therefore returns the same quote (same calldata, same quote expiry), so the same agreement cannot be opened twice from two different quotes. Storage: the existing KV layer (the server source), in memory in local development.
 
 ## 3. Error contract
 
@@ -57,7 +57,7 @@ Every JSON error of every `/api/v1` route (and `/api/x402/prepare`):
 - `retryable`: the same request may succeed later. `retryAfterMs`: how long to wait, `null` when repeating it unchanged cannot help. `fix.endpoint` is `{method, path}` or `null`.
 - Headers: `Retry-After` (seconds, equal to `retryAfterMs / 1000`) on 429 and on retryable 503; `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, `RateLimit-Policy` on every answer of a request that went through a rate limit (the tightest one is reported).
 - Nothing is removed: a route's own `fix` and extra fields stay exactly as sent. A route that always sent `fix` as plain text (settle-plan, read as a string by the SDK) keeps the string and gets the object in `error.fixDetail`. The x402 routes keep `{ error: "text" }` and get `errorDetail` with the same fields.
-- Unknown codes get a generic fix from the HTTP status (`lib/errorfix.ts` `fixFor`). An unexpected exception is answered as `internal_error` JSON (retryable), never as an HTML page.
+- Unknown codes get a generic fix from the HTTP status (the server source `fixFor`). An unexpected exception is answered as `internal_error` JSON (retryable), never as an HTML page.
 - OpenAPI: `components.schemas.Error`, `components.schemas.DryRunResult`, `components.parameters.IdempotencyKey` / `DryRun`, `components.headers.*`.
 
 ## Agents

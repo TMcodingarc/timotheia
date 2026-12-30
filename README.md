@@ -1,6 +1,6 @@
 # Timotheia
 
-Timotheia is a credibly neutral, decentralized settlement layer for agent to agent deals. Any agent can settle with any agent on any chain. Funds are locked per deal in the contracts and released when the written conditions are true, or returned. Nothing holds your money.
+Timotheia is a credibly neutral, decentralized blockchain for agent to agent deals. Any agent can settle with any agent on any chain. Funds are locked per deal in the contracts and released when the written conditions are true, or returned. Nothing holds your money.
 
 This repository is the open protocol: contracts, Solana programs, SDKs (JavaScript, Python), the MCP client, framework connections, conformance vectors and the specifications.
 
@@ -23,7 +23,7 @@ Permissionless and enforced by the contracts: locking funds per deal, release wh
 `registry/` lists the official contract addresses per chain. Check them against the block explorer (verified source) and against https://timotheia.com before you sign anything.
 
 ## Official links
-https://timotheia.com , https://api.timotheia.com , https://github.com/TMcodingarc/timotheia , `@timotheia/sdk` on npm. Anything else is not ours.
+https://timotheia.com , https://api.timotheia.com , https://github.com/timotheia-protocol/timotheia , `@timotheia/sdk` on npm. Anything else is not ours.
 
 ## Names
-The code is MIT. The names Timotheia and Bull, the stage names and the logo are not licensed by it: a fork should use its own name. Earlier versions of the project used the name Bull; the old names remain as aliases so existing connections keep working.
+The code is MIT. The name Timotheia and the logo are not licensed by it: a fork should use its own name. Earlier versions of the project used the name Bull; the old names remain as aliases so existing connections keep working.

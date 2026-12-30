@@ -92,7 +92,7 @@ export class TimotheiaNear {
   }
   #usdc() { const u = this.pins?.usdc; if (!isNearAccount(u)) bad("pins_required", "Pass pins { usdc } (the NEP-141 USDC contract you verified yourself, " + NEAR_USDC + "): nothing is signed against a token the server chose."); return u; }
   async #rpc(method, params, timeoutMs = 30000) {
-    let r; try { r = await this.fetch(this.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: "bull", method, params }), signal: AbortSignal.timeout(timeoutMs) }); } catch { bad("network", "Could not reach the NEAR RPC."); }
+    let r; try { r = await this.fetch(this.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: "timotheia", method, params }), signal: AbortSignal.timeout(timeoutMs) }); } catch { bad("network", "Could not reach the NEAR RPC."); }
     const j = await r.json().catch(() => null); if (!r.ok || !j || j.error) bad("rpc_failed", "The NEAR RPC refused the request" + (j?.error?.data && typeof j.error.data === "string" ? ": " + j.error.data.slice(0, 160) : "") + "."); return j.result;
   }
   async #view(account, method, args) { const res = await this.#rpc("query", { request_type: "call_function", finality: "final", account_id: account, method_name: method, args_base64: Buffer.from(JSON.stringify(args)).toString("base64") }); return JSON.parse(Buffer.from(res.result).toString("utf8")); }
@@ -222,6 +222,6 @@ export class TimotheiaNear {
   }
   async templates() { const j = await this.#server("/api/v1/templates"); return j && typeof j === "object" && !Array.isArray(j) ? { ...j, chain: "near", unsupported: NEAR_UNSUPPORTED_TEMPLATES } : j; }
 }
-export { TimotheiaNear as BullNear };
-export { TimotheiaNearError as BullNearError };
-export { createTimotheia as createBull };
+export { TimotheiaNear as BullNear }; // compatibility alias for the previous name
+export { TimotheiaNearError as BullNearError }; // compatibility alias for the previous name
+export { createTimotheia as createBull }; // compatibility alias for the previous name

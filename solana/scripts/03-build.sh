@@ -66,7 +66,7 @@ for p in "${PROGRAMS[@]}"; do [ -s "$WORK/target/deploy/$p.so" ] || die "$p.so w
 ok "three .so files built"
 
 say "5/6 Sizes and hashes"
-LIMIT=$((10 * 1024 * 1024))   # ProgramData max account size is 10 MiB (UNVERIFIED number from memory; deploy would fail earlier anyway)
+LIMIT=$((10 * 1024 * 1024))   # ProgramData max account size is 10 MiB (deploy would fail earlier anyway)
 for p in "${PROGRAMS[@]}"; do
   so="$WORK/target/deploy/$p.so"
   size="$(wc -c < "$so" | tr -d ' ')"

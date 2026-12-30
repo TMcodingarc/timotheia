@@ -16,7 +16,7 @@ const step = (m) => console.log("\n== " + m);
 const near = await createNear({ baseUrl: HOST, signer: nearSignerFromSeed(readFileSync("near-test.key", "utf8").trim()), pins: { usdc: NEAR_USDC } });
 if (!existsSync(ORIGIN === "solana" ? "sol-test.key" : "evm-test.key")) throw new Error(`${ORIGIN === "solana" ? "sol-test.key" : "evm-test.key"} not found in this folder (it is created by near-bridge-test.mjs)`);
 
-let me, bull, balance, gas;
+let me, timotheia, balance, gas;
 if (ORIGIN === "solana") {
   const S = await import("./timotheia-solana.mjs"), W = await import("@solana/web3.js");
   const seed = Buffer.from(readFileSync("sol-test.key", "utf8").trim(), "hex"), signer = S.solSignerFromSeed(seed), kp = W.Keypair.fromSeed(seed), conn = new W.Connection(SOL_RPC, "confirmed");
@@ -28,14 +28,14 @@ if (ORIGIN === "solana") {
     const r = await conn.confirmTransaction({ signature, blockhash, lastValidBlockHeight }, "confirmed"); if (r.value.err) throw new Error("Transaction failed: " + signature);
     return signature;
   };
-  me = signer.address; bull = await S.createTimotheia({ chain: "solana", baseUrl: HOST, wallet: S.solWallet(signer, send) });
+  me = signer.address; timotheia = await S.createTimotheia({ chain: "solana", baseUrl: HOST, wallet: S.solWallet(signer, send) });
   const rpc = async (method, params) => (await (await fetch(SOL_RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json()).result;
   balance = async () => ((await rpc("getTokenAccountsByOwner", [me, { mint: SOL_USDC }, { encoding: "jsonParsed" }]))?.value || []).reduce((s, a) => s + BigInt(a.account.data.parsed.info.tokenAmount.amount), 0n);
   gas = async () => `${Number((await rpc("getBalance", [me]))?.value ?? 0) / 1e9} SOL`;
 } else {
   const E = EVM[ORIGIN], acct = privateKeyToAccount(readFileSync("evm-test.key", "utf8").trim()), { Timotheia } = await import("./timotheia.mjs");
   const pub = createPublicClient({ chain: E.chain, transport: http() });
-  me = acct.address; bull = new Timotheia({ walletClient: createWalletClient({ account: acct, chain: E.chain, transport: http() }), publicClient: pub, chain: ORIGIN, baseUrl: HOST });
+  me = acct.address; timotheia = new Timotheia({ walletClient: createWalletClient({ account: acct, chain: E.chain, transport: http() }), publicClient: pub, chain: ORIGIN, baseUrl: HOST });
   balance = () => pub.readContract({ address: E.token, abi: erc20Abi, functionName: "balanceOf", args: [me] });
   gas = async () => `${formatUnits(await pub.getBalance({ address: me }), 18)} ETH`;
 }
@@ -50,11 +50,11 @@ if (!linked.some((w) => (ORIGIN === "solana" ? w.family === "solana" && w.addres
 console.log("linked: yes");
 
 step(`2/4 quote ${AMOUNT} USDC ${ORIGIN} -> NEAR`);
-const q = await bull.bridge.quote({ from: ORIGIN, to: "near", amount: AMOUNT, user: me, recipient: near.address });
+const q = await timotheia.bridge.quote({ from: ORIGIN, to: "near", amount: AMOUNT, user: me, recipient: near.address });
 console.log("quote", q.id, "in", q.amountIn, "min out", q.minAmountOut, "deadline", q.deadline);
 step("3/4 send");
-const sent = await bull.bridge.send(q, { amount: AMOUNT }); console.log("tx:", [].concat(sent).join(", "));
+const sent = await timotheia.bridge.send(q, { amount: AMOUNT }); console.log("tx:", [].concat(sent).join(", "));
 step("4/4 wait for the bridge");
-const r = await bull.bridge.wait(q.id, { timeoutMs: 15 * 60_000 }); console.log("bridge status:", JSON.stringify(r));
+const r = await timotheia.bridge.wait(q.id, { timeoutMs: 15 * 60_000 }); console.log("bridge status:", JSON.stringify(r));
 const nb1 = await near.balances(); console.log("NEAR USDC before:", nb0.usdc, " after:", nb1.usdc);
 console.log(Number(nb1.usdc) > Number(nb0.usdc) ? `\nRESULT: OK, funds arrived on NEAR.` : `\nRESULT: status done but no balance change yet, wait a minute and run: node -e "..." or check https://nearblocks.io/address/${near.address}`);
